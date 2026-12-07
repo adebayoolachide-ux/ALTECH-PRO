@@ -2,620 +2,504 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="ALTECH-PRO is a technology brand focused on software development, IT solutions, digital innovation and professional technology services.">
-  <title>ALTECH-PRO | Technology. Creativity. Innovation.</title>
-
-  <style>
-    :root {
-      --bg: #080d18;
-      --surface: #101a2b;
-      --surface2: #142238;
-      --text: #f5f8ff;
-      --muted: #a3b0c3;
-      --accent: #39dfc0;
-      --border: rgba(255,255,255,.1);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a { text-decoration: none; color: inherit; }
-    button { font: inherit; }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8,13,24,.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: .92rem;
-      transition: .2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    .menu-btn {
-      display: none;
-      background: transparent;
-      color: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      padding: 100px 0;
-      background:
-        radial-gradient(ellipse at 80% 35%, rgba(57,223,192,.12), transparent 42%),
-        radial-gradient(ellipse at 10% 90%, rgba(35,100,180,.12), transparent 40%);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--accent);
-      border: 1px solid rgba(57,223,192,.35);
-      background: rgba(57,223,192,.07);
-      border-radius: 30px;
-      padding: 7px 15px;
-      font-size: .8rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      max-width: 850px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 span { color: var(--accent); }
-
-    .hero p {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 32px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 13px 23px;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #061411;
-    }
-
-    .btn-primary:hover { transform: translateY(-3px); }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: white;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    section { padding: 95px 0; }
-
-    .section-heading {
-      margin-bottom: 42px;
-      max-width: 700px;
-    }
-
-    .section-heading small {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: bold;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.2;
-      margin: 12px 0;
-    }
-
-    .section-heading p { color: var(--muted); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .brand-card {
-      background: linear-gradient(145deg, #142b3d, #101a2b);
-      border: 1px solid var(--border);
-      padding: 35px;
-      border-radius: 18px;
-      text-align: center;
-    }
-
-    .brand-symbol {
-      width: 100px;
-      height: 100px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 20px;
-      border: 2px solid var(--accent);
-      color: var(--accent);
-      border-radius: 25px;
-      font-size: 2.6rem;
-      font-weight: 900;
-      transform: rotate(-5deg);
-    }
-
-    .brand-card p { color: var(--muted); }
-
-    .services {
-      background: #0b1220;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 20px;
-    }
-
-    .service-card, .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px;
-      border-radius: 14px;
-      transition: .25s;
-    }
-
-    .service-card:hover, .project-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(57,223,192,.5);
-    }
-
-    .service-icon {
-      color: var(--accent);
-      font-size: 1.8rem;
-      margin-bottom: 15px;
-    }
-
-    .service-card h3, .project-card h3 {
-      margin-bottom: 10px;
-    }
-
-    .service-card p, .project-card p {
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 22px;
-    }
-
-    .project-tag {
-      display: inline-block;
-      color: var(--accent);
-      background: rgba(57,223,192,.09);
-      border-radius: 5px;
-      padding: 4px 9px;
-      font-size: .75rem;
-      margin-bottom: 15px;
-    }
-
-    .project-card a {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: bold;
-      margin-top: 18px;
-    }
-
-    .founder {
-      background: #0b1220;
-    }
-
-    .founder-card {
-      max-width: 780px;
-      padding: 35px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 16px;
-    }
-
-    .founder-card h3 {
-      font-size: 1.65rem;
-      margin-bottom: 5px;
-    }
-
-    .founder-role {
-      color: var(--accent);
-      margin-bottom: 18px;
-    }
-
-    .founder-card p { color: var(--muted); }
-
-    .contact-box {
-      background: linear-gradient(120deg, #10312f, #10213a);
-      padding: 55px 30px;
-      border-radius: 20px;
-      text-align: center;
-      border: 1px solid rgba(57,223,192,.2);
-    }
-
-    .contact-box h2 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 15px;
-    }
-
-    .contact-box p {
-      color: #c2d0dc;
-      margin-bottom: 25px;
-    }
-
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .footer-content {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    @media (max-width: 760px) {
-      .menu-btn { display: block; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        padding: 25px 5%;
-        background: #0b1220;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .nav-links.open { display: flex; }
-
-      .hero { min-height: 570px; padding: 75px 0; }
-
-      .hero h1 { letter-spacing: -2px; }
-
-      .about-grid, .grid, .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section { padding: 70px 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="ALTECH-PRO is a technology brand building software, IT solutions and digital experiences.">
+<title>ALTECH-PRO | Building Digital Possibilities</title>
+<style>
+:root{
+  --bg:#080d19;
+  --bg2:#0d1627;
+  --card:#111e30;
+  --white:#f4f8ff;
+  --muted:#9aa9bd;
+  --teal:#3de2c2;
+  --cyan:#39bdf4;
+  --line:rgba(174,204,231,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  line-height:1.7;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.gradient{
+  background:linear-gradient(110deg,var(--teal),var(--cyan));
+  color:transparent;background-clip:text;
+}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,25,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:78px;display:flex;align-items:center;
+  justify-content:space-between;gap:22px;
+}
+.brand{font-size:1.55rem;font-weight:900;letter-spacing:-1.5px}
+.brand span{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:29px;list-style:none}
+.nav-links a{font-size:.86rem;color:#bac6d7;transition:.2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-contact{
+  padding:11px 19px;border-radius:8px;
+  background:linear-gradient(110deg,var(--teal),var(--cyan));
+  color:#07151b;font-weight:800;font-size:.83rem;
+}
+.menu{
+  display:none;background:transparent;color:white;
+  border:1px solid var(--line);border-radius:8px;
+  padding:8px 12px;font-size:1.3rem;
+}
+.hero{
+  min-height:700px;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:
+   radial-gradient(ellipse at 83% 38%,rgba(30,211,192,.15),transparent 32%),
+   radial-gradient(ellipse at 10% 90%,rgba(49,133,244,.12),transparent 40%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  align-items:center;gap:30px;padding:100px 0;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(61,226,194,.3);
+  background:rgba(61,226,194,.07);
+  color:var(--teal);border-radius:50px;
+  padding:9px 16px;font-size:.72rem;
+  letter-spacing:1.7px;text-transform:uppercase;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 13px var(--teal);
+}
+.hero h1{
+  font-size:clamp(3.1rem,6.5vw,5.8rem);
+  line-height:1.06;letter-spacing:-3px;
+  margin:28px 0 22px;font-weight:850;
+}
+.hero-copy{max-width:570px;color:var(--muted);font-size:1.04rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{
+  padding:14px 21px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.86rem;font-weight:800;transition:.25s;
+}
+.btn-primary{
+  background:linear-gradient(110deg,var(--teal),var(--cyan));
+  color:#07151b;box-shadow:0 8px 30px rgba(61,226,194,.14);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(61,226,194,.25)}
+.btn-secondary{border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal)}
+.hero-note{
+  margin-top:45px;font-size:.72rem;
+  letter-spacing:1.7px;color:#8293a9;
+}
+.hero-art{
+  min-height:440px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.orb{
+  width:min(340px,75vw);aspect-ratio:1;
+  border-radius:50%;position:relative;
+  background:
+    radial-gradient(circle at 35% 28%,rgba(111,255,222,.95),transparent 10%),
+    radial-gradient(circle at 40% 35%,#37cdb9 0%,#137b8c 27%,#112c50 58%,#0a1327 72%);
+  box-shadow:inset -25px -25px 55px rgba(0,0,0,.5),
+    0 0 65px rgba(61,226,194,.22);
+  animation:float 7s ease-in-out infinite;
+}
+.orb:before,.orb:after{
+  content:"";position:absolute;inset:-34px;
+  border:1px solid rgba(61,226,194,.35);
+  border-radius:50%;transform:rotate(-25deg) scaleY(.45);
+}
+.orb:after{
+  inset:-57px;transform:rotate(48deg) scaleY(.42);
+  border-color:rgba(57,189,244,.3);
+}
+.orb-core{
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;
+  font-size:3.6rem;font-weight:900;letter-spacing:-5px;
+  color:#e7fff9;text-shadow:0 0 28px rgba(61,226,194,.8);
+}
+.float-card{
+  position:absolute;padding:13px 17px;
+  background:rgba(16,33,52,.83);
+  border:1px solid rgba(61,226,194,.23);
+  backdrop-filter:blur(12px);border-radius:12px;
+  font-size:.75rem;color:#c8d7e5;
+}
+.float-card b{display:block;color:var(--teal);font-size:.9rem}
+.fc-one{top:55px;right:0}
+.fc-two{bottom:55px;left:0}
+@keyframes float{50%{transform:translateY(-13px) rotate(3deg)}}
+.section{padding:100px 0}
+.section-alt{background:var(--bg2);border-block:1px solid rgba(255,255,255,.035)}
+.section-heading{text-align:center;max-width:720px;margin:0 auto 48px}
+.kicker{
+  color:var(--teal);font-size:.72rem;letter-spacing:2.5px;
+  text-transform:uppercase;font-weight:800;
+}
+.section-heading h2{
+  font-size:clamp(2.2rem,4.5vw,3.7rem);
+  line-height:1.15;letter-spacing:-1.8px;margin:13px 0;
+}
+.section-heading p{color:var(--muted);font-size:.96rem}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:65px;
+}
+.about-visual{
+  min-height:340px;border:1px solid var(--line);
+  border-radius:22px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(circle at 50% 50%,rgba(61,226,194,.18),transparent 48%),
+   linear-gradient(135deg,#10273a,#0c1425);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-symbol{
+  font-size:8rem;font-weight:900;letter-spacing:-12px;
+  color:var(--teal);text-shadow:0 0 50px rgba(61,226,194,.4);
+}
+.about-visual small{
+  position:absolute;bottom:23px;left:25px;
+  color:#a2b2c4;letter-spacing:2px;font-size:.65rem;
+}
+.about-copy h2{
+  font-size:clamp(2.1rem,4vw,3.3rem);
+  line-height:1.15;letter-spacing:-1.5px;margin:13px 0 20px;
+}
+.about-copy p{color:var(--muted);margin-bottom:16px}
+.services-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.service{
+  background:linear-gradient(145deg,rgba(21,39,59,.9),rgba(13,24,40,.9));
+  border:1px solid var(--line);border-radius:15px;
+  padding:26px 22px;min-height:245px;transition:.3s;
+}
+.service:hover{
+  transform:translateY(-7px);
+  border-color:rgba(61,226,194,.55);
+  box-shadow:0 14px 38px rgba(0,0,0,.18);
+}
+.service-icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  color:var(--teal);background:rgba(61,226,194,.09);
+  border:1px solid rgba(61,226,194,.18);
+  border-radius:12px;font-size:1.3rem;
+}
+.service h3{font-size:1.06rem;margin:22px 0 9px}
+.service p{font-size:.84rem;color:var(--muted)}
+.projects{
+  display:grid;grid-template-columns:1fr 1fr;gap:22px;
+}
+.project{
+  border:1px solid var(--line);border-radius:17px;
+  background:var(--card);overflow:hidden;transition:.3s;
+}
+.project:hover{transform:translateY(-5px);border-color:rgba(61,226,194,.4)}
+.project-art{
+  height:230px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+  background:
+   radial-gradient(circle at 50% 50%,rgba(61,226,194,.22),transparent 50%),
+   linear-gradient(135deg,#12374a,#10172b);
+}
+.project:nth-child(2) .project-art{
+  background:
+   radial-gradient(circle at 50% 50%,rgba(98,111,244,.24),transparent 50%),
+   linear-gradient(135deg,#29254d,#10172b);
+}
+.project-art span{
+  font-size:2.2rem;font-weight:900;letter-spacing:-1.5px;
+  z-index:1;text-shadow:0 0 25px rgba(61,226,194,.35);
+}
+.project-body{padding:27px}
+.project-type{font-size:.68rem;color:var(--teal);letter-spacing:1.7px}
+.project h3{font-size:1.4rem;margin:10px 0}
+.project p{color:var(--muted);font-size:.88rem}
+.project-link{display:inline-block;color:var(--teal);font-size:.8rem;margin-top:18px;font-weight:800}
+.values{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.value{
+  border:1px solid var(--line);border-radius:14px;
+  padding:27px;background:rgba(255,255,255,.018);
+}
+.value h3{margin-bottom:9px}
+.value p{color:var(--muted);font-size:.87rem}
+.founder{
+  display:grid;grid-template-columns:180px 1fr;
+  align-items:center;gap:35px;padding:35px;
+  border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(130deg,#14253a,#0d1626);
+}
+.avatar{
+  width:150px;height:150px;border-radius:50%;
+  border:1px solid rgba(61,226,194,.5);
+  display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(61,226,194,.2),transparent 70%);
+  color:var(--teal);font-size:4rem;font-weight:900;
+}
+.founder h3{font-size:1.8rem}
+.founder small{color:var(--teal);letter-spacing:1.5px}
+.founder p{color:var(--muted);margin-top:12px}
+.contact-box{
+  border:1px solid rgba(61,226,194,.25);
+  border-radius:22px;text-align:center;padding:75px 25px;
+  background:
+   radial-gradient(ellipse at 50% 100%,rgba(61,226,194,.15),transparent 60%),
+   #101c2d;
+}
+.contact-box h2{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.15}
+.contact-box p{color:var(--muted);max-width:550px;margin:18px auto 27px}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+.footer-row{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:18px;
+}
+.footer-row p,.footer-row a{font-size:.78rem;color:var(--muted)}
+.footer-row a:hover{color:var(--teal)}
+@media(max-width:900px){
+ .services-grid{grid-template-columns:repeat(2,1fr)}
+ .hero-grid{grid-template-columns:1fr  .8fr}
+}
+@media(max-width:700px){
+ .nav-links{
+   display:none;position:absolute;top:77px;left:0;right:0;
+   background:#0d1627;padding:24px 5%;
+   border-bottom:1px solid var(--line);
+   flex-direction:column;align-items:flex-start;gap:20px;
+ }
+ .nav-links.open{display:flex}
+ .menu{display:block}
+ .nav-contact{display:none}
+ .hero-grid{grid-template-columns:1fr;padding:80px 0 65px}
+ .hero h1{font-size:clamp(3rem,12vw,4.5rem);letter-spacing:-2px}
+ .hero-art{min-height:350px}
+ .orb{width:250px}
+ .section{padding:75px 0}
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .projects{grid-template-columns:1fr}
+ .values{grid-template-columns:1fr}
+ .founder{grid-template-columns:1fr;padding:27px}
+ .avatar{width:115px;height:115px;font-size:3rem}
+}
+@media(max-width:430px){
+ .services-grid{grid-template-columns:1fr}
+ .hero h1{font-size:2.9rem}
+ .btn{width:100%}
+ .hero-art{min-height:310px}
+ .float-card{font-size:.68rem}
+ .fc-one{right:-2px}
+ .fc-two{left:-2px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
-
 <body>
-
 <header>
-  <nav class="container">
-    <a href="#home" class="brand">ALTECH<span>-PRO</span></a>
-
-    <button class="menu-btn" id="menuBtn"
-      aria-label="Toggle navigation" aria-expanded="false">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#founder">Founder</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<nav class="container nav">
+<a href="#home" class="brand">ALTECH<span>-PRO</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#founder">Founder</a></li>
+</ul>
+<a href="#contact" class="nav-contact">LET'S CONNECT ↗</a>
+<button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</nav>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="container">
-      <span class="eyebrow">Welcome to ALTECH-PRO</span>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="pill"><span class="dot"></span> Technology · Creativity · Innovation</div>
+<h1>Building Digital Solutions. <span class="gradient">Creating Possibilities.</span></h1>
+<p class="hero-copy">
+We are a technology brand focused on software development,
+IT solutions, digital creativity and innovation.
+We turn ideas into practical digital experiences.
+</p>
+<div class="hero-actions">
+<a href="#projects" class="btn btn-primary">Explore Our Work ↗</a>
+<a href="#contact" class="btn btn-secondary">Let's Connect</a>
+</div>
+<div class="hero-note">THINK DIFFERENTLY. BUILD INTELLIGENTLY.</div>
+</div>
+<div class="hero-art" aria-label="Abstract turquoise digital sphere">
+<div class="orb"><div class="orb-core">A<span style="color:#3de2c2">P</span></div></div>
+<div class="float-card fc-one"><b>INNOVATION</b>Ideas into reality</div>
+<div class="float-card fc-two"><b>DIGITAL FUTURE</b>Built with purpose</div>
+</div>
+</div>
+</section>
 
-      <h1>
-        Building Digital Solutions.
-        <span>Creating Possibilities.</span>
-      </h1>
+<section class="section" id="about">
+<div class="container about-grid">
+<div class="about-visual">
+<div class="about-symbol">AP</div>
+<small>THE ALTECH-PRO IDENTITY</small>
+</div>
+<div class="about-copy">
+<span class="kicker">01 / Who we are</span>
+<h2>Technology with <span class="gradient">purpose.</span></h2>
+<p>ALTECH-PRO is an independent technology brand focused on software development, information technology, digital solutions, research and innovation.</p>
+<p>We explore ideas, solve practical challenges and use technology to create meaningful digital experiences.</p>
+<p>Our ambition is to build useful solutions, develop technical excellence and contribute to a smarter digital future.</p>
+<a href="#services" class="btn btn-secondary" style="margin-top:12px">Discover Our Expertise ↗</a>
+</div>
+</div>
+</section>
 
-      <p>
-        We are a technology brand focused on software development,
-        IT solutions, digital creativity and innovation.
-        We turn ideas into practical digital experiences.
-      </p>
+<section class="section section-alt" id="services">
+<div class="container">
+<div class="section-heading">
+<span class="kicker">02 / What we do</span>
+<h2>Technology that moves <span class="gradient">ideas forward.</span></h2>
+<p>Combining technical thinking, creativity and practical problem-solving across digital disciplines.</p>
+</div>
+<div class="services-grid">
+<article class="service">
+<div class="service-icon">⌘</div>
+<h3>Software Development</h3>
+<p>Modern websites, web applications and software solutions designed around real needs.</p>
+</article>
+<article class="service">
+<div class="service-icon">⌁</div>
+<h3>IT Solutions</h3>
+<p>Technology support, digital infrastructure and practical information technology services.</p>
+</article>
+<article class="service">
+<div class="service-icon">◈</div>
+<h3>Digital Creativity</h3>
+<p>Responsive interfaces, user experiences and thoughtful digital design.</p>
+</article>
+<article class="service">
+<div class="service-icon">◎</div>
+<h3>Research & Learning</h3>
+<p>Technology research, programming education and continuous knowledge development.</p>
+</article>
+</div>
+</div>
+</section>
 
-      <div class="actions">
-        <a href="#projects" class="btn btn-primary">Explore Our Work</a>
-        <a href="#contact" class="btn btn-outline">Let's Connect</a>
-      </div>
-    </div>
-  </section>
+<section class="section" id="projects">
+<div class="container">
+<div class="section-heading">
+<span class="kicker">03 / Selected projects</span>
+<h2>Ideas becoming <span class="gradient">real solutions.</span></h2>
+<p>Digital initiatives and development work associated with the ALTECH-PRO journey.</p>
+</div>
+<div class="projects">
+<article class="project">
+<div class="project-art"><span>KESHTRADE</span></div>
+<div class="project-body">
+<span class="project-type">FINTECH · DIGITAL PLATFORM</span>
+<h3>KESHTRADE</h3>
+<p>A fintech platform in development, exploring digital wallets, financial services and trading-related products.</p>
+<a class="project-link" href="https://keshtrade.com" target="_blank" rel="noopener">VISIT PROJECT ↗</a>
+</div>
+</article>
+<article class="project">
+<div class="project-art"><span>CACOM</span></div>
+<div class="project-body">
+<span class="project-type">EDTECH · DIGITAL LEARNING</span>
+<h3>CACOM Examination Portal</h3>
+<p>An educational technology initiative for online examinations, student access and academic assessment management.</p>
+<a class="project-link" href="https://github.com/adebayoolachide-ux" target="_blank" rel="noopener">EXPLORE GITHUB ↗</a>
+</div>
+</article>
+</div>
+</div>
+</section>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-heading">
-        <small>Who We Are</small>
-        <h2>Technology with purpose.</h2>
-        <p>Innovation begins with understanding problems and creating useful solutions.</p>
-      </div>
+<section class="section section-alt">
+<div class="container">
+<div class="section-heading">
+<span class="kicker">04 / Our philosophy</span>
+<h2>Driven by the right <span class="gradient">principles.</span></h2>
+</div>
+<div class="values">
+<div class="value"><h3>Innovation</h3><p>Exploring new ideas and using technology to create useful possibilities.</p></div>
+<div class="value"><h3>Excellence</h3><p>Taking care with our work, learning continuously and improving every solution.</p></div>
+<div class="value"><h3>Purpose</h3><p>Building with intention and focusing on meaningful outcomes.</p></div>
+</div>
+</div>
+</section>
 
-      <div class="about-grid">
-        <div class="about-copy">
-          <p>
-            ALTECH-PRO is a technology and digital innovation brand
-            established to explore, develop and deliver practical
-            technology solutions.
-          </p>
-          <p>
-            Our interests span software engineering, website development,
-            IT services, digital transformation, research and technology education.
-          </p>
-          <p>
-            We believe technology should be useful, accessible,
-            reliable and designed around real-world needs.
-          </p>
-        </div>
+<section class="section" id="founder">
+<div class="container">
+<div class="section-heading">
+<span class="kicker">05 / Leadership</span>
+<h2>The vision behind <span class="gradient">the brand.</span></h2>
+</div>
+<div class="founder">
+<div class="avatar">A</div>
+<div>
+<h3>Ayobami Lachide</h3>
+<small>FOUNDER · ALTECH-PRO</small>
+<p>A technology enthusiast, developer, researcher and educator with interests in programming, software development, IT and digital innovation.</p>
+<p>ALTECH-PRO represents a commitment to learning, building and transforming ideas into useful digital experiences.</p>
+<a class="project-link" href="https://github.com/adebayoolachide-ux" target="_blank" rel="noopener">VIEW GITHUB PROFILE ↗</a>
+</div>
+</div>
+</div>
+</section>
 
-        <div class="brand-card">
-          <div class="brand-symbol">A</div>
-          <h3>ALTECH-PRO</h3>
-          <p>Technology. Creativity. Innovation.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-heading">
-        <small>What We Do</small>
-        <h2>Our areas of focus</h2>
-        <p>Technology services and digital solutions for modern needs.</p>
-      </div>
-
-      <div class="grid">
-        <article class="service-card">
-          <div class="service-icon">⌘</div>
-          <h3>Software Development</h3>
-          <p>
-            Website development, web applications, custom software
-            and practical digital products.
-          </p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">◇</div>
-          <h3>IT Solutions</h3>
-          <p>
-            Technology support, systems, technical consulting
-            and IT infrastructure solutions.
-          </p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">✳</div>
-          <h3>Digital Design</h3>
-          <p>
-            User-focused interfaces, responsive layouts
-            and creative digital experiences.
-          </p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">◎</div>
-          <h3>Research & Education</h3>
-          <p>
-            Technology research, learning resources,
-            digital education and knowledge sharing.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <div class="section-heading">
-        <small>Selected Work</small>
-        <h2>Projects and innovation</h2>
-        <p>A selection of projects associated with our development work.</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card">
-          <span class="project-tag">Fintech Project</span>
-          <h3>KESHTRADE</h3>
-          <p>
-            A fintech platform project focused on digital wallets,
-            payment experiences and trading-related services.
-          </p>
-          <a href="https://keshtrade.com" target="_blank" rel="noopener">
-            Explore KESHTRADE ↗
-          </a>
-        </article>
-
-        <article class="project-card">
-          <span class="project-tag">Educational Technology</span>
-          <h3>CACOM Examination Portal</h3>
-          <p>
-            An online examination management project designed
-            around student access, examination administration,
-            assessments and results.
-          </p>
-          <a href="https://github.com/adebayoolachide-ux"
-             target="_blank" rel="noopener">
-            View GitHub Profile ↗
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="founder" id="founder">
-    <div class="container">
-      <div class="section-heading">
-        <small>Leadership</small>
-        <h2>Meet the founder</h2>
-      </div>
-
-      <div class="founder-card">
-        <h3>Ayobami Lachide</h3>
-        <div class="founder-role">
-          Founder & Technology Professional
-        </div>
-        <p>
-          Interested in software development, programming,
-          information technology, research, education and
-          digital innovation.
-        </p>
-        <p style="margin-top:14px">
-          Through ALTECH-PRO, the vision is to combine
-          technical knowledge, creativity and problem-solving
-          to build useful digital solutions.
-        </p>
-        <a class="btn btn-outline"
-           style="margin-top:22px"
-           href="https://github.com/adebayoolachide-ux"
-           target="_blank" rel="noopener">
-          Visit My GitHub
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <h2>Have an idea? Let's build it.</h2>
-        <p>
-          Interested in software development, technology collaboration
-          or digital solutions? Let's connect.
-        </p>
-        <a class="btn btn-primary"
-           href="https://github.com/adebayoolachide-ux"
-           target="_blank" rel="noopener">
-          Connect on GitHub
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="section section-alt" id="contact">
+<div class="container">
+<div class="contact-box">
+<span class="kicker">06 / Get in touch</span>
+<h2>Have an idea? <span class="gradient">Let's build it.</span></h2>
+<p>Let's connect, explore opportunities and turn promising ideas into meaningful digital experiences.</p>
+<a class="btn btn-primary" href="https://github.com/adebayoolachide-ux" target="_blank" rel="noopener">CONNECT WITH ALTECH-PRO ↗</a>
+</div>
+</div>
+</section>
 </main>
 
 <footer>
-  <div class="container footer-content">
-    <div><strong>ALTECH-PRO</strong> · Technology. Creativity. Innovation.</div>
-    <div>© <span id="year"></span> ALTECH-PRO. All rights reserved.</div>
-  </div>
+<div class="container footer-row">
+<a href="#home" class="brand">ALTECH<span>-PRO</span></a>
+<p>Technology · Creativity · Innovation</p>
+<a href="https://github.com/adebayoolachide-ux" target="_blank" rel="noopener">GitHub ↗</a>
+<p>© <span id="year"></span> ALTECH-PRO</p>
+</div>
 </footer>
 
 <script>
-  const menuBtn = document.getElementById("menuBtn");
-  const navLinks = document.getElementById("navLinks");
-
-  menuBtn.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.textContent = open ? "✕" : "☰";
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.textContent = "☰";
-    });
-  });
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+const menu=document.getElementById("menu");
+const links=document.getElementById("navLinks");
+menu.addEventListener("click",()=>{
+ const open=links.classList.toggle("open");
+ menu.textContent=open?"✕":"☰";
+ menu.setAttribute("aria-expanded",String(open));
+});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+ links.classList.remove("open");
+ menu.textContent="☰";
+ menu.setAttribute("aria-expanded","false");
+}));
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-
 </body>
 </html>
+
