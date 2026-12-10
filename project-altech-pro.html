@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Explore how Ayobami Lachide planned and developed the ALTECH-PRO official website using HTML, CSS, JavaScript and GitHub Pages.">
+  <meta property="og:title" content="ALTECH-PRO Website Case Study">
+  <meta property="og:description" content="A web development project by Ayobami Lachide.">
+  <title>ALTECH-PRO Website Case Study | ALTECH-PRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070b16;
+      --panel: #101c30;
+      --panel2: #14243a;
+      --text: #f4f8ff;
+      --muted: #a7b5c8;
+      --cyan: #39d9e8;
+      --teal: #20c6b4;
+      --border: rgba(160,190,220,.15);
+      --width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(27,190,207,.12), transparent 30%),
+        radial-gradient(circle at 10% 55%, rgba(29,100,160,.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--width), calc(100% - 44px));
+      margin: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,11,22,.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font: 700 1.35rem "Space Grotesk", sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .logo small {
+      display: block;
+      color: #8596ad;
+      font: 500 .53rem "DM Sans", sans-serif;
+      letter-spacing: .2em;
+      margin-top: -4px;
+    }
+
+    .back-link {
+      color: var(--cyan);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 100px 0 75px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(7,11,22,.97), rgba(7,11,22,.72)),
+        url("altech-bg-cubes.jpg") center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--cyan);
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.15;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 23px 0;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      letter-spacing: -.06em;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #fff, #73e8ed 60%, #34c4b1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 710px;
+      color: #b8c5d6;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: .88rem;
+      transition: .25s;
+    }
+
+    .primary {
+      color: #041019;
+      background: linear-gradient(110deg, var(--teal), var(--cyan));
+    }
+
+    .secondary {
+      color: white;
+      border: 1px solid rgba(56,216,232,.45);
+      background: rgba(14,30,47,.5);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .project-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-top: 60px;
+    }
+
+    .meta-item {
+      padding: 17px;
+      background: rgba(15,27,45,.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .meta-item small {
+      display: block;
+      color: #8fa1b6;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-top: 5px;
+      font-size: .9rem;
+    }
+
+    .section {
+      padding: 85px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      max-width: 750px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.04em;
+      margin: 15px 0;
+    }
+
+    .section-heading p,
+    .content p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+    }
+
+    .content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 13px;
+    }
+
+    .content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-panel {
+      padding: 30px;
+      background: linear-gradient(140deg, rgba(18,37,57,.95), rgba(9,17,31,.95));
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .highlight-panel h3 {
+      color: var(--cyan);
+      margin-bottom: 13px;
+    }
+
+    .highlight-panel p {
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 23px;
+      background: rgba(16,28,48,.75);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: .25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(57,217,232,.5);
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--cyan);
+      background: rgba(57,217,232,.1);
+      margin-bottom: 17px;
+      font-size: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    .process {
+      display: grid;
+      gap: 0;
+      max-width: 850px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 20px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      border: 1px solid rgba(57,217,232,.4);
+      border-radius: 8px;
+      font: 700 1rem "Space Grotesk", sans-serif;
+    }
+
+    .process-step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 7px;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tech {
+      padding: 11px 17px;
+      color: #dffcff;
+      border: 1px solid rgba(57,217,232,.3);
+      background: rgba(57,217,232,.07);
+      border-radius: 6px;
+      font-size: .87rem;
+      font-weight: 600;
+    }
+
+    .result-panel {
+      padding: 40px;
+      background:
+        linear-gradient(100deg, rgba(7,15,29,.96), rgba(9,27,40,.91)),
+        url("altech-bg-crystal.jpg") center/cover;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .result-panel h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 15px 0;
+    }
+
+    .result-panel p {
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .result-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .developer-note {
+      padding: 24px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(16,28,48,.7);
+      margin-top: 30px;
+    }
+
+    .developer-note p {
+      color: #c1cfde;
+    }
+
+    .footer {
+      padding: 30px 0;
+      background: #060a13;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer p {
+      color: #8594a7;
+      font-size: .8rem;
+    }
+
+    .footer a {
+      color: var(--cyan);
+      font-size: .85rem;
+    }
+
+    @media(max-width: 800px) {
+      .project-meta {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .hero {
+        padding: 75px 0 55px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .two-columns,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-meta {
+        gap: 9px;
+      }
+
+      .meta-item {
+        padding: 13px;
+      }
+
+      .meta-item strong {
+        font-size: .82rem;
+      }
+
+      .result-panel {
+        padding: 25px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      ALTECH<span>-PRO</span>
+      <small>TECHNOLOGY • INNOVATION</small>
+    </a>
+
+    <a class="back-link" href="index.html">← Back to homepage</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- PROJECT HERO -->
+
+  <section class="hero">
+    <div class="container">
+
+      <span class="eyebrow">Project case study / 01</span>
+
+      <h1>
+        ALTECH-PRO
+        <span class="gradient">Official Website</span>
+      </h1>
+
+      <p class="hero-description">
+        Designing and developing a professional digital presence
+        for a technology brand — bringing its identity, services,
+        projects and communication channels together in one
+        responsive website.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary"
+           href="https://www.altech-pro.website/"
+           target="_blank" rel="noopener">
+          Visit live website ↗
+        </a>
+
+        <a class="btn secondary" href="#overview">
+          Explore the case study ↓
+        </a>
+      </div>
+
+      <div class="project-meta">
+
+        <div class="meta-item">
+          <small>Project</small>
+          <strong>ALTECH-PRO Website</strong>
+        </div>
+
+        <div class="meta-item">
+          <small>My role</small>
+          <strong>Web Developer</strong>
+        </div>
+
+        <div class="meta-item">
+          <small>Focus</small>
+          <strong>Web Development & UI</strong>
+        </div>
+
+        <div class="meta-item">
+          <small>Status</small>
+          <strong>Live online</strong>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- OVERVIEW -->
+
+  <section class="section" id="overview">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">01 / Overview</span>
+        <h2>Giving a technology brand a <span class="gradient">digital identity.</span></h2>
+        <p>
+          A professional website should do more than look attractive.
+          It should communicate what a brand represents, what it offers
+          and how people can connect with it.
+        </p>
+      </div>
+
+      <div class="two-columns">
+
+        <div class="content">
+          <h3>About the project</h3>
+
+          <p>
+            ALTECH-PRO is a technology and digital solutions brand
+            focused on web development, software, IT solutions,
+            research and digital learning.
+          </p>
+
+          <p>
+            The official website was developed to establish a central
+            online presence for the brand and present its identity,
+            services, projects and founder in a structured and
+            professional way.
+          </p>
+        </div>
+
+        <div class="highlight-panel">
+          <h3>Project objective</h3>
+
+          <p>
+            Develop a modern, responsive and professional website
+            that communicates the ALTECH-PRO brand, introduces its
+            services, showcases selected work and makes it easy
+            for visitors to initiate contact.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CHALLENGE AND SOLUTION -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">02 / Problem & solution</span>
+        <h2>From a brand idea to a <span class="gradient">working website.</span></h2>
+      </div>
+
+      <div class="two-columns">
+
+        <div class="content">
+          <h3>The challenge</h3>
+
+          <p>
+            The brand needed a central digital platform that could
+            communicate its professional identity and present several
+            areas of technology work without making the experience
+            confusing or difficult to navigate.
+          </p>
+
+          <p>
+            The website also needed to work across different screen
+            sizes and provide direct ways for visitors to make enquiries.
+          </p>
+        </div>
+
+        <div class="content">
+          <h3>The solution</h3>
+
+          <p>
+            I developed a single-page website using HTML, CSS and
+            JavaScript. The design uses a dark visual identity with
+            cyan and teal accents, structured content sections and
+            responsive layouts.
+          </p>
+
+          <p>
+            I also implemented mobile navigation, interactive
+            elements, contact links and a form that prepares an
+            email enquiry through the visitor's email application.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FEATURES -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">03 / Key features</span>
+        <h2>What the website <span class="gradient">delivers.</span></h2>
+        <p>
+          The platform brings together the essential elements
+          of a professional technology brand website.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Responsive Interface</h3>
+          <p>
+            Layouts designed to adapt to desktop, tablet and mobile
+            screen sizes.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">▤</div>
+          <h3>Brand Presentation</h3>
+          <p>
+            A dedicated introduction to ALTECH-PRO, its identity,
+            purpose and direction.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">◈</div>
+          <h3>Services Showcase</h3>
+          <p>
+            Clearly organised sections explaining the brand's
+            technology and digital service areas.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">▣</div>
+          <h3>Project Portfolio</h3>
+          <p>
+            A section for presenting selected projects and
+            directing visitors to related platforms.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">✉</div>
+          <h3>Contact Integration</h3>
+          <p>
+            Direct email, WhatsApp and GitHub links, with an
+            enquiry form that prepares an email.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">↗</div>
+          <h3>Interactive Experience</h3>
+          <p>
+            Mobile menu, scroll effects, reveal animations and
+            smooth navigation between sections.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DEVELOPMENT PROCESS -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">04 / Development process</span>
+        <h2>How I approached the <span class="gradient">development.</span></h2>
+      </div>
+
+      <div class="process">
+
+        <article class="process-step">
+          <div class="step-number">01</div>
+          <div>
+            <h3>Planning and structure</h3>
+            <p>
+              Established the purpose of the website, its target
+              visitors and the sections needed to communicate the brand.
+            </p>
+          </div>
+        </article>
+
+        <article class="process-step">
+          <div class="step-number">02</div>
+          <div>
+            <h3>Interface and visual design</h3>
+            <p>
+              Developed a dark navy visual direction with cyan and
+              teal accents, typography, content hierarchy and
+              responsive layout decisions.
+            </p>
+          </div>
+        </article>
+
+        <article class="process-step">
+          <div class="step-number">03</div>
+          <div>
+            <h3>Frontend development</h3>
+            <p>
+              Wrote the website structure with HTML, styled its
+              components with CSS and implemented interactive
+              behaviour using JavaScript.
+            </p>
+          </div>
+        </article>
+
+        <article class="process-step">
+          <div class="step-number">04</div>
+          <div>
+            <h3>Testing and refinement</h3>
+            <p>
+              Reviewed the website's presentation and mobile
+              responsiveness, then refined the layout and
+              navigation to improve the visitor experience.
+            </p>
+          </div>
+        </article>
+
+        <article class="process-step">
+          <div class="step-number">05</div>
+          <div>
+            <h3>Deployment and publication</h3>
+            <p>
+              Published the website through GitHub Pages and
+              connected it to the ALTECH-PRO custom domain.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TECHNOLOGIES -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">05 / Technology stack</span>
+        <h2>Tools used to bring it <span class="gradient">to life.</span></h2>
+        <p>
+          The project uses core frontend technologies and
+          version-control and hosting tools.
+        </p>
+      </div>
+
+      <div class="tech-list">
+        <span class="tech">HTML5</span>
+        <span class="tech">CSS3</span>
+        <span class="tech">JavaScript</span>
+        <span class="tech">GitHub</span>
+        <span class="tech">GitHub Pages</span>
+        <span class="tech">Custom Domain</span>
+      </div>
+
+      <div class="developer-note">
+        <p>
+          <strong>My contribution:</strong> I personally wrote most
+          of the website's code and handled the development of its
+          structure, styling and interactive features. I also worked
+          on publishing the website and connecting its domain.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- OUTCOME -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="result-panel">
+
+        <span class="eyebrow">06 / Project outcome</span>
+
+        <h2>
+          A live digital presence for
+          <span class="gradient">ALTECH-PRO.</span>
+        </h2>
+
+        <p>
+          The completed project provides ALTECH-PRO with a public
+          website where visitors can learn about the brand, explore
+          its services and selected projects, discover its founder
+          and make contact.
+        </p>
+
+        <div class="result-links">
+
+          <a class="btn primary"
+             href="https://www.altech-pro.website/"
+             target="_blank" rel="noopener">
+            Visit live website ↗
+          </a>
+
+          <a class="btn secondary"
+             href="https://github.com/adebayoolachide-ux"
+             target="_blank" rel="noopener">
+            View GitHub profile ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- NEXT PROJECT -->
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">What's next</span>
+        <h2>More projects. More <span class="gradient">possibilities.</span></h2>
+        <p>
+          This is one part of my ongoing work across web development,
+          software, educational technology and research.
+        </p>
+      </div>
+
+      <a class="btn secondary" href="index.html#projects">
+        ← Explore all projects
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container footer-inner">
+
+    <a class="logo" href="index.html">
+      ALTECH<span>-PRO</span>
+      <small>THINK BEYOND. BUILD WHAT MATTERS.</small>
+    </a>
+
+    <p>
+      © <span id="year"></span> ALTECH-PRO. All rights reserved.
+    </p>
+
+    <a href="mailto:adebayoolachide@gmail.com">
+      Contact the developer ↗
+    </a>
+
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
