@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="CACOM Online CBT Examination Portal — a digital examination management project by ALTECH-PRO.">
+  <title>CACOM Online CBT Portal | ALTECH-PRO</title>
+
+  <style>
+    :root {
+      --bg: #070b16;
+      --panel: #101827;
+      --panel2: #0c1422;
+      --cyan: #00e5ff;
+      --blue: #168bff;
+      --white: #f5f8ff;
+      --muted: #a5b2c8;
+      --border: rgba(255,255,255,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7,11,22,.92);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .back {
+      color: var(--cyan);
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 105px 0 85px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(0,229,255,.14), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(22,139,255,.13), transparent 35%),
+        linear-gradient(135deg, #070b16, #0b1930);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,.35);
+      background: rgba(0,229,255,.07);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: 1.08;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .primary {
+      color: #041018;
+      background: var(--cyan);
+    }
+
+    .primary:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .secondary {
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+
+    .secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      font-size: clamp(27px, 4vw, 40px);
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      color: var(--cyan);
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 35px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 27px;
+      background: linear-gradient(145deg, var(--panel), var(--panel2));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .card h3 {
+      color: var(--cyan);
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .card li {
+      margin: 7px 0;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 30px;
+      color: #ffd98a;
+      background: rgba(255,190,70,.10);
+      border: 1px solid rgba(255,190,70,.3);
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 20px;
+    }
+
+    .stack span {
+      padding: 9px 15px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,229,255,.25);
+      background: rgba(0,229,255,.06);
+      color: #d9faff;
+      font-size: 13px;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, rgba(0,229,255,.10), rgba(22,139,255,.08));
+      border: 1px solid rgba(0,229,255,.2);
+      border-radius: 14px;
+      padding: 35px;
+    }
+
+    .highlight p {
+      color: var(--muted);
+      max-width: 850px;
+    }
+
+    .cta {
+      text-align: center;
+      background:
+        radial-gradient(circle at center, rgba(0,229,255,.10), transparent 60%),
+        #0a1220;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin: 15px auto 25px;
+      max-width: 650px;
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wide {
+        grid-column: auto;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      nav {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="index.html">ALTECH<span>-PRO</span></a>
+        <a class="back" href="index.html">← Back to Homepage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">ALTECH-PRO PROJECT CASE STUDY</span>
+
+        <h1>
+          CACOM Online <span>CBT Examination Portal</span>
+        </h1>
+
+        <p>
+          A digital examination management platform designed to support
+          online assessments, student access, academic administration
+          and structured examination processes for a Bible training institution.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary"
+             href="https://cacom-bible-explorer.lovable.app/"
+             target="_blank" rel="noopener">
+            Visit Examination Portal ↗
+          </a>
+
+          <a class="btn secondary" href="index.html#projects">
+            Explore More Projects
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <span class="status">● UNDER DEVELOPMENT</span>
+
+        <h2 class="section-title">Project <span>Overview</span></h2>
+
+        <p class="intro">
+          CACOM Online CBT Examination Portal is a web-based examination
+          project developed for CACOM Bible Explorer Interdenominational
+          Institute. The goal is to provide a structured digital environment
+          where students can access examinations and administrators can
+          manage examination activities.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Project</h3>
+            <p>CACOM Online CBT Examination Portal</p>
+          </div>
+
+          <div class="card">
+            <h3>Institution</h3>
+            <p>CACOM Bible Explorer Interdenominational Institute</p>
+          </div>
+
+          <div class="card">
+            <h3>My Role</h3>
+            <p>Project Developer, System Designer and Platform Builder</p>
+          </div>
+
+          <div class="card">
+            <h3>Development Status</h3>
+            <p>Under development and undergoing testing and refinement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">The <span>Challenge</span></h2>
+
+        <p class="intro">
+          The project aims to make examination administration more organised
+          by moving key examination activities into a central online platform.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Examination Management</h3>
+            <p>
+              Provide an organised way to create, manage and administer
+              online examinations.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Student Access</h3>
+            <p>
+              Provide students with individual accounts and a structured
+              way to access their examination activities.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Question Management</h3>
+            <p>
+              Support the preparation and management of objective and
+              theory examination questions.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Administrative Control</h3>
+            <p>
+              Provide authorised administrators and lecturers with
+              appropriate examination-management access.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Platform <span>Features</span></h2>
+
+        <p class="intro">
+          The system is being developed around role-based access and
+          examination workflows.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>01. Role-Based Access</h3>
+            <p>
+              Separate access for administrators, lecturers and students,
+              with permissions based on their roles.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>02. Online Examinations</h3>
+            <p>
+              An examination environment intended to support objective
+              and theory assessments.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>03. Question Management</h3>
+            <p>
+              Examination question organisation, with bulk CSV question
+              upload included in the planned workflow.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>04. Student Accounts</h3>
+            <p>
+              Student account access, including a password-change process
+              for improved account management.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>05. Examination Administration</h3>
+            <p>
+              Administrative tools for organising examination activities
+              and managing access.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>06. Results Management</h3>
+            <p>
+              Results-management functionality as part of the planned
+              examination workflow.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Technology & <span>Tools</span></h2>
+
+        <p class="intro">
+          The project uses a web-based development workflow and a hosted
+          application environment.
+        </p>
+
+        <div class="highlight">
+          <h3>Development Stack</h3>
+
+          <div class="stack">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Lovable</span>
+            <span>Web Technologies</span>
+            <span>Backend & Database Integration</span>
+          </div>
+
+          <p style="margin-top:20px;">
+            The platform is being built and refined using a combination
+            of web technologies and development tools. This case study
+            reflects the project scope and current development direction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">My <span>Contribution</span></h2>
+
+        <div class="grid">
+          <div class="card">
+            <h3>System Planning</h3>
+            <p>
+              Defined the project direction, user roles and examination
+              workflow requirements.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Platform Development</h3>
+            <p>
+              Worked on building the online examination platform and
+              configuring its major application components.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Testing & Refinement</h3>
+            <p>
+              Tested student and administrative workflows and identified
+              areas requiring further improvement.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Feature Development</h3>
+            <p>
+              Worked on examination access, question management and
+              the overall user experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2 class="section-title">Building Better <span>Digital Experiences</span></h2>
+
+        <p>
+          This project represents my work in developing practical
+          digital solutions for education and institutional administration.
+          More improvements are being made as development continues.
+        </p>
+
+        <div class="actions" style="justify-content:center;">
+          <a class="btn primary"
+             href="https://cacom-bible-explorer.lovable.app/"
+             target="_blank" rel="noopener">
+            Open CACOM Portal ↗
+          </a>
+
+          <a class="btn secondary" href="index.html">
+            Back to ALTECH-PRO
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> ALTECH-PRO. Think beyond. Build what matters.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
