@@ -1,375 +1,1799 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b16">
-  <meta name="description" content="ALTECH-PRO is a technology and digital solutions brand focused on web development, software, research, digital experiences and practical innovation.">
+  <meta name="description" content="ALTECH-PRO is a technology and digital solutions brand focused on web development, software, research and practical innovation.">
   <meta name="author" content="Ayobami Lachide">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ALTECH-PRO | Think beyond. Build what matters.">
-  <meta property="og:description" content="Technology, creativity and practical digital solutions by ALTECH-PRO.">
+  <meta property="og:title" content="ALTECH-PRO | Think Beyond. Build What Matters.">
+  <meta property="og:description" content="Technology, creativity and practical digital solutions.">
   <meta property="og:url" content="https://www.altech-pro.website/">
-  <title>ALTECH-PRO | Think beyond. Build what matters.</title>
+
+  <title>ALTECH-PRO | Think Beyond. Build What Matters.</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{--bg:#070b16;--bg2:#0b1222;--panel:#101a2d;--panel2:#0d1728;--text:#f4f7fb;--muted:#a5b1c4;--line:rgba(164,190,220,.15);--cyan:#38d8e8;--teal:#19c6b2;--gold:#d9b86c;--max:1160px}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 78% 10%,rgba(18,160,178,.13),transparent 28%),radial-gradient(circle at 8% 48%,rgba(27,102,157,.12),transparent 32%),linear-gradient(135deg,#070b16,#0a1020 55%,#07111c)}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    button,input,textarea{font:inherit}
-    .container{width:min(var(--max),calc(100% - 44px));margin:auto}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}
-    .section{padding:105px 0;position:relative}
-    .section-heading{max-width:720px;margin-bottom:45px}
-    .section-heading h2{font:600 clamp(2rem,4vw,3.3rem)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.045em;margin:17px 0}
-    .section-heading p{color:var(--muted);max-width:620px}
-    .gradient-text{background:linear-gradient(100deg,#fff 5%,#71e6ec 55%,#38b9aa);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:7px;border:1px solid transparent;font-weight:700;font-size:.91rem;transition:.25s;cursor:pointer}
-    .btn-primary{background:linear-gradient(110deg,var(--teal),var(--cyan));color:#041018;box-shadow:0 8px 30px rgba(32,202,194,.15)}
-    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(32,202,194,.28)}
-    .btn-outline{border-color:rgba(116,216,225,.35);color:#eafcff;background:rgba(14,30,47,.45)}
-    .btn-outline:hover{border-color:var(--cyan);background:rgba(56,216,232,.08);transform:translateY(-3px)}
-    .site-header{position:fixed;z-index:1000;top:0;left:0;width:100%;background:rgba(7,11,22,.78);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.25s}
-    .site-header.scrolled{border-color:var(--line);background:rgba(7,11,22,.94)}
-    .nav-wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-    .brand{font:700 1.35rem "Space Grotesk",sans-serif;letter-spacing:.04em;white-space:nowrap}
-    .brand span{color:var(--cyan)}
-    .brand small{display:block;font:500 .55rem "DM Sans",sans-serif;letter-spacing:.28em;color:#8293a9;margin-top:-3px}
-    .nav-links{display:flex;align-items:center;gap:27px}
-    .nav-links a{font-size:.86rem;color:#c3ccda;transition:.2s}
-    .nav-links a:hover{color:var(--cyan)}
-    .nav-links .nav-cta{padding:9px 15px;border:1px solid rgba(56,216,232,.4);border-radius:5px;color:#eaffff}
-    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:6px;padding:8px 11px;font-size:1.2rem}
-    .hero{min-height:780px;display:flex;align-items:center;padding:145px 0 95px;position:relative;isolation:isolate;overflow:hidden}
-    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,11,22,.98) 0%,rgba(7,11,22,.87) 48%,rgba(7,11,22,.46) 100%),url("altech-bg-cubes.jpg") center/cover no-repeat;opacity:.92}
-    .hero:after{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:4%;top:20%;border:1px solid rgba(56,216,232,.12);border-radius:50%;box-shadow:0 0 0 55px rgba(56,216,232,.025),0 0 0 110px rgba(56,216,232,.02)}
-    .hero-content{max-width:760px}
-    .hero h1{font:700 clamp(3.2rem,7vw,6.5rem)/.99 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:24px 0}
-    .hero h1 span{display:block}
-    .hero-copy{max-width:610px;color:#b4c0d1;font-size:1.08rem}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
-    .hero-meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:54px;color:#8f9eb2;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-    .hero-meta strong{display:block;color:#f1f8ff;font:600 1rem "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-    .about-visual{min-height:430px;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(145deg,rgba(17,48,66,.45),rgba(8,15,28,.9)),url("altech-bg-crystal.jpg") center/cover}
-    .about-visual:after{content:"ALTECH-PRO";position:absolute;bottom:24px;left:25px;font:700 clamp(1.6rem,4vw,3rem) "Space Grotesk",sans-serif;letter-spacing:.05em;color:rgba(255,255,255,.75)}
-    .about-visual .visual-tag{position:absolute;top:25px;right:25px;border:1px solid rgba(56,216,232,.35);padding:8px 12px;border-radius:30px;color:var(--cyan);font-size:.72rem;letter-spacing:.12em}
-    .about-copy h2{font:600 clamp(2rem,4vw,3.15rem)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:17px 0 20px}
-    .about-copy p{color:var(--muted);margin-bottom:15px}
-    .about-points{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:27px}
-    .about-point{padding:15px;border:1px solid var(--line);border-radius:8px;background:rgba(16,26,45,.55);color:#dbe6f2;font-size:.87rem}
-    .about-point b{display:block;color:var(--cyan);font:600 1.2rem "Space Grotesk",sans-serif}
-    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .service-card{padding:27px 24px;min-height:220px;background:linear-gradient(145deg,rgba(18,31,52,.9),rgba(10,17,31,.85));border:1px solid var(--line);border-radius:10px;transition:.3s}
-    .service-card:hover{transform:translateY(-6px);border-color:rgba(56,216,232,.45);box-shadow:0 18px 40px rgba(0,0,0,.2)}
-    .service-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:9px;background:rgba(56,216,232,.1);color:var(--cyan);font-size:1.2rem;margin-bottom:20px}
-    .service-card h3{font:600 1.15rem "Space Grotesk",sans-serif;margin-bottom:9px}
-    .service-card p{color:var(--muted);font-size:.9rem}
-    .feature{padding:0}
-    .feature-panel{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;min-height:400px;display:flex;align-items:center;padding:55px;background:linear-gradient(90deg,rgba(7,13,25,.97),rgba(7,13,25,.72)),url("altech-transition-tech.jpg") center/cover}
-    .feature-content{max-width:620px}
-    .feature h2{font:600 clamp(2rem,4vw,3.2rem)/1.1 "Space Grotesk",sans-serif;margin:18px 0}
-    .feature p{color:#b5c2d2;margin-bottom:25px}
-    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .project-card{background:linear-gradient(150deg,#111d31,#0b1322);border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:.3s}
-    .project-card:hover{transform:translateY(-6px);border-color:rgba(56,216,232,.4)}
-    .project-top{height:170px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(39,199,207,.18),transparent 58%),linear-gradient(135deg,#14283b,#0a1221);font:700 2rem "Space Grotesk",sans-serif;color:rgba(224,250,255,.82);letter-spacing:.08em}
-    .project-body{padding:23px}
-    .project-type{color:var(--cyan);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
-    .project-body h3{font:600 1.2rem "Space Grotesk",sans-serif;margin:9px 0}
-    .project-body p{color:var(--muted);font-size:.88rem;min-height:72px}
-    .project-link{display:inline-flex;margin-top:17px;color:#d9fbff;font-size:.85rem;font-weight:700;border-bottom:1px solid rgba(56,216,232,.45);padding-bottom:4px}
-    .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-    .value-card{padding:24px 20px;border-top:2px solid rgba(56,216,232,.55);background:rgba(16,26,45,.52)}
-    .value-card h3{font:600 1.05rem "Space Grotesk",sans-serif;margin-bottom:8px}
-    .value-card p{color:var(--muted);font-size:.86rem}
-    .founder-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
-    .founder-photo-wrap{position:relative;max-width:430px}
-    .founder-photo-wrap:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(56,216,232,.42);border-radius:12px}
-    .founder-photo{position:relative;width:100%;height:510px;object-fit:cover;object-position:center 28%;border-radius:12px;filter:grayscale(100%);border:1px solid var(--line)}
-    .founder-copy h2{font:600 clamp(2rem,4vw,3.2rem)/1.1 "Space Grotesk",sans-serif;margin:17px 0}
-    .founder-name{font:600 1.15rem "Space Grotesk",sans-serif;color:#fff;margin-bottom:3px}
-    .founder-role{color:var(--cyan);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
-    .founder-copy p{color:var(--muted);margin-bottom:15px}
-    .founder-signoff{margin-top:25px;color:#d8e7f2;font:600 1.05rem "Space Grotesk",sans-serif}
-    .contact-section{background:linear-gradient(180deg,transparent,rgba(11,24,39,.6))}
-    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px}
-    .contact-intro p{color:var(--muted);margin:18px 0 25px}
-    .contact-methods{display:grid;gap:12px}
-    .contact-method{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:9px;background:rgba(16,26,45,.65);transition:.2s}
-    .contact-method:hover{border-color:rgba(56,216,232,.45);transform:translateX(3px)}
-    .contact-method .method-icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(56,216,232,.1);border-radius:8px;color:var(--cyan);font-size:1.15rem}
-    .contact-method small{display:block;color:#8495aa;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
-    .contact-method strong{font-size:.93rem;overflow-wrap:anywhere}
-    .contact-form{padding:30px;background:rgba(15,26,44,.78);border:1px solid var(--line);border-radius:12px}
-    .contact-form h3{font:600 1.35rem "Space Grotesk",sans-serif;margin-bottom:7px}
-    .contact-form>p{color:var(--muted);font-size:.86rem;margin-bottom:22px}
-    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    .field{margin-bottom:14px}
-    .field label{display:block;color:#c6d2e1;font-size:.8rem;margin-bottom:7px}
-    .field input,.field textarea{width:100%;background:#091321;border:1px solid rgba(164,190,220,.2);border-radius:6px;padding:12px 13px;color:#fff;outline:none}
-    .field input:focus,.field textarea:focus{border-color:var(--cyan)}
-    .field textarea{min-height:125px;resize:vertical}
-    .contact-form .btn{width:100%}
-    .form-note{font-size:.74rem;color:#8293a9;margin-top:12px;text-align:center}
-    .footer{padding:28px 0;border-top:1px solid var(--line);background:#060a13}
-    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .footer p{color:#7f8da1;font-size:.8rem}
-    .footer-links{display:flex;gap:18px;color:#aab7c8;font-size:.82rem}
-    .footer-links a:hover{color:var(--cyan)}
-    .back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:1px solid rgba(56,216,232,.35);border-radius:8px;background:#0d1b2b;color:var(--cyan);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:50}
-    .back-top.visible{opacity:1;pointer-events:auto}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.show{opacity:1;transform:translateY(0)}
-    @media(max-width:900px){.nav-links{gap:16px}.nav-links a{font-size:.8rem}.about-grid,.founder-grid{gap:38px}.services-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}.values-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:700px){
-      .container{width:min(100% - 34px,var(--max))}.section{padding:78px 0}.nav-wrap{height:70px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;padding:18px 24px 24px;background:rgba(7,11,22,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 0;font-size:.95rem}.nav-links .nav-cta{text-align:center;margin-top:8px}.hero{min-height:710px;padding:130px 0 70px}.hero h1{font-size:clamp(3rem,14vw,5rem)}.hero-copy{font-size:1rem}.hero-meta{gap:20px}.about-grid,.founder-grid,.contact-grid{grid-template-columns:1fr}.about-visual{min-height:310px;order:2}.services-grid,.projects-grid{grid-template-columns:1fr}.service-card{min-height:auto}.feature-panel{padding:32px 25px;min-height:390px}.values-grid{grid-template-columns:1fr 1fr}.founder-photo-wrap{max-width:390px;margin:0 auto 10px}.founder-photo{height:440px}.contact-form{padding:23px}.footer-inner{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}
+    :root {
+      --background: #070b16;
+      --background-light: #0b1424;
+      --panel: #101c30;
+      --panel-light: #14243a;
+      --text: #f4f8ff;
+      --muted: #a7b5c8;
+      --cyan: #39d9e8;
+      --teal: #20c6b4;
+      --border: rgba(160, 190, 220, 0.15);
+      --container: 1160px;
     }
-    @media(max-width:430px){.form-row{grid-template-columns:1fr}.values-grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}.hero-meta{font-size:.68rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(27, 190, 207, .13), transparent 30%),
+        radial-gradient(circle at 10% 55%, rgba(29, 100, 160, .12), transparent 35%),
+        linear-gradient(135deg, #070b16, #0a1120 60%, #07121e);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 44px));
+      margin: auto;
+    }
+
+    .section {
+      padding: 105px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 1px;
+      background: var(--cyan);
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #ffffff, #73e8ed 60%, #34c4b1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section-heading {
+      max-width: 730px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font: 600 clamp(2.1rem, 4vw, 3.4rem)/1.13 "Space Grotesk", sans-serif;
+      letter-spacing: -.045em;
+      margin: 17px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 21px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, var(--teal), var(--cyan));
+      color: #041019;
+      box-shadow: 0 8px 30px rgba(32, 202, 194, .16);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(32, 202, 194, .3);
+    }
+
+    .btn-outline {
+      border-color: rgba(80, 220, 230, .4);
+      color: #eaffff;
+      background: rgba(14, 30, 47, .5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 216, 232, .09);
+      transform: translateY(-3px);
+    }
+
+    /* NAVIGATION */
+
+    .header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(7, 11, 22, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+      transition: .25s;
+    }
+
+    .header.scrolled {
+      border-color: var(--border);
+      background: rgba(7, 11, 22, .96);
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font: 700 1.4rem "Space Grotesk", sans-serif;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .logo small {
+      display: block;
+      color: #8596ad;
+      font: 500 .55rem "DM Sans", sans-serif;
+      letter-spacing: .25em;
+      margin-top: -3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: .86rem;
+      color: #c4cfde;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-links .nav-contact {
+      padding: 9px 16px;
+      border: 1px solid rgba(56, 216, 232, .4);
+      border-radius: 5px;
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 790px;
+      display: flex;
+      align-items: center;
+      padding: 145px 0 95px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7, 11, 22, .98), rgba(7, 11, 22, .82) 55%, rgba(7, 11, 22, .45)),
+        url("altech-bg-cubes.jpg") center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 430px;
+      height: 430px;
+      right: 5%;
+      top: 23%;
+      border: 1px solid rgba(56, 216, 232, .14);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 55px rgba(56, 216, 232, .025),
+        0 0 0 110px rgba(56, 216, 232, .018);
+    }
+
+    .hero-content {
+      max-width: 790px;
+    }
+
+    .hero h1 {
+      font: 700 clamp(3.3rem, 7.5vw, 6.6rem)/.99 "Space Grotesk", sans-serif;
+      letter-spacing: -.065em;
+      margin: 25px 0;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero-description {
+      color: #b8c5d6;
+      max-width: 630px;
+      font-size: 1.08rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 55px;
+    }
+
+    .hero-stat {
+      color: #8e9eb3;
+      font-size: .76rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: white;
+      font: 600 1.05rem "Space Grotesk", sans-serif;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background:
+        linear-gradient(145deg, rgba(15, 45, 62, .55), rgba(8, 15, 28, .9)),
+        url("altech-bg-crystal.jpg") center/cover;
+    }
+
+    .about-image::after {
+      content: "ALTECH-PRO";
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      font: 700 clamp(1.7rem, 4vw, 3rem) "Space Grotesk", sans-serif;
+      color: rgba(255, 255, 255, .8);
+      letter-spacing: .05em;
+    }
+
+    .about-image-label {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      padding: 8px 13px;
+      border: 1px solid rgba(56, 216, 232, .4);
+      border-radius: 30px;
+      color: var(--cyan);
+      font-size: .7rem;
+      letter-spacing: .12em;
+    }
+
+    .about-copy h2 {
+      font: 600 clamp(2.1rem, 4vw, 3.2rem)/1.1 "Space Grotesk", sans-serif;
+      letter-spacing: -.045em;
+      margin: 17px 0 20px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 27px;
+    }
+
+    .about-point {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(16, 26, 45, .55);
+      color: #dbe6f2;
+      font-size: .86rem;
+    }
+
+    .about-point strong {
+      display: block;
+      color: var(--cyan);
+      font: 600 1.2rem "Space Grotesk", sans-serif;
+    }
+
+    /* SERVICES */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 28px 25px;
+      min-height: 225px;
+      background: linear-gradient(145deg, rgba(18, 31, 52, .95), rgba(10, 17, 31, .9));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 216, 232, .5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .22);
+    }
+
+    .service-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(56, 216, 232, .1);
+      color: var(--cyan);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font: 600 1.15rem "Space Grotesk", sans-serif;
+      margin-bottom: 9px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* FEATURE */
+
+    .feature-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      padding: 55px;
+      background:
+        linear-gradient(90deg, rgba(7, 13, 25, .97), rgba(7, 13, 25, .7)),
+        url("altech-transition-tech.jpg") center/cover;
+    }
+
+    .feature-content {
+      max-width: 630px;
+    }
+
+    .feature h2 {
+      font: 600 clamp(2.1rem, 4vw, 3.3rem)/1.1 "Space Grotesk", sans-serif;
+      margin: 18px 0;
+    }
+
+    .feature p {
+      color: #b8c5d6;
+      margin-bottom: 25px;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      background: linear-gradient(150deg, #111d31, #0b1322);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 216, 232, .45);
+    }
+
+    .project-visual {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center, rgba(39, 199, 207, .2), transparent 60%),
+        linear-gradient(135deg, #14283b, #0a1221);
+      font: 700 2rem "Space Grotesk", sans-serif;
+      letter-spacing: .07em;
+      color: rgba(230, 250, 255, .85);
+    }
+
+    .project-visual span {
+      color: var(--cyan);
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .project-type {
+      color: var(--cyan);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .project-body h3 {
+      font: 600 1.2rem "Space Grotesk", sans-serif;
+      margin: 10px 0;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: .88rem;
+      min-height: 75px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      margin-top: 17px;
+      color: #d9fbff;
+      font-size: .85rem;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(56, 216, 232, .5);
+      padding-bottom: 4px;
+    }
+
+    /* VALUES */
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .value-card {
+      padding: 25px 21px;
+      border-top: 2px solid rgba(56, 216, 232, .6);
+      background: rgba(16, 26, 45, .55);
+    }
+
+    .value-card h3 {
+      font: 600 1.08rem "Space Grotesk", sans-serif;
+      margin-bottom: 9px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    /* FOUNDER */
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .founder-photo-wrap {
+      max-width: 430px;
+      position: relative;
+    }
+
+    .founder-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 1px solid rgba(56, 216, 232, .45);
+      border-radius: 12px;
+    }
+
+    .founder-photo {
+      position: relative;
+      width: 100%;
+      height: 510px;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      filter: grayscale(100%);
+    }
+
+    .founder-copy h2 {
+      font: 600 clamp(2.1rem, 4vw, 3.2rem)/1.1 "Space Grotesk", sans-serif;
+      margin: 17px 0;
+    }
+
+    .founder-name {
+      font: 600 1.2rem "Space Grotesk", sans-serif;
+    }
+
+    .founder-role {
+      color: var(--cyan);
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 5px 0 20px;
+    }
+
+    .founder-copy p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .founder-signoff {
+      margin-top: 25px;
+      color: #d8e7f2;
+      font: 600 1.05rem "Space Grotesk", sans-serif;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: linear-gradient(180deg, transparent, rgba(11, 24, 39, .65));
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 38px;
+    }
+
+    .contact-intro h3 {
+      font: 600 1.4rem "Space Grotesk", sans-serif;
+    }
+
+    .contact-intro p {
+      color: var(--muted);
+      margin: 15px 0 25px;
+    }
+
+    .contact-methods {
+      display: grid;
+      gap: 13px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(16, 26, 45, .65);
+      transition: .2s;
+    }
+
+    .contact-method:hover {
+      border-color: rgba(56, 216, 232, .5);
+      transform: translateX(4px);
+    }
+
+    .method-icon {
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 216, 232, .1);
+      border-radius: 8px;
+      color: var(--cyan);
+      font-size: 1.2rem;
+    }
+
+    .contact-method small {
+      display: block;
+      color: #899bb0;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .contact-method strong {
+      font-size: .92rem;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-form {
+      padding: 30px;
+      background: rgba(15, 26, 44, .8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .contact-form h3 {
+      font: 600 1.4rem "Space Grotesk", sans-serif;
+      margin-bottom: 7px;
+    }
+
+    .contact-form > p {
+      color: var(--muted);
+      font-size: .86rem;
+      margin-bottom: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      color: #c6d2e1;
+      font-size: .8rem;
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 13px;
+      background: #091321;
+      border: 1px solid rgba(164, 190, 220, .2);
+      border-radius: 6px;
+      color: white;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+    }
+
+    .form-note {
+      color: #8495aa;
+      font-size: .73rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      background: #060a13;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer p {
+      color: #8492a5;
+      font-size: .8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #aab7c8;
+      font-size: .82rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(56, 216, 232, .4);
+      border-radius: 8px;
+      background: #0d1b2b;
+      color: var(--cyan);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: .8rem;
+      }
+
+      .about-grid,
+      .founder-grid {
+        gap: 38px;
+      }
+
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .nav {
+        height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 17px 25px 24px;
+        background: rgba(7, 11, 22, .98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 0;
+        font-size: .95rem;
+      }
+
+      .nav-links .nav-contact {
+        text-align: center;
+        margin-top: 9px;
+      }
+
+      .hero {
+        min-height: 710px;
+        padding: 130px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 13vw, 5rem);
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .about-grid,
+      .founder-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 310px;
+        order: 2;
+      }
+
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+
+      .feature-panel {
+        padding: 32px 25px;
+        min-height: 390px;
+      }
+
+      .founder-photo-wrap {
+        max-width: 390px;
+        margin: 0 auto 12px;
+      }
+
+      .founder-photo {
+        height: 440px;
+      }
+
+      .contact-form {
+        padding: 23px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .hero-stats {
+        font-size: .68rem;
+      }
+
+      .about-points {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="ALTECH-PRO home">ALTECH<span>-PRO</span><small>TECHNOLOGY • INNOVATION</small></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a class="nav-cta" href="#contact">Let's Talk ↗</a>
+
+  <!-- NAVIGATION -->
+
+  <header class="header" id="header">
+    <div class="container nav">
+
+      <a href="#home" class="logo">
+        ALTECH<span>-PRO</span>
+        <small>TECHNOLOGY • INNOVATION</small>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#founder">Founder</a>
+        <a href="#contact" class="nav-contact">Let's Talk ↗</a>
       </nav>
+
     </div>
   </header>
 
+
+  <!-- HERO SECTION -->
+
   <main>
+
     <section class="hero" id="home">
       <div class="container">
+
         <div class="hero-content reveal">
+
           <span class="eyebrow">A technology and digital solutions brand</span>
-          <h1>Think beyond.<span class="gradient-text">Build what matters.</span></h1>
-          <p class="hero-copy">We bring ideas to life through technology, thoughtful design and practical digital solutions. ALTECH-PRO exists to help people, businesses and organisations move forward with confidence.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Start a conversation <span>↗</span></a>
-            <a class="btn btn-outline" href="#projects">Explore our work <span>↓</span></a>
+
+          <h1>
+            Think beyond.
+            <span class="gradient">Build what matters.</span>
+          </h1>
+
+          <p class="hero-description">
+            We bring ideas to life through technology, thoughtful design
+            and practical digital solutions. ALTECH-PRO exists to help
+            people, businesses and organisations move forward with confidence.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">
+              Start a conversation ↗
+            </a>
+
+            <a href="#projects" class="btn btn-outline">
+              Explore our work ↓
+            </a>
           </div>
-          <div class="hero-meta">
-            <div><strong>Digital</strong> Experiences</div>
-            <div><strong>Creative</strong> Technology</div>
-            <div><strong>Practical</strong> Innovation</div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>Digital</strong>
+              Experiences
+            </div>
+
+            <div class="hero-stat">
+              <strong>Creative</strong>
+              Technology
+            </div>
+
+            <div class="hero-stat">
+              <strong>Practical</strong>
+              Innovation
+            </div>
           </div>
+
         </div>
       </div>
     </section>
+
+
+    <!-- ABOUT SECTION -->
 
     <section class="section" id="about">
       <div class="container about-grid">
-        <div class="about-visual reveal"><span class="visual-tag">IDEAS INTO IMPACT</span></div>
+
+        <div class="about-image reveal">
+          <span class="about-image-label">IDEAS INTO IMPACT</span>
+        </div>
+
         <div class="about-copy reveal">
+
           <span class="eyebrow">Who we are</span>
-          <h2>Technology should make <span class="gradient-text">life work better.</span></h2>
-          <p>ALTECH-PRO is a technology and digital solutions brand built around creativity, learning and useful innovation. We combine technical thinking with a clear understanding of real-world needs.</p>
-          <p>From websites and digital platforms to research, technology support and educational solutions, our focus is to create work that is purposeful, accessible and built to grow.</p>
+
+          <h2>
+            Technology should make
+            <span class="gradient">life work better.</span>
+          </h2>
+
+          <p>
+            ALTECH-PRO is a technology and digital solutions brand built
+            around creativity, learning and useful innovation. We combine
+            technical thinking with a clear understanding of real-world needs.
+          </p>
+
+          <p>
+            From websites and digital platforms to research, technology
+            support and educational solutions, our focus is to create work
+            that is purposeful, accessible and built to grow.
+          </p>
+
           <div class="about-points">
-            <div class="about-point"><b>01</b>Purpose-driven solutions</div>
-            <div class="about-point"><b>02</b>People-first thinking</div>
-            <div class="about-point"><b>03</b>Continuous learning</div>
-            <div class="about-point"><b>04</b>Reliable execution</div>
+
+            <div class="about-point">
+              <strong>01</strong>
+              Purpose-driven solutions
+            </div>
+
+            <div class="about-point">
+              <strong>02</strong>
+              People-first thinking
+            </div>
+
+            <div class="about-point">
+              <strong>03</strong>
+              Continuous learning
+            </div>
+
+            <div class="about-point">
+              <strong>04</strong>
+              Reliable execution
+            </div>
+
           </div>
         </div>
+
       </div>
     </section>
+
+
+    <!-- SERVICES SECTION -->
 
     <section class="section" id="services">
       <div class="container">
+
         <div class="section-heading reveal">
           <span class="eyebrow">What we do</span>
-          <h2>Ideas, skills and technology <span class="gradient-text">working together.</span></h2>
-          <p>We bring a multidisciplinary approach to digital work, combining development, design, research and practical support.</p>
+
+          <h2>
+            Ideas, skills and technology
+            <span class="gradient">working together.</span>
+          </h2>
+
+          <p>
+            We bring a multidisciplinary approach to digital work,
+            combining development, design, research and practical support.
+          </p>
         </div>
+
         <div class="services-grid">
-          <article class="service-card reveal"><div class="service-icon">⌘</div><h3>Web Development</h3><p>Responsive, user-focused websites and web experiences designed for performance, clarity and growth.</p></article>
-          <article class="service-card reveal"><div class="service-icon">▧</div><h3>Software & Digital Platforms</h3><p>Practical digital systems and platform concepts that help organise processes and solve everyday problems.</p></article>
-          <article class="service-card reveal"><div class="service-icon">✳</div><h3>UI/UX & Digital Design</h3><p>Clean, purposeful interfaces that make digital products easier to understand and use.</p></article>
-          <article class="service-card reveal"><div class="service-icon">⌕</div><h3>Technology Research</h3><p>Research, technical exploration and structured analysis to support informed decisions and innovation.</p></article>
-          <article class="service-card reveal"><div class="service-icon">▤</div><h3>IT & Technical Support</h3><p>Technology guidance, troubleshooting and support for individuals, teams and organisations.</p></article>
-          <article class="service-card reveal"><div class="service-icon">◎</div><h3>Digital Learning Solutions</h3><p>Educational websites, online learning resources and digital tools that support teaching and learning.</p></article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">⌘</div>
+            <h3>Web Development</h3>
+            <p>
+              Responsive, user-focused websites and web experiences
+              designed for performance, clarity and growth.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">▧</div>
+            <h3>Software & Digital Platforms</h3>
+            <p>
+              Practical digital systems and platform concepts that
+              help organise processes and solve everyday problems.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">✳</div>
+            <h3>UI/UX & Digital Design</h3>
+            <p>
+              Clean, purposeful interfaces that make digital products
+              easier to understand and use.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">⌕</div>
+            <h3>Technology Research</h3>
+            <p>
+              Research, technical exploration and structured analysis
+              to support informed decisions and innovation.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">▤</div>
+            <h3>IT & Technical Support</h3>
+            <p>
+              Technology guidance, troubleshooting and support for
+              individuals, teams and organisations.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">◎</div>
+            <h3>Digital Learning Solutions</h3>
+            <p>
+              Educational websites, online learning resources and
+              digital tools that support teaching and learning.
+            </p>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="section feature">
+
+    <!-- FEATURE SECTION -->
+
+    <section class="section">
       <div class="container">
+
         <div class="feature-panel reveal">
+
           <div class="feature-content">
+
             <span class="eyebrow">Our approach</span>
-            <h2>Good technology begins with <span class="gradient-text">the right question.</span></h2>
-            <p>We look beyond the immediate task to understand the problem, the people involved and the outcome that matters. Then we build with purpose, communicate clearly and keep improving.</p>
-            <a class="btn btn-outline" href="#contact">Work with ALTECH-PRO ↗</a>
+
+            <h2>
+              Good technology begins with
+              <span class="gradient">the right question.</span>
+            </h2>
+
+            <p>
+              We look beyond the immediate task to understand the problem,
+              the people involved and the outcome that matters. Then we
+              build with purpose, communicate clearly and keep improving.
+            </p>
+
+            <a href="#contact" class="btn btn-outline">
+              Work with ALTECH-PRO ↗
+            </a>
+
           </div>
+
         </div>
       </div>
     </section>
+
+
+    <!-- PROJECTS SECTION -->
 
     <section class="section" id="projects">
       <div class="container">
+
         <div class="section-heading reveal">
+
           <span class="eyebrow">Selected work</span>
-          <h2>Building useful things, <span class="gradient-text">one project at a time.</span></h2>
-          <p>A selection of digital work and initiatives connected to development, education and technology practice.</p>
+
+          <h2>
+            Building useful things,
+            <span class="gradient">one project at a time.</span>
+          </h2>
+
+          <p>
+            A selection of digital work and initiatives connected to
+            development, education and technology practice.
+          </p>
+
         </div>
+
         <div class="projects-grid">
+
           <article class="project-card reveal">
-            <div class="project-top">ALTECH<span style="color:#38d8e8">/</span>PRO</div>
-            <div class="project-body"><span class="project-type">Brand & Web Experience</span><h3>ALTECH-PRO Digital Platform</h3><p>The official digital home for the brand, bringing its services, identity, projects and contact channels together.</p><a class="project-link" href="https://github.com/adebayoolachide-ux/ALTECH-PRO" target="_blank" rel="noopener">View GitHub repository ↗</a></div>
+
+            <div class="project-visual">
+              ALTECH<span>/</span>PRO
+            </div>
+
+            <div class="project-body">
+
+              <span class="project-type">Brand & Web Experience</span>
+
+              <h3>ALTECH-PRO Digital Platform</h3>
+
+              <p>
+                The official digital home for the brand, bringing its
+                services, identity, projects and contact channels together.
+              </p>
+
+              <a class="project-link"
+                 href="https://github.com/adebayoolachide-ux"
+                 target="_blank" rel="noopener">
+                Explore GitHub profile ↗
+              </a>
+
+            </div>
           </article>
+
+
           <article class="project-card reveal">
-            <div class="project-top">CACOM<span style="color:#38d8e8">+</span></div>
-            <div class="project-body"><span class="project-type">Education Technology</span><h3>CACOM Examination Portal</h3><p>An online examination and learning platform initiative supporting structured assessment and digital education.</p><a class="project-link" href="https://cacom-bible-explorer.lovable.app/" target="_blank" rel="noopener">View live platform ↗</a></div>
+
+            <div class="project-visual">
+              CACOM<span>+</span>
+            </div>
+
+            <div class="project-body">
+
+              <span class="project-type">Education Technology</span>
+
+              <h3>CACOM Examination Portal</h3>
+
+              <p>
+                An online examination and learning platform initiative
+                supporting structured assessment and digital education.
+              </p>
+
+              <a class="project-link"
+                 href="https://cacom-bible-explorer.lovable.app/"
+                 target="_blank" rel="noopener">
+                View live platform ↗
+              </a>
+
+            </div>
           </article>
+
+
           <article class="project-card reveal">
-            <div class="project-top">R<span style="color:#38d8e8">&</span>D</div>
-            <div class="project-body"><span class="project-type">Research & Innovation</span><h3>Technology & Research Practice</h3><p>Ongoing exploration of software, web technologies, digital systems and research-led approaches to problem solving.</p><a class="project-link" href="https://github.com/adebayoolachide-ux" target="_blank" rel="noopener">Explore GitHub profile ↗</a></div>
+
+            <div class="project-visual">
+              R<span>&</span>D
+            </div>
+
+            <div class="project-body">
+
+              <span class="project-type">Research & Innovation</span>
+
+              <h3>Technology & Research Practice</h3>
+
+              <p>
+                Ongoing exploration of software, web technologies,
+                digital systems and research-led problem solving.
+              </p>
+
+              <a class="project-link"
+                 href="https://github.com/adebayoolachide-ux"
+                 target="_blank" rel="noopener">
+                Explore GitHub profile ↗
+              </a>
+
+            </div>
           </article>
+
         </div>
       </div>
     </section>
+
+
+    <!-- VALUES SECTION -->
 
     <section class="section" id="values">
       <div class="container">
+
         <div class="section-heading reveal">
+
           <span class="eyebrow">What guides us</span>
-          <h2>Principles behind <span class="gradient-text">every solution.</span></h2>
+
+          <h2>
+            Principles behind
+            <span class="gradient">every solution.</span>
+          </h2>
+
         </div>
+
         <div class="values-grid">
-          <article class="value-card reveal"><h3>Purpose</h3><p>We focus on meaningful outcomes, not technology for its own sake.</p></article>
-          <article class="value-card reveal"><h3>Integrity</h3><p>We value honesty, responsibility and clarity in every engagement.</p></article>
-          <article class="value-card reveal"><h3>Creativity</h3><p>We stay curious, explore possibilities and welcome better ways to work.</p></article>
-          <article class="value-card reveal"><h3>Growth</h3><p>We keep learning, improving and adapting as technology evolves.</p></article>
+
+          <article class="value-card reveal">
+            <h3>Purpose</h3>
+            <p>
+              We focus on meaningful outcomes, not technology for its own sake.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <h3>Integrity</h3>
+            <p>
+              We value honesty, responsibility and clarity in every engagement.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <h3>Creativity</h3>
+            <p>
+              We stay curious, explore possibilities and welcome better ways to work.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <h3>Growth</h3>
+            <p>
+              We keep learning, improving and adapting as technology evolves.
+            </p>
+          </article>
+
         </div>
       </div>
     </section>
+
+
+    <!-- FOUNDER SECTION -->
 
     <section class="section" id="founder">
       <div class="container founder-grid">
+
         <div class="founder-photo-wrap reveal">
-          <img class="founder-photo" src="ayobami-lachide.png" alt="Ayobami Lachide, founder of ALTECH-PRO" loading="lazy">
+
+          <img
+            class="founder-photo"
+            src="ayobami-lachide.png"
+            alt="Ayobami Lachide, founder of ALTECH-PRO"
+            loading="lazy"
+          >
+
         </div>
+
         <div class="founder-copy reveal">
+
           <span class="eyebrow">Meet the founder</span>
-          <h2>Driven by curiosity. <span class="gradient-text">Focused on impact.</span></h2>
-          <div class="founder-name">Ayobami Lachide</div>
-          <div class="founder-role">Founder • Developer • Researcher</div>
-          <p>Ayobami Lachide is a technology enthusiast, web developer, educator and researcher with an interest in building useful digital experiences and making technology more accessible.</p>
-          <p>Through ALTECH-PRO, he brings together technical skills, creativity and a commitment to continuous learning to explore ideas and develop solutions that make a practical difference.</p>
-          <p>His approach is guided by a simple belief: technology is most powerful when it solves real problems and creates opportunities for people to do more.</p>
-          <div class="founder-signoff">Think beyond. Build what matters.</div>
+
+          <h2>
+            Driven by curiosity.
+            <span class="gradient">Focused on impact.</span>
+          </h2>
+
+          <div class="founder-name">
+            Ayobami Lachide
+          </div>
+
+          <div class="founder-role">
+            Founder • Developer • Researcher
+          </div>
+
+          <p>
+            Ayobami Lachide is a technology enthusiast, web developer,
+            educator and researcher with an interest in building useful
+            digital experiences and making technology more accessible.
+          </p>
+
+          <p>
+            Through ALTECH-PRO, he brings together technical skills,
+            creativity and a commitment to continuous learning to explore
+            ideas and develop solutions that make a practical difference.
+          </p>
+
+          <p>
+            His approach is guided by a simple belief: technology is most
+            powerful when it solves real problems and creates opportunities
+            for people to do more.
+          </p>
+
+          <div class="founder-signoff">
+            Think beyond. Build what matters.
+          </div>
+
         </div>
       </div>
     </section>
+
+
+    <!-- CONTACT SECTION -->
 
     <section class="section contact-section" id="contact">
       <div class="container">
+
         <div class="section-heading reveal">
+
           <span class="eyebrow">Get in touch</span>
-          <h2>Have an idea? Let's <span class="gradient-text">build what matters.</span></h2>
-          <p>Tell us what you are working on, what you need help with or what you would like to explore. We'd be glad to hear from you.</p>
+
+          <h2>
+            Have an idea? Let's
+            <span class="gradient">build what matters.</span>
+          </h2>
+
+          <p>
+            Tell us what you are working on, what you need help with
+            or what you would like to explore. We'd be glad to hear from you.
+          </p>
+
         </div>
+
         <div class="contact-grid">
+
           <div class="contact-intro reveal">
-            <h3 style="font:600 1.35rem 'Space Grotesk',sans-serif;margin-bottom:15px">Let's connect.</h3>
-            <p>Choose the contact method that works best for you. For a quick conversation, WhatsApp is available. For detailed enquiries, send an email.</p>
+
+            <h3>Let's connect.</h3>
+
+            <p>
+              Choose the contact method that works best for you.
+              For a quick conversation, WhatsApp is available.
+              For detailed enquiries, send an email.
+            </p>
+
             <div class="contact-methods">
-              <a class="contact-method" href="mailto:adebayoolachide@gmail.com">
-                <span class="method-icon">✉</span><span><small>Email us</small><strong>adebayoolachide@gmail.com</strong></span>
+
+              <a class="contact-method"
+                 href="mailto:adebayoolachide@gmail.com">
+
+                <span class="method-icon">✉</span>
+
+                <span>
+                  <small>Email us</small>
+                  <strong>adebayoolachide@gmail.com</strong>
+                </span>
+
               </a>
-              <a class="contact-method" href="https://wa.me/2347044117911" target="_blank" rel="noopener">
-                <span class="method-icon">◉</span><span><small>WhatsApp</small><strong>+234 704 411 7911</strong></span>
+
+              <a class="contact-method"
+                 href="https://wa.me/2347044117911"
+                 target="_blank" rel="noopener">
+
+                <span class="method-icon">◉</span>
+
+                <span>
+                  <small>WhatsApp</small>
+                  <strong>+234 704 411 7911</strong>
+                </span>
+
               </a>
-              <a class="contact-method" href="https://github.com/adebayoolachide-ux" target="_blank" rel="noopener">
-                <span class="method-icon">⌘</span><span><small>GitHub</small><strong>github.com/adebayoolachide-ux</strong></span>
+
+              <a class="contact-method"
+                 href="https://github.com/adebayoolachide-ux"
+                 target="_blank" rel="noopener">
+
+                <span class="method-icon">⌘</span>
+
+                <span>
+                  <small>GitHub</small>
+                  <strong>github.com/adebayoolachide-ux</strong>
+                </span>
+
               </a>
+
             </div>
           </div>
+
+
+          <!-- CONTACT FORM -->
+
           <form class="contact-form reveal" id="contactForm">
+
             <h3>Send an enquiry</h3>
-            <p>Complete the details below. Your email app will open with your message ready to send.</p>
+
+            <p>
+              Complete the details below. Your email app will open
+              with your message ready to send.
+            </p>
+
             <div class="form-row">
-              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required></div>
-              <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+
+              <div class="field">
+                <label for="name">Your name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Enter your name"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="email">Your email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                >
+              </div>
+
             </div>
-            <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="How can we help?" required></div>
-            <div class="field"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Tell us a little about your idea or project..." required></textarea></div>
-            <button class="btn btn-primary" type="submit">Prepare email <span>↗</span></button>
-            <div class="form-note">This form opens your default email application. It does not submit data to a server.</div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="How can we help?"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="message">Your message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell us about your idea or project..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Prepare email ↗
+            </button>
+
+            <div class="form-note">
+              This form opens your default email application.
+              It does not submit information to a server.
+            </div>
+
           </form>
+
         </div>
       </div>
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
+
   <footer class="footer">
+
     <div class="container footer-inner">
-      <a class="brand" href="#home">ALTECH<span>-PRO</span><small>THINK BEYOND. BUILD WHAT MATTERS.</small></a>
-      <p>© <span id="year"></span> ALTECH-PRO. All rights reserved.</p>
-      <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="mailto:adebayoolachide@gmail.com">Email</a><a href="https://wa.me/2347044117911" target="_blank" rel="noopener">WhatsApp</a></div>
+
+      <a href="#home" class="logo">
+        ALTECH<span>-PRO</span>
+        <small>THINK BEYOND. BUILD WHAT MATTERS.</small>
+      </a>
+
+      <p>
+        © <span id="year"></span> ALTECH-PRO. All rights reserved.
+      </p>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="mailto:adebayoolachide@gmail.com">Email</a>
+        <a href="https://wa.me/2347044117911" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
     </div>
+
   </footer>
 
-  <a class="back-top" id="backTop" href="#home" aria-label="Back to top">↑</a>
+
+  <a href="#home" class="back-top" id="backTop" aria-label="Back to top">
+    ↑
+  </a>
+
+
+  <!-- JAVASCRIPT -->
+
   <script>
-    const header = document.querySelector('.site-header');
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    const backTop = document.getElementById('backTop');
 
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 30);
-      backTop.classList.toggle('visible', window.scrollY > 500);
+    // Header scroll effect
+
+    const header = document.getElementById("header");
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", function () {
+
+      header.classList.toggle("scrolled", window.scrollY > 30);
+
+      backTop.classList.toggle("visible", window.scrollY > 450);
+
     });
 
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.textContent = open ? '×' : '☰';
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
+
+    // Close mobile menu after clicking a link
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
+      link.addEventListener("click", function () {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.textContent = "☰";
+
       });
+
     });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
 
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
+    // Automatic copyright year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    // Scroll reveal animations
+
+    const revealObserver = new IntersectionObserver(function (entries) {
+
+      entries.forEach(function (entry) {
+
         if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, {threshold: 0.12});
-    document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
 
-    document.getElementById('contactForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const name = form.elements.name.value.trim();
-      const sender = form.elements.email.value.trim();
-      const subject = form.elements.subject.value.trim();
-      const message = form.elements.message.value.trim();
-      const body = `Hello ALTECH-PRO,\n\n${message}\n\nRegards,\n${name}\n${sender}`;
-      const mailto = `mailto:adebayoolachide@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
+          entry.target.classList.add("show");
+
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
     });
+
+    document.querySelectorAll(".reveal").forEach(function (element) {
+
+      revealObserver.observe(element);
+
+    });
+
+
+    // Contact form: prepare an email
+
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      const form = event.currentTarget;
+
+      const name = form.elements.name.value.trim();
+
+      const senderEmail = form.elements.email.value.trim();
+
+      const subject = form.elements.subject.value.trim();
+
+      const message = form.elements.message.value.trim();
+
+      const emailBody =
+        "Hello ALTECH-PRO,\n\n" +
+        message +
+        "\n\nRegards,\n" +
+        name +
+        "\n" +
+        senderEmail;
+
+      const mailtoLink =
+        "mailto:adebayoolachide@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(emailBody);
+
+      window.location.href = mailtoLink;
+
+    });
+
   </script>
+
 </body>
 </html>
