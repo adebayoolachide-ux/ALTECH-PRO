@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="KESHTRADE fintech platform — a software development project by ALTECH-PRO.">
+  <title>KESHTRADE | ALTECH-PRO Case Study</title>
+
+  <style>
+    :root {
+      --bg: #070b16;
+      --panel: #101827;
+      --panel2: #0c1422;
+      --cyan: #00e5ff;
+      --blue: #168bff;
+      --white: #f5f8ff;
+      --muted: #a5b2c8;
+      --border: rgba(255,255,255,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7,11,22,.95);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .back {
+      color: var(--cyan);
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 105px 0 85px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(0,229,255,.14), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(22,139,255,.13), transparent 35%),
+        linear-gradient(135deg, #070b16, #0b1930);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,.35);
+      background: rgba(0,229,255,.07);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 1.08;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      max-width: 750px;
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .primary {
+      color: #041018;
+      background: var(--cyan);
+    }
+
+    .primary:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .secondary {
+      border: 1px solid var(--border);
+    }
+
+    .secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      font-size: clamp(27px, 4vw, 40px);
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      color: var(--cyan);
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 35px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 27px;
+      background: linear-gradient(145deg, var(--panel), var(--panel2));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .card h3 {
+      color: var(--cyan);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .card li {
+      margin: 7px 0;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 30px;
+      color: #ffd98a;
+      background: rgba(255,190,70,.10);
+      border: 1px solid rgba(255,190,70,.3);
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 20px;
+    }
+
+    .stack span {
+      padding: 9px 15px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,229,255,.25);
+      background: rgba(0,229,255,.06);
+      color: #d9faff;
+      font-size: 13px;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, rgba(0,229,255,.10), rgba(22,139,255,.08));
+      border: 1px solid rgba(0,229,255,.2);
+      border-radius: 14px;
+      padding: 35px;
+    }
+
+    .highlight p {
+      color: var(--muted);
+      max-width: 850px;
+    }
+
+    .cta {
+      text-align: center;
+      background:
+        radial-gradient(circle at center, rgba(0,229,255,.10), transparent 60%),
+        #0a1220;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin: 15px auto 25px;
+      max-width: 680px;
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wide {
+        grid-column: auto;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      nav {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="index.html">ALTECH<span>-PRO</span></a>
+        <a class="back" href="index.html">← Back to Homepage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">ALTECH-PRO PROJECT CASE STUDY</span>
+
+        <h1>
+          KESH<span>TRADE</span>
+        </h1>
+
+        <p>
+          Building a modern fintech trading platform designed to bring
+          digital financial services, wallet management and transaction
+          experiences together in one accessible web application.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary"
+             href="https://keshtrade.com"
+             target="_blank" rel="noopener">
+            Visit KESHTRADE ↗
+          </a>
+
+          <a class="btn secondary" href="index.html#projects">
+            Explore My Projects
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <span class="status">● ACTIVE DEVELOPMENT</span>
+
+        <h2 class="section-title">Project <span>Overview</span></h2>
+
+        <p class="intro">
+          KESHTRADE is a fintech platform developed to provide users
+          with a modern digital environment for financial transactions
+          and trading-related services. The project focuses on building
+          a professional, secure and user-friendly experience.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Project Name</h3>
+            <p>KESHTRADE</p>
+          </div>
+
+          <div class="card">
+            <h3>Industry</h3>
+            <p>Financial Technology (Fintech)</p>
+          </div>
+
+          <div class="card">
+            <h3>My Role</h3>
+            <p>Founder, Lead Developer and Platform Builder</p>
+          </div>
+
+          <div class="card">
+            <h3>Website</h3>
+            <p>keshtrade.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Project <span>Vision</span></h2>
+
+        <p class="intro">
+          The vision behind KESHTRADE is to develop a reliable digital
+          financial platform with a straightforward user experience
+          and a scalable technical foundation.
+        </p>
+
+        <div class="highlight">
+          <h3>SECURE • FAST • RELIABLE</h3>
+
+          <p style="margin-top:14px;">
+            The platform is being developed with attention to usability,
+            transaction workflows, backend reliability and the ability
+            to expand its services over time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Core <span>Development Areas</span></h2>
+
+        <p class="intro">
+          My development work covers the major components required
+          to build and operate a modern web-based fintech application.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>01. Frontend Development</h3>
+            <p>
+              Building the user-facing interface with a clean,
+              responsive and professional financial-platform design.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>02. Backend Development</h3>
+            <p>
+              Developing server-side application logic and API
+              functionality to support platform operations.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>03. Database Integration</h3>
+            <p>
+              Working with structured application data, user records,
+              wallet information and transaction-related records.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>04. Wallet Functionality</h3>
+            <p>
+              Developing wallet-related workflows and the foundation
+              for customer balance and transaction management.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>05. API Integration</h3>
+            <p>
+              Working on service integrations to connect application
+              functionality with external financial technology services.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>06. Deployment & Maintenance</h3>
+            <p>
+              Managing the deployment environment and improving
+              application reliability as the platform evolves.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Technology <span>Stack</span></h2>
+
+        <p class="intro">
+          The platform uses a combination of frontend, backend,
+          database and deployment technologies.
+        </p>
+
+        <div class="highlight">
+          <h3>Technologies & Tools</h3>
+
+          <div class="stack">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Node.js</span>
+            <span>REST APIs</span>
+            <span>Prisma ORM</span>
+            <span>Database Management</span>
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>Linux Server</span>
+            <span>PM2</span>
+            <span>cPanel</span>
+          </div>
+
+          <p style="margin-top:20px;">
+            These are technologies and tools used across the platform's
+            development and deployment workflow. Specific service
+            integrations and operational configurations are kept private.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">My <span>Responsibilities</span></h2>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Product Direction</h3>
+            <p>
+              Established the platform vision, service direction
+              and overall product development priorities.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Application Architecture</h3>
+            <p>
+              Worked on the frontend and backend structure,
+              application logic and database organisation.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Feature Implementation</h3>
+            <p>
+              Built and integrated platform functionality
+              across the user interface and server-side application.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Deployment & Operations</h3>
+            <p>
+              Handled website and server deployment workflows,
+              application management and ongoing improvements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Development <span>Focus</span></h2>
+
+        <p class="intro">
+          KESHTRADE is an evolving product. Development continues
+          around the platform's financial workflows, customer experience
+          and service integrations.
+        </p>
+
+        <div class="card wide">
+          <h3>What Comes Next</h3>
+          <ul>
+            <li>Continued improvement of the customer experience.</li>
+            <li>Further development of NGN wallet and transaction workflows.</li>
+            <li>Expansion and refinement of supported financial services.</li>
+            <li>Continued testing, security improvements and platform maintenance.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2 class="section-title">Turning Ideas into <span>Technology</span></h2>
+
+        <p>
+          KESHTRADE demonstrates my work as a founder and developer,
+          taking a fintech product from concept through application
+          development, integration and deployment.
+        </p>
+
+        <div class="actions" style="justify-content:center;">
+          <a class="btn primary"
+             href="https://keshtrade.com"
+             target="_blank" rel="noopener">
+            Explore KESHTRADE ↗
+          </a>
+
+          <a class="btn secondary" href="index.html">
+            Back to ALTECH-PRO
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> ALTECH-PRO. Think beyond. Build what matters.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
