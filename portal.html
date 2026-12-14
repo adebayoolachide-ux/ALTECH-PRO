@@ -24,9 +24,7 @@
   --shadow:0 5px 22px rgba(35,16,68,.055);
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -36,17 +34,9 @@ body {
   font-size:14px;
 }
 
-button,input,textarea,select {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
-
-.hidden {
-  display:none!important;
-}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
 
 /* AUTHENTICATION */
 
@@ -139,9 +129,7 @@ button {
   font-weight:500;
 }
 
-.checkbox-line input {
-  width:auto;
-}
+.checkbox-line input { width:auto; }
 
 /* BUTTONS */
 
@@ -158,9 +146,7 @@ button {
   color:white;
 }
 
-.btn-primary:hover {
-  background:#5b2d9c;
-}
+.btn-primary:hover { background:#5b2d9c; }
 
 .btn-light {
   background:var(--purple-light);
@@ -203,9 +189,7 @@ button {
   color:#176a3d;
 }
 
-.muted {
-  color:var(--muted);
-}
+.muted { color:var(--muted); }
 
 .pill {
   display:inline-flex;
@@ -231,9 +215,7 @@ button {
   margin:0 0 8px;
 }
 
-.panel p {
-  line-height:1.6;
-}
+.panel p { line-height:1.6; }
 
 .empty-state {
   padding:30px 15px;
@@ -245,9 +227,7 @@ button {
 
 /* ADMIN APPLICATION SHELL */
 
-.admin-app {
-  min-height:100vh;
-}
+.admin-app { min-height:100vh; }
 
 .sidebar {
   position:fixed;
@@ -536,13 +516,8 @@ button {
 
 /* SECTIONS */
 
-.admin-section {
-  display:none;
-}
-
-.admin-section.active {
-  display:block;
-}
+.admin-section { display:none; }
+.admin-section.active { display:block; }
 
 .content-card {
   background:white;
@@ -589,7 +564,7 @@ button {
   outline:none;
 }
 
-/* COURSE TABLE */
+/* COURSE AND STUDENT TABLES */
 
 .table-wrap {
   overflow-x:auto;
@@ -604,9 +579,7 @@ table {
   text-align:left;
 }
 
-thead {
-  background:#faf8fc;
-}
+thead { background:#faf8fc; }
 
 th {
   color:#71677d;
@@ -629,9 +602,7 @@ td {
   font-weight:800;
 }
 
-.course-name {
-  font-weight:700;
-}
+.course-name { font-weight:700; }
 
 .course-description {
   color:var(--muted);
@@ -674,9 +645,7 @@ td {
   flex-wrap:wrap;
 }
 
-.table-actions button {
-  margin:0;
-}
+.table-actions button { margin:0; }
 
 /* COURSE FORM */
 
@@ -700,13 +669,30 @@ td {
   gap:7px;
 }
 
-.form-field.full {
-  grid-column:1/-1;
-}
+.form-field.full { grid-column:1/-1; }
 
 .form-field label {
   font-size:12px;
   font-weight:750;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #ded7e8;
+  border-radius:9px;
+  outline:none;
+  background:white;
+  color:var(--ink);
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(112,64,181,.10);
 }
 
 .form-actions {
@@ -714,6 +700,124 @@ td {
   gap:8px;
   flex-wrap:wrap;
   margin-top:17px;
+}
+
+/* STUDENT MANAGEMENT */
+
+.student-summary-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.student-summary-card {
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  background:#fcfbfe;
+}
+
+.student-summary-card span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:650;
+}
+
+.student-summary-card strong {
+  display:block;
+  color:var(--purple-dark);
+  font-size:23px;
+  margin-top:7px;
+}
+
+.student-name {
+  font-weight:750;
+  color:var(--purple-dark);
+}
+
+.student-contact {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+
+.student-avatar {
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:var(--purple-light);
+  color:var(--purple-dark);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.student-profile-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.student-detail-box {
+  background:#fcfbfe;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+}
+
+.student-detail-box h3 {
+  font-size:13px;
+  margin:0 0 12px;
+}
+
+.student-detail-line {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+.student-detail-line:last-child { border-bottom:0; }
+
+.student-detail-line span:first-child { color:var(--muted); }
+
+.enrolment-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.enrolment-item:last-child { border-bottom:0; }
+
+.enrolment-item strong {
+  display:block;
+  font-size:12px;
+}
+
+.enrolment-item small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.student-filter {
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  color:var(--ink);
+}
+
+.student-count-label {
+  color:var(--muted);
+  font-size:12px;
 }
 
 /* PLACEHOLDER MODULES */
@@ -753,24 +857,15 @@ td {
 
 /* MOBILE SIDEBAR */
 
-.sidebar-overlay {
-  display:none;
-}
+.sidebar-overlay { display:none; }
 
 @media(max-width:1050px) {
-  .stats-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
 @media(max-width:760px) {
-  .sidebar {
-    transform:translateX(-100%);
-  }
-
-  .sidebar.open {
-    transform:translateX(0);
-  }
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
 
   .sidebar-overlay.visible {
     display:block;
@@ -780,72 +875,33 @@ td {
     z-index:90;
   }
 
-  .workspace {
-    margin-left:0;
-  }
-
-  .mobile-menu {
-    display:block;
-  }
-
-  .topbar {
-    padding:12px 15px;
-  }
-
-  .page-content {
-    padding:21px 15px;
-  }
+  .workspace { margin-left:0; }
+  .mobile-menu { display:block; }
+  .topbar { padding:12px 15px; }
+  .page-content { padding:21px 15px; }
 
   .topbar-subtitle,
-  .user-details {
-    display:none;
-  }
+  .user-details { display:none; }
 
-  .page-heading h1 {
-    font-size:20px;
-  }
+  .page-heading h1 { font-size:20px; }
+  .stats-grid { gap:10px; }
+  .stat-card { padding:14px; }
+  .stat-value { font-size:23px; }
+  .content-card { padding:16px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-field.full { grid-column:auto; }
+  .auth-grid { grid-template-columns:1fr; }
+  .student-profile-layout { grid-template-columns:1fr; }
+}
 
-  .stats-grid {
-    gap:10px;
-  }
-
-  .stat-card {
-    padding:14px;
-  }
-
-  .stat-value {
-    font-size:23px;
-  }
-
-  .content-card {
-    padding:16px;
-  }
-
-  .form-grid {
-    grid-template-columns:1fr;
-  }
-
-  .form-field.full {
-    grid-column:auto;
-  }
-
-  .auth-grid {
-    grid-template-columns:1fr;
-  }
+@media(max-width:520px) {
+  .student-summary-grid { grid-template-columns:1fr; }
 }
 
 @media(max-width:420px) {
-  .stats-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .welcome-banner {
-    padding:20px;
-  }
-
-  .welcome-banner h2 {
-    font-size:19px;
-  }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .welcome-banner { padding:20px; }
+  .welcome-banner h2 { font-size:19px; }
 }
 </style>
 </head>
@@ -894,12 +950,8 @@ td {
     </div>
 
     <div style="margin-top:20px">
-      <button class="btn btn-primary" id="signin">
-        Sign In
-      </button>
-      <button class="btn btn-light" id="signup">
-        Create Student Account
-      </button>
+      <button class="btn btn-primary" id="signin">Sign In</button>
+      <button class="btn btn-light" id="signup">Create Student Account</button>
     </div>
 
   </div>
@@ -925,46 +977,32 @@ td {
 
     <nav class="sidebar-nav">
 
-      <button class="nav-button active"
-        data-section="adminOverview">
-        <span class="nav-icon">▦</span>
-        Dashboard
+      <button class="nav-button active" data-section="adminOverview">
+        <span class="nav-icon">▦</span> Dashboard
       </button>
 
-      <button class="nav-button"
-        data-section="adminCourses">
-        <span class="nav-icon">📚</span>
-        Course Management
+      <button class="nav-button" data-section="adminCourses">
+        <span class="nav-icon">📚</span> Course Management
       </button>
 
-      <button class="nav-button"
-        data-section="adminStudents">
-        <span class="nav-icon">👨‍🎓</span>
-        Student Management
+      <button class="nav-button" data-section="adminStudents">
+        <span class="nav-icon">👨‍🎓</span> Student Management
       </button>
 
-      <button class="nav-button"
-        data-section="adminLecturers">
-        <span class="nav-icon">👨‍🏫</span>
-        Lecturer Management
+      <button class="nav-button" data-section="adminLecturers">
+        <span class="nav-icon">👨‍🏫</span> Lecturer Management
       </button>
 
-      <button class="nav-button"
-        data-section="adminExams">
-        <span class="nav-icon">📝</span>
-        Examination Management
+      <button class="nav-button" data-section="adminExams">
+        <span class="nav-icon">📝</span> Examination Management
       </button>
 
-      <button class="nav-button"
-        data-section="adminResults">
-        <span class="nav-icon">📊</span>
-        Results & Reports
+      <button class="nav-button" data-section="adminResults">
+        <span class="nav-icon">📊</span> Results & Reports
       </button>
 
-      <button class="nav-button"
-        data-section="adminSettings">
-        <span class="nav-icon">⚙️</span>
-        Academic Settings
+      <button class="nav-button" data-section="adminSettings">
+        <span class="nav-icon">⚙️</span> Academic Settings
       </button>
 
     </nav>
@@ -978,8 +1016,6 @@ td {
     </div>
 
   </aside>
-
-  <!-- WORKSPACE -->
 
   <div class="workspace">
 
@@ -1005,9 +1041,7 @@ td {
           <strong id="topbarName">Administrator</strong>
           <small>Institute Administrator</small>
         </div>
-        <button id="signout" class="btn btn-light btn-small">
-          Sign Out
-        </button>
+        <button id="signout" class="btn btn-light btn-small">Sign Out</button>
       </div>
 
     </header>
@@ -1019,9 +1053,7 @@ td {
       <section id="adminOverview" class="admin-section active">
 
         <div class="welcome-banner">
-          <h2 id="overviewWelcome">
-            Welcome to CACOM Administration
-          </h2>
+          <h2 id="overviewWelcome">Welcome to CACOM Administration</h2>
           <p>
             Manage your institute, courses, students, lecturers,
             examinations and academic records from one place.
@@ -1061,8 +1093,8 @@ td {
               <span class="stat-label">Students</span>
               <span class="stat-icon">👨‍🎓</span>
             </div>
-            <div class="stat-value">—</div>
-            <div class="stat-note">Student management module pending</div>
+            <div class="stat-value" id="statStudents">—</div>
+            <div class="stat-note">Registered student accounts</div>
           </div>
 
           <div class="stat-card">
@@ -1086,35 +1118,29 @@ td {
             </div>
           </div>
 
-          <div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px">
 
-            <button class="btn btn-light quick-link"
-              data-section="adminCourses">
+            <button class="btn btn-light quick-link" data-section="adminCourses">
               📚 Manage Courses
             </button>
 
-            <button class="btn btn-light quick-link"
-              data-section="adminStudents">
+            <button class="btn btn-light quick-link" data-section="adminStudents">
               👨‍🎓 Manage Students
             </button>
 
-            <button class="btn btn-light quick-link"
-              data-section="adminLecturers">
+            <button class="btn btn-light quick-link" data-section="adminLecturers">
               👨‍🏫 Manage Lecturers
             </button>
 
-            <button class="btn btn-light quick-link"
-              data-section="adminExams">
+            <button class="btn btn-light quick-link" data-section="adminExams">
               📝 Manage Examinations
             </button>
 
-            <button class="btn btn-light quick-link"
-              data-section="adminResults">
+            <button class="btn btn-light quick-link" data-section="adminResults">
               📊 View Results
             </button>
 
-            <button class="btn btn-light quick-link"
-              data-section="adminSettings">
+            <button class="btn btn-light quick-link" data-section="adminSettings">
               ⚙️ Academic Settings
             </button>
 
@@ -1142,37 +1168,28 @@ td {
 
           <div class="section-toolbar">
             <div>
-              <h2 class="section-title" id="courseFormTitle">
-                Create New Course
-              </h2>
-              <div class="section-description">
-                Enter the course information below.
-              </div>
+              <h2 class="section-title" id="courseFormTitle">Create New Course</h2>
+              <div class="section-description">Enter the course information below.</div>
             </div>
           </div>
 
           <form id="courseForm">
-
             <input type="hidden" id="editCourseId">
 
             <div class="form-grid">
 
               <div class="form-field">
                 <label for="courseCode">Course Code *</label>
-                <input id="courseCode" required
-                  placeholder="Example: CTH 101">
+                <input id="courseCode" required placeholder="Example: CTH 101">
               </div>
 
               <div class="form-field">
                 <label for="courseTitle">Course Title *</label>
-                <input id="courseTitle" required
-                  placeholder="Course title">
+                <input id="courseTitle" required placeholder="Course title">
               </div>
 
               <div class="form-field full">
-                <label for="courseDescription">
-                  Course Description
-                </label>
+                <label for="courseDescription">Course Description</label>
                 <textarea id="courseDescription"
                   placeholder="Describe the course and its learning content"></textarea>
               </div>
@@ -1187,17 +1204,14 @@ td {
             </div>
 
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit"
-                id="saveCourseButton">
+              <button class="btn btn-primary" type="submit" id="saveCourseButton">
                 Save Course
               </button>
 
-              <button class="btn btn-light" type="button"
-                id="cancelCourseButton">
+              <button class="btn btn-light" type="button" id="cancelCourseButton">
                 Cancel
               </button>
             </div>
-
           </form>
         </div>
 
@@ -1206,9 +1220,7 @@ td {
           <div class="section-toolbar">
             <div>
               <h2 class="section-title">Institute Courses</h2>
-              <div class="section-description" id="courseCount">
-                Loading courses...
-              </div>
+              <div class="section-description" id="courseCount">Loading courses...</div>
             </div>
 
             <div class="toolbar-actions">
@@ -1217,9 +1229,7 @@ td {
             </div>
           </div>
 
-          <div id="adminCourseMessage" class="notice">
-            Loading courses...
-          </div>
+          <div id="adminCourseMessage" class="notice">Loading courses...</div>
 
           <div class="table-wrap">
             <table>
@@ -1232,8 +1242,141 @@ td {
                 </tr>
               </thead>
               <tbody id="adminCourseList">
+                <tr><td colspan="4">Loading courses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STUDENT MANAGEMENT -->
+
+      <section id="adminStudents" class="admin-section">
+
+        <div class="page-heading">
+          <div>
+            <h1>Student Management</h1>
+            <p>View registered students, inspect their profiles and manage course enrolments.</p>
+          </div>
+
+          <button class="btn btn-primary" id="refreshStudentsButton">
+            ↻ Refresh Students
+          </button>
+        </div>
+
+        <div class="student-summary-grid">
+
+          <div class="student-summary-card">
+            <span>Total Registered Students</span>
+            <strong id="studentTotal">—</strong>
+          </div>
+
+          <div class="student-summary-card">
+            <span>Students With Enrolments</span>
+            <strong id="studentEnrolledTotal">—</strong>
+          </div>
+
+          <div class="student-summary-card">
+            <span>Total Course Enrolments</span>
+            <strong id="studentEnrolmentTotal">—</strong>
+          </div>
+
+        </div>
+
+        <!-- ENROLMENT FORM -->
+
+        <div class="content-card">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Enrol Student in a Course</h2>
+              <div class="section-description">
+                Select an existing student and an existing institute course.
+              </div>
+            </div>
+          </div>
+
+          <form id="studentEnrolmentForm">
+
+            <div class="form-grid">
+
+              <div class="form-field">
+                <label for="enrolStudentSelect">Select Student *</label>
+                <select id="enrolStudentSelect" required>
+                  <option value="">Loading students...</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="enrolCourseSelect">Select Course *</label>
+                <select id="enrolCourseSelect" required>
+                  <option value="">Loading courses...</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="enrolStudentButton">
+                Enrol Student
+              </button>
+            </div>
+
+          </form>
+
+          <div id="studentEnrolmentMessage" class="notice hidden"></div>
+
+        </div>
+
+        <!-- STUDENT DIRECTORY -->
+
+        <div class="content-card">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Registered Student Directory</h2>
+              <div class="section-description" id="studentDirectoryCount">
+                Loading student records...
+              </div>
+            </div>
+
+            <div class="toolbar-actions">
+              <input
+                id="studentSearch"
+                class="search-input"
+                type="search"
+                placeholder="Search name, email or phone..."
+              >
+
+              <select id="studentEnrolmentFilter" class="student-filter">
+                <option value="all">All Students</option>
+                <option value="enrolled">With Enrolments</option>
+                <option value="not-enrolled">Without Enrolments</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="studentManagementMessage" class="notice">
+            Student records will appear here.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
                 <tr>
-                  <td colspan="4">Loading courses...</td>
+                  <th>Student</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>Enrolments</th>
+                  <th>Registration Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="adminStudentList">
+                <tr>
+                  <td colspan="6">Loading student records...</td>
                 </tr>
               </tbody>
             </table>
@@ -1241,28 +1384,27 @@ td {
 
         </div>
 
-      </section>
+        <!-- STUDENT PROFILE -->
 
-      <!-- STUDENTS -->
+        <div id="studentProfilePanel" class="content-card hidden">
 
-      <section id="adminStudents" class="admin-section">
-        <div class="page-heading">
-          <div>
-            <h1>Student Management</h1>
-            <p>Manage student accounts and academic enrolments.</p>
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Student Profile</h2>
+              <div class="section-description">
+                Student account information and registered courses.
+              </div>
+            </div>
+
+            <button class="btn btn-light btn-small" id="closeStudentProfile">
+              Close Profile
+            </button>
           </div>
+
+          <div id="studentProfileContent"></div>
+
         </div>
 
-        <div class="content-card module-placeholder">
-          <div class="module-icon">👨‍🎓</div>
-          <h2>Student Management</h2>
-          <p>
-            This module will provide student records, account
-            administration, enrolment approvals, student profiles
-            and academic access controls.
-          </p>
-          <span class="pill">Next development module</span>
-        </div>
       </section>
 
       <!-- LECTURERS -->
@@ -1361,7 +1503,6 @@ td {
     </footer>
 
   </div>
-
 </section>
 
 <!-- STUDENT DASHBOARD -->
@@ -1433,6 +1574,12 @@ let currentUserId = null;
 let dashboardRun = 0;
 let allCourses = [];
 
+/* STUDENT MANAGEMENT DATA */
+
+let allStudents = [];
+let allEnrolments = [];
+let selectedStudentId = null;
+
 /* MESSAGE HELPERS */
 
 function showMessage(text, type = 'normal') {
@@ -1453,6 +1600,26 @@ function courseMessage(text, type = 'normal') {
   if (type === 'success') el.classList.add('success');
 }
 
+function studentMessage(text, type = 'normal') {
+  const el = $('studentManagementMessage');
+  el.textContent = text;
+  el.className = 'notice';
+
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+}
+
+function enrolmentMessage(text, type = 'normal') {
+  const el = $('studentEnrolmentMessage');
+  el.textContent = text;
+  el.className = 'notice';
+
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+
+  el.classList.remove('hidden');
+}
+
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&':'&amp;',
@@ -1461,6 +1628,20 @@ function escapeHTML(value) {
     '"':'&quot;',
     "'":'&#39;'
   }[char]));
+}
+
+function formatDate(value) {
+  if (!value) return 'Not available';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return 'Not available';
+
+  return date.toLocaleDateString('en-NG', {
+    day:'2-digit',
+    month:'short',
+    year:'numeric'
+  });
 }
 
 /* DASHBOARD VISIBILITY */
@@ -1530,6 +1711,10 @@ function openAdminSection(sectionId) {
   if (sectionId === 'adminOverview') {
     loadDashboardStats();
   }
+
+  if (sectionId === 'adminStudents') {
+    loadStudentManagement();
+  }
 }
 
 document.querySelectorAll('.nav-button').forEach(button => {
@@ -1564,10 +1749,7 @@ $('mobileMenu').addEventListener('click', () => {
   }
 });
 
-$('sidebarOverlay').addEventListener(
-  'click',
-  closeMobileSidebar
-);
+$('sidebarOverlay').addEventListener('click', closeMobileSidebar);
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeMobileSidebar();
@@ -1592,30 +1774,34 @@ $('newCourseButton').addEventListener('click', () => {
   });
 });
 
-$('cancelCourseButton').addEventListener(
-  'click',
-  closeCourseEditor
-);
+$('cancelCourseButton').addEventListener('click', closeCourseEditor);
 
 /* DASHBOARD STATISTICS */
 
 async function loadDashboardStats() {
   if (!currentUserId) return;
 
-  const { data, error } = await client
-    .from('courses')
-    .select('id,is_published');
+  const [courseResult, studentResult] = await Promise.all([
+    client.from('courses').select('id,is_published'),
+    client.from('profiles').select('id').eq('role', 'student')
+  ]);
 
-  if (error) {
-    console.error('Dashboard statistics:', error.message);
-    return;
+  if (courseResult.error) {
+    console.error('Course statistics:', courseResult.error.message);
+  } else {
+    const courses = courseResult.data || [];
+    const published = courses.filter(item => item.is_published).length;
+
+    $('statCourses').textContent = courses.length;
+    $('statPublished').textContent = published;
   }
 
-  const courses = data || [];
-  const published = courses.filter(item => item.is_published).length;
-
-  $('statCourses').textContent = courses.length;
-  $('statPublished').textContent = published;
+  if (studentResult.error) {
+    console.error('Student statistics:', studentResult.error.message);
+    $('statStudents').textContent = '—';
+  } else {
+    $('statStudents').textContent = studentResult.data.length;
+  }
 }
 
 /* LOAD ADMIN COURSES */
@@ -1651,14 +1837,14 @@ async function loadAdminCourses() {
 
   renderAdminCourses();
   loadDashboardStats();
+
+  updateEnrolmentCourseOptions();
 }
 
 /* RENDER COURSE TABLE */
 
 function renderAdminCourses() {
-  const search = $('courseSearch').value
-    .trim()
-    .toLowerCase();
+  const search = $('courseSearch').value.trim().toLowerCase();
 
   const filtered = allCourses.filter(course => {
     const text = [
@@ -1674,9 +1860,7 @@ function renderAdminCourses() {
     $('adminCourseList').innerHTML = `
       <tr>
         <td colspan="4">
-          <div class="empty-state">
-            No matching courses found.
-          </div>
+          <div class="empty-state">No matching courses found.</div>
         </td>
       </tr>
     `;
@@ -1685,7 +1869,6 @@ function renderAdminCourses() {
 
   $('adminCourseList').innerHTML = filtered.map(course => `
     <tr>
-
       <td>
         <span class="course-code">
           ${escapeHTML(course.course_code)}
@@ -1693,9 +1876,7 @@ function renderAdminCourses() {
       </td>
 
       <td>
-        <div class="course-name">
-          ${escapeHTML(course.title)}
-        </div>
+        <div class="course-name">${escapeHTML(course.title)}</div>
         <div class="course-description">
           ${escapeHTML(course.description || 'No description added')}
         </div>
@@ -1730,7 +1911,6 @@ function renderAdminCourses() {
 
         </div>
       </td>
-
     </tr>
   `).join('');
 }
@@ -1768,14 +1948,9 @@ $('courseForm').addEventListener('submit', async event => {
     let result;
 
     if (id) {
-      result = await client
-        .from('courses')
-        .update(course)
-        .eq('id', id);
+      result = await client.from('courses').update(course).eq('id', id);
     } else {
-      result = await client
-        .from('courses')
-        .insert(course);
+      result = await client.from('courses').insert(course);
     }
 
     if (result.error) throw result.error;
@@ -1809,7 +1984,6 @@ $('adminCourseList').addEventListener('click', async event => {
 
   if (editId) {
     const course = allCourses.find(item => item.id === editId);
-
     if (!course) return;
 
     $('editCourseId').value = course.id;
@@ -1831,7 +2005,6 @@ $('adminCourseList').addEventListener('click', async event => {
 
   if (toggleId) {
     const published = button.dataset.published === 'true';
-
     button.disabled = true;
 
     try {
@@ -1843,9 +2016,7 @@ $('adminCourseList').addEventListener('click', async event => {
       if (error) throw error;
 
       courseMessage(
-        published
-          ? 'Course unpublished successfully.'
-          : 'Course published successfully.',
+        published ? 'Course unpublished successfully.' : 'Course published successfully.',
         'success'
       );
 
@@ -1878,17 +2049,528 @@ $('adminCourseList').addEventListener('click', async event => {
       if (error) throw error;
 
       courseMessage('Course deleted successfully.', 'success');
-
       await loadAdminCourses();
 
     } catch (error) {
-      courseMessage(
-        'Unable to delete course: ' + error.message,
-        'error'
-      );
+      courseMessage('Unable to delete course: ' + error.message, 'error');
     } finally {
       button.disabled = false;
     }
+  }
+});
+
+/* ==========================================
+   STUDENT MANAGEMENT MODULE
+========================================== */
+
+/* LOAD STUDENT RECORDS AND ENROLMENTS */
+
+async function loadStudentManagement() {
+  if (!currentUserId) return;
+
+  studentMessage('Loading registered student records...');
+
+  $('adminStudentList').innerHTML = `
+    <tr><td colspan="6">Loading student records...</td></tr>
+  `;
+
+  $('studentTotal').textContent = '...';
+  $('studentEnrolledTotal').textContent = '...';
+  $('studentEnrolmentTotal').textContent = '...';
+
+  try {
+    const [studentResult, enrolmentResult, courseResult] = await Promise.all([
+      client
+        .from('profiles')
+        .select('id,full_name,email,phone,role,created_at')
+        .eq('role', 'student')
+        .order('created_at', { ascending:false }),
+
+      client
+        .from('enrollments')
+        .select('id,student_id,course_id,status,enrolled_at')
+        .order('enrolled_at', { ascending:false }),
+
+      client
+        .from('courses')
+        .select('id,course_code,title,is_published')
+        .order('course_code')
+    ]);
+
+    if (studentResult.error) throw new Error(
+      'Could not load student profiles: ' + studentResult.error.message
+    );
+
+    if (enrolmentResult.error) throw new Error(
+      'Could not load student enrolments: ' + enrolmentResult.error.message
+    );
+
+    if (courseResult.error) throw new Error(
+      'Could not load course information: ' + courseResult.error.message
+    );
+
+    allStudents = studentResult.data || [];
+    allEnrolments = enrolmentResult.data || [];
+
+    // Keep the course list used by the enrolment form up to date.
+    allCourses = courseResult.data || [];
+
+    updateStudentStatistics();
+    renderStudentDirectory();
+    updateEnrolmentStudentOptions();
+    updateEnrolmentCourseOptions();
+
+    studentMessage(
+      allStudents.length + ' registered student account(s) loaded successfully.',
+      'success'
+    );
+
+  } catch (error) {
+    console.error('Student management:', error);
+    studentMessage(error.message, 'error');
+
+    $('adminStudentList').innerHTML = `
+      <tr>
+        <td colspan="6">
+          <div class="empty-state">
+            ${escapeHTML(error.message)}
+          </div>
+        </td>
+      </tr>
+    `;
+
+    $('studentTotal').textContent = '—';
+    $('studentEnrolledTotal').textContent = '—';
+    $('studentEnrolmentTotal').textContent = '—';
+  }
+}
+
+/* STUDENT STATISTICS */
+
+function getStudentEnrolments(studentId) {
+  return allEnrolments.filter(item => item.student_id === studentId);
+}
+
+function updateStudentStatistics() {
+  const studentsWithEnrolments = new Set(
+    allEnrolments.map(item => item.student_id)
+  );
+
+  $('studentTotal').textContent = allStudents.length;
+  $('studentEnrolledTotal').textContent = studentsWithEnrolments.size;
+  $('studentEnrolmentTotal').textContent = allEnrolments.length;
+
+  $('statStudents').textContent = allStudents.length;
+}
+
+/* STUDENT DIRECTORY RENDERING */
+
+function renderStudentDirectory() {
+  const search = $('studentSearch').value.trim().toLowerCase();
+  const filter = $('studentEnrolmentFilter').value;
+
+  let filtered = allStudents.filter(student => {
+    const searchable = [
+      student.full_name,
+      student.email,
+      student.phone
+    ].join(' ').toLowerCase();
+
+    return searchable.includes(search);
+  });
+
+  if (filter === 'enrolled') {
+    filtered = filtered.filter(student =>
+      getStudentEnrolments(student.id).length > 0
+    );
+  }
+
+  if (filter === 'not-enrolled') {
+    filtered = filtered.filter(student =>
+      getStudentEnrolments(student.id).length === 0
+    );
+  }
+
+  $('studentDirectoryCount').textContent =
+    filtered.length + ' of ' + allStudents.length + ' student(s)';
+
+  if (!filtered.length) {
+    $('adminStudentList').innerHTML = `
+      <tr>
+        <td colspan="6">
+          <div class="empty-state">
+            ${
+              allStudents.length
+                ? 'No students match your search or filter.'
+                : 'No student accounts have registered yet.'
+            }
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  $('adminStudentList').innerHTML = filtered.map(student => {
+    const enrolments = getStudentEnrolments(student.id);
+    const name = student.full_name || 'Unnamed Student';
+    const initial = name.trim().charAt(0).toUpperCase() || 'S';
+
+    return `
+      <tr>
+
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="student-avatar">${escapeHTML(initial)}</div>
+            <div>
+              <div class="student-name">${escapeHTML(name)}</div>
+              <div class="student-contact">
+                ${escapeHTML(student.id.slice(0, 8))}
+              </div>
+            </div>
+          </div>
+        </td>
+
+        <td>${escapeHTML(student.email || 'No email')}</td>
+
+        <td>${escapeHTML(student.phone || 'Not provided')}</td>
+
+        <td>
+          <span class="pill">
+            ${enrolments.length} course(s)
+          </span>
+        </td>
+
+        <td>${escapeHTML(formatDate(student.created_at))}</td>
+
+        <td>
+          <div class="table-actions">
+            <button
+              class="btn btn-light btn-small"
+              data-view-student="${escapeHTML(student.id)}">
+              View Profile
+            </button>
+          </div>
+        </td>
+
+      </tr>
+    `;
+  }).join('');
+}
+
+/* UPDATE STUDENT SELECT OPTIONS */
+
+function updateEnrolmentStudentOptions() {
+  const select = $('enrolStudentSelect');
+  const previousValue = select.value;
+
+  if (!allStudents.length) {
+    select.innerHTML = '<option value="">No registered students found</option>';
+    return;
+  }
+
+  select.innerHTML = `
+    <option value="">Choose a student</option>
+    ${allStudents.map(student => `
+      <option value="${escapeHTML(student.id)}">
+        ${escapeHTML(student.full_name || student.email || 'Unnamed Student')}
+        — ${escapeHTML(student.email || 'No email')}
+      </option>
+    `).join('')}
+  `;
+
+  if (previousValue && allStudents.some(item => item.id === previousValue)) {
+    select.value = previousValue;
+  }
+}
+
+/* UPDATE COURSE SELECT OPTIONS */
+
+function updateEnrolmentCourseOptions() {
+  const select = $('enrolCourseSelect');
+  const previousValue = select.value;
+
+  if (!allCourses.length) {
+    select.innerHTML = '<option value="">No courses found</option>';
+    return;
+  }
+
+  select.innerHTML = `
+    <option value="">Choose a course</option>
+    ${allCourses.map(course => `
+      <option value="${escapeHTML(course.id)}">
+        ${escapeHTML(course.course_code)} — ${escapeHTML(course.title)}
+        ${course.is_published ? '' : '(Unpublished)'}
+      </option>
+    `).join('')}
+  `;
+
+  if (previousValue && allCourses.some(item => item.id === previousValue)) {
+    select.value = previousValue;
+  }
+}
+
+/* SEARCH AND FILTER */
+
+$('studentSearch').addEventListener('input', renderStudentDirectory);
+
+$('studentEnrolmentFilter').addEventListener('change', renderStudentDirectory);
+
+$('refreshStudentsButton').addEventListener('click', async () => {
+  $('refreshStudentsButton').disabled = true;
+  $('refreshStudentsButton').textContent = 'Refreshing...';
+
+  await loadStudentManagement();
+
+  $('refreshStudentsButton').disabled = false;
+  $('refreshStudentsButton').textContent = '↻ Refresh Students';
+});
+
+/* VIEW STUDENT PROFILE */
+
+function viewStudentProfile(studentId) {
+  const student = allStudents.find(item => item.id === studentId);
+
+  if (!student) {
+    studentMessage('Student record could not be found.', 'error');
+    return;
+  }
+
+  selectedStudentId = studentId;
+
+  const enrolments = getStudentEnrolments(studentId);
+  const name = student.full_name || 'Unnamed Student';
+  const initial = name.trim().charAt(0).toUpperCase() || 'S';
+
+  const enrolmentHTML = enrolments.length
+    ? enrolments.map(item => {
+        const course = allCourses.find(c => c.id === item.course_id);
+        const courseName = course
+          ? course.course_code + ' — ' + course.title
+          : 'Course information unavailable';
+
+        return `
+          <div class="enrolment-item">
+            <div>
+              <strong>${escapeHTML(courseName)}</strong>
+              <small>
+                Status: ${escapeHTML(item.status || 'Enrolled')}
+                · ${escapeHTML(formatDate(item.enrolled_at))}
+              </small>
+            </div>
+
+            <button
+              class="btn btn-danger btn-small"
+              data-remove-enrolment="${escapeHTML(item.id)}"
+              data-student-id="${escapeHTML(studentId)}">
+              Remove
+            </button>
+          </div>
+        `;
+      }).join('')
+    : `
+      <div class="empty-state">
+        This student is not enrolled in any course yet.
+      </div>
+    `;
+
+  $('studentProfileContent').innerHTML = `
+    <div style="display:flex;align-items:center;gap:13px;margin-bottom:20px">
+      <div class="student-avatar" style="width:52px;height:52px;font-size:20px">
+        ${escapeHTML(initial)}
+      </div>
+      <div>
+        <h2 style="margin:0;color:var(--purple-dark)">
+          ${escapeHTML(name)}
+        </h2>
+        <span class="pill">STUDENT ACCOUNT</span>
+      </div>
+    </div>
+
+    <div class="student-profile-layout">
+
+      <div class="student-detail-box">
+        <h3>Personal Information</h3>
+
+        <div class="student-detail-line">
+          <span>Full Name</span>
+          <strong>${escapeHTML(name)}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Email</span>
+          <strong>${escapeHTML(student.email || 'Not provided')}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Phone</span>
+          <strong>${escapeHTML(student.phone || 'Not provided')}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Registration Date</span>
+          <strong>${escapeHTML(formatDate(student.created_at))}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Account Role</span>
+          <strong>${escapeHTML(student.role || 'student')}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Student ID</span>
+          <strong>${escapeHTML(student.id)}</strong>
+        </div>
+      </div>
+
+      <div class="student-detail-box">
+        <h3>Course Enrolments (${enrolments.length})</h3>
+        ${enrolmentHTML}
+      </div>
+
+    </div>
+  `;
+
+  $('studentProfilePanel').classList.remove('hidden');
+
+  $('studentProfilePanel').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+}
+
+$('adminStudentList').addEventListener('click', event => {
+  const button = event.target.closest('[data-view-student]');
+  if (!button) return;
+
+  viewStudentProfile(button.dataset.viewStudent);
+});
+
+$('closeStudentProfile').addEventListener('click', () => {
+  selectedStudentId = null;
+  $('studentProfilePanel').classList.add('hidden');
+});
+
+/* ENROL STUDENT IN COURSE */
+
+$('studentEnrolmentForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentUserId) {
+    enrolmentMessage('Your administrator session has expired. Sign in again.', 'error');
+    return;
+  }
+
+  const studentId = $('enrolStudentSelect').value;
+  const courseId = $('enrolCourseSelect').value;
+
+  if (!studentId || !courseId) {
+    enrolmentMessage('Please select both a student and a course.', 'error');
+    return;
+  }
+
+  const student = allStudents.find(item => item.id === studentId);
+  const course = allCourses.find(item => item.id === courseId);
+
+  if (!student || !course) {
+    enrolmentMessage('The selected student or course could not be found.', 'error');
+    return;
+  }
+
+  const alreadyEnrolled = allEnrolments.some(item =>
+    item.student_id === studentId && item.course_id === courseId
+  );
+
+  if (alreadyEnrolled) {
+    enrolmentMessage('This student is already enrolled in the selected course.', 'error');
+    return;
+  }
+
+  const button = $('enrolStudentButton');
+  button.disabled = true;
+  button.textContent = 'Enrolling...';
+
+  try {
+    const { error } = await client
+      .from('enrollments')
+      .insert({
+        student_id:studentId,
+        course_id:courseId
+      });
+
+    if (error) throw error;
+
+    enrolmentMessage(
+      student.full_name + ' has been enrolled in ' +
+      course.course_code + ' successfully.',
+      'success'
+    );
+
+    await loadStudentManagement();
+
+    if (selectedStudentId === studentId) {
+      viewStudentProfile(studentId);
+    }
+
+  } catch (error) {
+    console.error('Student enrolment:', error);
+
+    enrolmentMessage(
+      'Unable to enrol student: ' + error.message,
+      'error'
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Enrol Student';
+  }
+});
+
+/* REMOVE STUDENT ENROLMENT */
+
+$('studentProfileContent').addEventListener('click', async event => {
+  const button = event.target.closest('[data-remove-enrolment]');
+  if (!button) return;
+
+  const enrolmentId = button.dataset.removeEnrolment;
+  const studentId = button.dataset.studentId;
+
+  const confirmed = confirm(
+    'Remove this student from the selected course?'
+  );
+
+  if (!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = 'Removing...';
+
+  try {
+    const { error } = await client
+      .from('enrollments')
+      .delete()
+      .eq('id', enrolmentId);
+
+    if (error) throw error;
+
+    enrolmentMessage('Student course enrolment removed successfully.', 'success');
+
+    await loadStudentManagement();
+
+    if (allStudents.some(item => item.id === studentId)) {
+      viewStudentProfile(studentId);
+    } else {
+      $('studentProfilePanel').classList.add('hidden');
+    }
+
+  } catch (error) {
+    console.error('Remove enrolment:', error);
+
+    enrolmentMessage(
+      'Unable to remove enrolment: ' + error.message,
+      'error'
+    );
+
+    button.disabled = false;
+    button.textContent = 'Remove';
   }
 });
 
@@ -1979,7 +2661,6 @@ async function showDashboard(user) {
       showMessage('Administrator signed in successfully.', 'success');
 
       openAdminSection('adminOverview');
-
       await loadDashboardStats();
 
     } else if (role === 'lecturer') {
@@ -2098,11 +2779,15 @@ async function signOut() {
 
   dashboardRun++;
   currentUserId = null;
+  allStudents = [];
+  allEnrolments = [];
+  selectedStudentId = null;
 
   closeMobileSidebar();
   closeCourseEditor();
-  showAuth();
+  $('studentProfilePanel').classList.add('hidden');
 
+  showAuth();
   showMessage('You have signed out.');
 }
 
