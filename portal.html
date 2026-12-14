@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CACOM Student Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--purple:#6d28d9;--dark:#241044;--bg:#f7f4fc;--ink:#241b2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+header{background:linear-gradient(120deg,#241044,#6d28d9);color:white;padding:25px max(20px,calc((100% - 1050px)/2))}
+header h1{font-size:23px;margin:0 0 5px}
+header p{margin:0;color:#e9ddff}
+main{max-width:1050px;margin:28px auto;padding:0 16px}
+.panel{background:white;border:1px solid #ece5f5;border-radius:16px;padding:22px;margin-bottom:18px}
+h2{margin:0 0 14px;font-size:19px}
+.muted{color:#71677d}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #d9cfe7;border-radius:9px;font:inherit}
+button{border:0;border-radius:9px;padding:12px 16px;background:var(--purple);color:white;font-weight:700;cursor:pointer;margin:12px 8px 0 0}
+button.secondary{background:#eee7f8;color:#44206d}
+button:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hidden{display:none}
+.notice{padding:12px;border-radius:9px;background:#f1eaff;color:#44206d;margin:12px 0}
+.error{background:#fff0f0;color:#a21b1b}
+.course{border:1px solid #ece5f5;padding:14px;border-radius:12px}
+.course h3{margin:8px 0}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#efe7fb;color:#5722a0;font-size:12px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:#71677d;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>CACOM Bible Explorer</h1>
+<p>Student Portal · Rooted In The Word, Teaching The Nation</p>
+</header>
+
+<main>
+<div id="message" class="notice">
+Welcome. Sign in or create your student account.
+</div>
+
+<section id="auth" class="panel">
+<h2>Student Access</h2>
+<p class="muted">Register or sign in to access your student dashboard.</p>
+
+<div class="row">
+<div>
+<label>Full name (registration)</label>
+<input id="name" placeholder="Your full name">
+</div>
+<div>
+<label>Email address</label>
+<input id="email" type="email" placeholder="you@example.com">
+</div>
+<div>
+<label>Phone number (registration)</label>
+<input id="phone" placeholder="Phone number">
+</div>
+<div>
+<label>Password</label>
+<input id="password" type="password" placeholder="Minimum 8 characters">
+</div>
+</div>
+
+<button id="signup">Create Student Account</button>
+<button id="signin" class="secondary">Sign In</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="topline">
+<div>
+<h2 id="welcome">Student Dashboard</h2>
+<p id="profile" class="muted"></p>
+</div>
+<button id="signout" class="secondary">Sign Out</button>
+</div>
+<div class="notice">
+Your account is registered as a student. Examination access depends on enrolment and published examination availability.
+</div>
+</div>
+
+<div class="panel">
+<h2>Available Courses</h2>
+<div id="courses" class="row">Loading courses...</div>
+</div>
+
+<div class="panel">
+<h2>My Enrolments</h2>
+<div id="enrolments">Loading enrolments...</div>
+</div>
+</section>
+</main>
+
+<footer>
+CACOM BIBLE EXPLORER INTERDENOMINATIONAL INSTITUTE<br>
+Bible Theology Seminary (Study Center)
+</footer>
+
+<script>
+(() => {
+const SUPABASE_URL = 'https://kkgerefmpmpufpuocvee.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-vzlyM_5-t8-KE2YKzJBEg_4ol5VQt8';
+
+const client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+function message(text,error=false){
+$('message').textContent=text;
+$('message').className='notice'+(error?' error':'');
+}
+
+function escapeHTML(value){
+return String(value ?? '').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function showDashboard(user){
+$('auth').classList.add('hidden');
+$('dashboard').classList.remove('hidden');
+$('welcome').textContent='Welcome, '+(
+user.user_metadata?.full_name || 'Student'
+);
+$('profile').textContent=user.email || '';
+loadData();
+}
+
+function showAuth(){
+$('auth').classList.remove('hidden');
+$('dashboard').classList.add('hidden');
+}
+
+async function loadData(){
+
+const {data:courses,error:cError}=await client
+.from('courses')
+.select('id,course_code,title,description')
+.eq('is_published',true)
+.order('course_code');
+
+if(cError){
+$('courses').textContent='Course loading error: '+cError.message;
+}else if(!courses?.length){
+$('courses').textContent='No published courses available yet.';
+}else{
+$('courses').innerHTML=courses.map(c=>`
+<article class="course">
+<span class="pill">${escapeHTML(c.course_code)}</span>
+<h3>${escapeHTML(c.title)}</h3>
+<p class="muted">${escapeHTML(c.description || '')}</p>
+</article>
+`).join('');
+}
+
+const {data:enrolments,error:eError}=await client
+.from('enrollments')
+.select('id,status,course_id,courses(course_code,title)')
+.order('enrolled_at',{ascending:false});
+
+if(eError){
+$('enrolments').textContent='Enrolment loading error: '+eError.message;
+}else if(!enrolments?.length){
+$('enrolments').textContent=
+'No course enrolments are linked to this account yet. Contact the institute administrator.';
+}else{
+$('enrolments').innerHTML=enrolments.map(e=>`
+<p>
+<strong>${escapeHTML(e.courses?.course_code || 'Course')}
+— ${escapeHTML(e.courses?.title || '')}</strong>
+· ${escapeHTML(e.status || 'pending')}
+</p>
+`).join('');
+}
+}
+
+$('signup').onclick=async()=>{
+const full_name=$('name').value.trim();
+const email=$('email').value.trim();
+const phone=$('phone').value.trim();
+const password=$('password').value;
+
+if(!full_name || !email || password.length<8){
+message('Enter your full name and email. Password must contain at least 8 characters.',true);
+return;
+}
+
+$('signup').disabled=true;
+
+const {data,error}=await client.auth.signUp({
+email,
+password,
+options:{
+data:{full_name,phone}
+}
+});
+
+$('signup').disabled=false;
+
+if(error){
+message(error.message,true);
+return;
+}
+
+if(data.session){
+message('Account created successfully.');
+showDashboard(data.user);
+}else{
+message('Registration received. Check your email for confirmation, then sign in.');
+}
+};
+
+$('signin').onclick=async()=>{
+const email=$('email').value.trim();
+const password=$('password').value;
+
+if(!email || !password){
+message('Enter your email and password.',true);
+return;
+}
+
+$('signin').disabled=true;
+
+const {data,error}=await client.auth.signInWithPassword({
+email,password
+});
+
+$('signin').disabled=false;
+
+if(error){
+message(error.message,true);
+return;
+}
+
+message('Signed in successfully.');
+showDashboard(data.user);
+};
+
+$('signout').onclick=async()=>{
+await client.auth.signOut();
+showAuth();
+message('You have signed out.');
+};
+
+client.auth.onAuthStateChange((event,session)=>{
+if(session?.user){
+showDashboard(session.user);
+}else if(event==='SIGNED_OUT'){
+showAuth();
+}
+});
+
+client.auth.getSession().then(({data})=>{
+if(data.session){
+showDashboard(data.session.user);
+}
+});
+
+})();
+</script>
+</body>
+  </html>
