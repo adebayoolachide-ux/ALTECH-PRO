@@ -1,0 +1,4158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#251044">
+<title>CACOM Bible Explorer | Administration</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --purple:#7040b5;
+  --purple-dark:#251044;
+  --purple-light:#f1eafb;
+  --background:#f6f4f9;
+  --white:#ffffff;
+  --ink:#2c2138;
+  --muted:#81778d;
+  --border:#eae5f0;
+  --green:#16804b;
+  --red:#b42318;
+  --shadow:0 5px 22px rgba(35,16,68,.055);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--background);
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px;
+}
+
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
+
+/* AUTHENTICATION */
+
+.auth-shell {
+  max-width:900px;
+  margin:65px auto;
+  padding:20px;
+}
+
+.auth-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:32px;
+  box-shadow:var(--shadow);
+}
+
+.auth-brand {
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.brand-mark {
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:var(--purple-dark);
+  color:white;
+  font-size:26px;
+  font-weight:800;
+  margin:0 auto 12px;
+}
+
+.auth-brand h1 {
+  margin:0;
+  font-size:23px;
+  color:var(--purple-dark);
+}
+
+.auth-brand p {
+  color:var(--muted);
+  margin:7px 0;
+}
+
+.auth-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+/* INPUTS */
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:650;
+  margin-bottom:7px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #ded7e8;
+  border-radius:9px;
+  outline:none;
+  background:white;
+  color:var(--ink);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(112,64,181,.10);
+}
+
+.field textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.checkbox-line {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:500;
+}
+
+.checkbox-line input { width:auto; }
+
+/* BUTTONS */
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn-primary {
+  background:var(--purple);
+  color:white;
+}
+
+.btn-primary:hover { background:#5b2d9c; }
+
+.btn-light {
+  background:var(--purple-light);
+  color:var(--purple-dark);
+}
+
+.btn-danger {
+  background:#fff0ef;
+  color:var(--red);
+}
+
+.btn-small {
+  padding:8px 11px;
+  font-size:12px;
+}
+
+.btn:disabled {
+  opacity:.55;
+  cursor:wait;
+}
+
+/* GENERAL */
+
+.notice {
+  padding:13px 15px;
+  border-radius:10px;
+  background:var(--purple-light);
+  color:#56338b;
+  margin:12px 0;
+  line-height:1.6;
+}
+
+.notice.error {
+  background:#fff0ef;
+  color:var(--red);
+}
+
+.notice.success {
+  background:#eaf7ef;
+  color:#176a3d;
+}
+
+.muted { color:var(--muted); }
+
+.pill {
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:30px;
+  background:var(--purple-light);
+  color:#633a9c;
+  font-size:11px;
+  font-weight:750;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:21px;
+  box-shadow:var(--shadow);
+}
+
+.panel h2 {
+  font-size:19px;
+  margin:0 0 8px;
+}
+
+.panel p { line-height:1.6; }
+
+.empty-state {
+  padding:30px 15px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed #d8cee5;
+  border-radius:12px;
+}
+
+/* ADMIN APPLICATION SHELL */
+
+.admin-app { min-height:100vh; }
+
+.sidebar {
+  position:fixed;
+  inset:0 auto 0 0;
+  width:260px;
+  background:var(--purple-dark);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+  transition:transform .25s ease;
+}
+
+.sidebar-brand {
+  padding:23px 20px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.sidebar-logo {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#7040b5;
+  font-size:21px;
+  font-weight:800;
+}
+
+.sidebar-brand strong {
+  display:block;
+  font-size:13px;
+  letter-spacing:.5px;
+}
+
+.sidebar-brand small {
+  display:block;
+  margin-top:4px;
+  color:#c9b9df;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.sidebar-caption {
+  padding:22px 20px 9px;
+  color:#a99abc;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+}
+
+.sidebar-nav {
+  padding:0 12px;
+  display:grid;
+  gap:5px;
+}
+
+.nav-button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px 13px;
+  color:#d9cde8;
+  background:transparent;
+  border:0;
+  border-radius:9px;
+  text-align:left;
+  font-size:13px;
+  font-weight:600;
+  transition:.18s;
+}
+
+.nav-button:hover {
+  background:rgba(255,255,255,.08);
+  color:white;
+}
+
+.nav-button.active {
+  color:white;
+  background:var(--purple);
+  box-shadow:0 5px 15px rgba(0,0,0,.13);
+}
+
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:17px 15px;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+
+.sidebar-institute {
+  color:#d3c5e3;
+  font-size:11px;
+  line-height:1.6;
+  padding:0 5px;
+}
+
+/* MAIN WORKSPACE */
+
+.workspace {
+  margin-left:260px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar {
+  min-height:75px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:12px 30px;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.topbar-title {
+  font-weight:750;
+  font-size:15px;
+}
+
+.topbar-subtitle {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.admin-user {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.user-avatar {
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--purple-light);
+  color:var(--purple);
+  font-weight:800;
+}
+
+.user-details strong {
+  display:block;
+  font-size:12px;
+}
+
+.user-details small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.mobile-menu {
+  display:none;
+  border:0;
+  background:var(--purple-light);
+  color:var(--purple-dark);
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:19px;
+}
+
+.page-content {
+  width:100%;
+  max-width:1500px;
+  padding:28px 30px;
+  margin:0 auto;
+  flex:1;
+}
+
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:23px;
+}
+
+.page-heading h1 {
+  margin:0;
+  font-size:23px;
+  letter-spacing:-.4px;
+}
+
+.page-heading p {
+  color:var(--muted);
+  margin:6px 0 0;
+  font-size:13px;
+}
+
+/* DASHBOARD OVERVIEW */
+
+.welcome-banner {
+  background:linear-gradient(120deg,#29134b,#6036a0);
+  color:white;
+  border-radius:15px;
+  padding:25px 27px;
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
+}
+
+.welcome-banner h2 {
+  margin:0 0 8px;
+  font-size:22px;
+}
+
+.welcome-banner p {
+  color:#e1d5f1;
+  margin:0;
+  line-height:1.6;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.stat-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:650;
+}
+
+.stat-icon {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:var(--purple-light);
+  font-size:17px;
+}
+
+.stat-value {
+  font-size:27px;
+  font-weight:800;
+  margin-top:13px;
+  color:var(--purple-dark);
+}
+
+.stat-note {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+/* SECTIONS */
+
+.admin-section { display:none; }
+.admin-section.active { display:block; }
+
+.content-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+
+.section-title {
+  font-size:18px;
+  font-weight:800;
+  margin:0;
+}
+
+.section-description {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.section-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.toolbar-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.search-input {
+  min-width:210px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+}
+
+/* COURSE AND STUDENT TABLES */
+
+.table-wrap {
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:650px;
+  text-align:left;
+}
+
+thead { background:#faf8fc; }
+
+th {
+  color:#71677d;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  padding:14px 15px;
+  white-space:nowrap;
+}
+
+td {
+  padding:15px;
+  border-top:1px solid var(--border);
+  font-size:13px;
+  vertical-align:middle;
+}
+
+.course-code {
+  color:var(--purple);
+  font-weight:800;
+}
+
+.course-name { font-weight:700; }
+
+.course-description {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+  max-width:280px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 9px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.status::before {
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor;
+}
+
+.status.published {
+  color:#167747;
+  background:#e9f7ef;
+}
+
+.status.unpublished {
+  color:#74677f;
+  background:#f0edf3;
+}
+
+.table-actions {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.table-actions button { margin:0; }
+
+/* COURSE FORM */
+
+.form-card {
+  background:#fcfbfe;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.form-field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.form-field.full { grid-column:1/-1; }
+
+.form-field label {
+  font-size:12px;
+  font-weight:750;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #ded7e8;
+  border-radius:9px;
+  outline:none;
+  background:white;
+  color:var(--ink);
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(112,64,181,.10);
+}
+
+.form-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
+/* STUDENT MANAGEMENT */
+
+.student-summary-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.student-summary-card {
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  background:#fcfbfe;
+}
+
+.student-summary-card span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:650;
+}
+
+.student-summary-card strong {
+  display:block;
+  color:var(--purple-dark);
+  font-size:23px;
+  margin-top:7px;
+}
+
+.student-name {
+  font-weight:750;
+  color:var(--purple-dark);
+}
+
+.student-contact {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+
+.student-avatar {
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:var(--purple-light);
+  color:var(--purple-dark);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.student-profile-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.student-detail-box {
+  background:#fcfbfe;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+}
+
+.student-detail-box h3 {
+  font-size:13px;
+  margin:0 0 12px;
+}
+
+.student-detail-line {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+.student-detail-line:last-child { border-bottom:0; }
+
+.student-detail-line span:first-child { color:var(--muted); }
+
+.enrolment-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.enrolment-item:last-child { border-bottom:0; }
+
+.enrolment-item strong {
+  display:block;
+  font-size:12px;
+}
+
+.enrolment-item small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.student-filter {
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  color:var(--ink);
+}
+
+.student-count-label {
+  color:var(--muted);
+  font-size:12px;
+}
+
+
+/* LECTURER MANAGEMENT */
+.lecturer-profile-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.lecturer-assignment-form {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  align-items:end;
+}
+.lecturer-assignment-form select {
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  color:var(--ink);
+}
+.lecturer-stat-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+.lecturer-stat-card {
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  background:#fcfbfe;
+}
+.lecturer-stat-card span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:650;
+}
+.lecturer-stat-card strong {
+  display:block;
+  color:var(--purple-dark);
+  font-size:23px;
+  margin-top:7px;
+}
+.lecturer-profile-heading {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:18px;
+}
+.lecturer-assignment-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.lecturer-assignment-item:last-child { border-bottom:0; }
+.lecturer-assignment-item strong {
+  display:block;
+  font-size:12px;
+}
+.lecturer-assignment-item small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+@media(max-width:760px) {
+  .lecturer-profile-layout { grid-template-columns:1fr; }
+  .lecturer-assignment-form { grid-template-columns:1fr; }
+}
+@media(max-width:520px) {
+  .lecturer-stat-grid { grid-template-columns:1fr; }
+}
+
+/* PLACEHOLDER MODULES */
+
+.module-placeholder {
+  text-align:center;
+  padding:48px 20px;
+}
+
+.module-placeholder .module-icon {
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+.module-placeholder h2 {
+  margin:0;
+  font-size:20px;
+}
+
+.module-placeholder p {
+  max-width:470px;
+  margin:10px auto;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* FOOTER */
+
+.app-footer {
+  padding:18px 30px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* MOBILE SIDEBAR */
+
+.sidebar-overlay { display:none; }
+
+@media(max-width:1050px) {
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:760px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+
+  .sidebar-overlay.visible {
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(20,10,35,.48);
+    z-index:90;
+  }
+
+  .workspace { margin-left:0; }
+  .mobile-menu { display:block; }
+  .topbar { padding:12px 15px; }
+  .page-content { padding:21px 15px; }
+
+  .topbar-subtitle,
+  .user-details { display:none; }
+
+  .page-heading h1 { font-size:20px; }
+  .stats-grid { gap:10px; }
+  .stat-card { padding:14px; }
+  .stat-value { font-size:23px; }
+  .content-card { padding:16px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-field.full { grid-column:auto; }
+  .auth-grid { grid-template-columns:1fr; }
+  .student-profile-layout { grid-template-columns:1fr; }
+}
+
+@media(max-width:520px) {
+  .student-summary-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:420px) {
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .welcome-banner { padding:20px; }
+  .welcome-banner h2 { font-size:19px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="message" class="notice" style="margin:0;border-radius:0">
+  Welcome to CACOM Online Campus.
+</div>
+
+<!-- LOGIN -->
+
+<section id="auth" class="auth-shell hidden">
+  <div class="auth-card">
+
+    <div class="auth-brand">
+      <div class="brand-mark">C</div>
+      <h1>CACOM Bible Explorer</h1>
+      <p>Online Campus · Rooted In The Word, Teaching The Nation</p>
+    </div>
+
+    <h2>Account Access</h2>
+    <p class="muted">Sign in to access your institute portal.</p>
+
+    <div class="auth-grid">
+      <div class="field" id="nameField">
+        <label for="name">Full name</label>
+        <input id="name" placeholder="Your full name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com">
+      </div>
+
+      <div class="field" id="phoneField">
+        <label for="phone">Phone number</label>
+        <input id="phone" placeholder="Phone number">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          placeholder="Minimum 8 characters">
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <button class="btn btn-primary" id="signin">Sign In</button>
+      <button class="btn btn-light" id="signup">Create Student Account</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADMIN APPLICATION -->
+
+<section id="adminDashboard" class="admin-app hidden">
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <aside id="adminSidebar" class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">C</div>
+      <div>
+        <strong>CACOM BIBLE EXPLORER</strong>
+        <small>ADMINISTRATION CENTRE</small>
+      </div>
+    </div>
+
+    <div class="sidebar-caption">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+
+      <button class="nav-button active" data-section="adminOverview">
+        <span class="nav-icon">▦</span> Dashboard
+      </button>
+
+      <button class="nav-button" data-section="adminCourses">
+        <span class="nav-icon">📚</span> Course Management
+      </button>
+
+      <button class="nav-button" data-section="adminStudents">
+        <span class="nav-icon">👨‍🎓</span> Student Management
+      </button>
+
+      <button class="nav-button" data-section="adminLecturers">
+        <span class="nav-icon">👨‍🏫</span> Lecturer Management
+      </button>
+
+      <button class="nav-button" data-section="adminExams">
+        <span class="nav-icon">📝</span> Examination Management
+      </button>
+
+      <button class="nav-button" data-section="adminResults">
+        <span class="nav-icon">📊</span> Results & Reports
+      </button>
+
+      <button class="nav-button" data-section="adminSettings">
+        <span class="nav-icon">⚙️</span> Academic Settings
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-institute">
+        <strong>CACOM BIBLE EXPLORER</strong><br>
+        Bible Theology Seminary<br>
+        Rooted In The Word, Teaching The Nation
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="workspace">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <button id="mobileMenu" class="mobile-menu"
+          aria-label="Open navigation menu">☰</button>
+
+        <div>
+          <div class="topbar-title" id="topbarTitle">
+            Administration Dashboard
+          </div>
+          <div class="topbar-subtitle">
+            CACOM Institute Management System
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-user">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <strong id="topbarName">Administrator</strong>
+          <small>Institute Administrator</small>
+        </div>
+        <button id="signout" class="btn btn-light btn-small">Sign Out</button>
+      </div>
+
+    </header>
+
+    <main class="page-content">
+
+      <!-- OVERVIEW -->
+
+      <section id="adminOverview" class="admin-section active">
+
+        <div class="welcome-banner">
+          <h2 id="overviewWelcome">Welcome to CACOM Administration</h2>
+          <p>
+            Manage your institute, courses, students, lecturers,
+            examinations and academic records from one place.
+          </p>
+        </div>
+
+        <div class="page-heading">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p>Your institute at a glance.</p>
+          </div>
+          <span class="pill">ADMINISTRATOR ACCESS</span>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Courses</span>
+              <span class="stat-icon">📚</span>
+            </div>
+            <div class="stat-value" id="statCourses">—</div>
+            <div class="stat-note">Registered theology courses</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Published Courses</span>
+              <span class="stat-icon">✓</span>
+            </div>
+            <div class="stat-value" id="statPublished">—</div>
+            <div class="stat-note">Available to students</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Students</span>
+              <span class="stat-icon">👨‍🎓</span>
+            </div>
+            <div class="stat-value" id="statStudents">—</div>
+            <div class="stat-note">Registered student accounts</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Examinations</span>
+              <span class="stat-icon">📝</span>
+            </div>
+            <div class="stat-value" id="statExams">—</div>
+            <div class="stat-note">Examinations created</div>
+          </div>
+
+        </div>
+
+        <div class="content-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Institute Management</h2>
+              <div class="section-description">
+                Choose a management area from the navigation menu.
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px">
+
+            <button class="btn btn-light quick-link" data-section="adminCourses">
+              📚 Manage Courses
+            </button>
+
+            <button class="btn btn-light quick-link" data-section="adminStudents">
+              👨‍🎓 Manage Students
+            </button>
+
+            <button class="btn btn-light quick-link" data-section="adminLecturers">
+              👨‍🏫 Manage Lecturers
+            </button>
+
+            <button class="btn btn-light quick-link" data-section="adminExams">
+              📝 Manage Examinations
+            </button>
+
+            <button class="btn btn-light quick-link" data-section="adminResults">
+              📊 View Results
+            </button>
+
+            <button class="btn btn-light quick-link" data-section="adminSettings">
+              ⚙️ Academic Settings
+            </button>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- COURSES -->
+
+      <section id="adminCourses" class="admin-section">
+
+        <div class="page-heading">
+          <div>
+            <h1>Course Management</h1>
+            <p>Create, organise, edit and publish institute courses.</p>
+          </div>
+
+          <button class="btn btn-primary" id="newCourseButton">
+            + Create Course
+          </button>
+        </div>
+
+        <div id="courseEditor" class="form-card hidden">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title" id="courseFormTitle">Create New Course</h2>
+              <div class="section-description">Enter the course information below.</div>
+            </div>
+          </div>
+
+          <form id="courseForm">
+            <input type="hidden" id="editCourseId">
+
+            <div class="form-grid">
+
+              <div class="form-field">
+                <label for="courseCode">Course Code *</label>
+                <input id="courseCode" required placeholder="Example: CTH 101">
+              </div>
+
+              <div class="form-field">
+                <label for="courseTitle">Course Title *</label>
+                <input id="courseTitle" required placeholder="Course title">
+              </div>
+
+              <div class="form-field full">
+                <label for="courseDescription">Course Description</label>
+                <textarea id="courseDescription"
+                  placeholder="Describe the course and its learning content"></textarea>
+              </div>
+
+              <div class="form-field full">
+                <label class="checkbox-line">
+                  <input type="checkbox" id="coursePublished">
+                  Publish this course for students
+                </label>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="saveCourseButton">
+                Save Course
+              </button>
+
+              <button class="btn btn-light" type="button" id="cancelCourseButton">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="content-card">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Institute Courses</h2>
+              <div class="section-description" id="courseCount">Loading courses...</div>
+            </div>
+
+            <div class="toolbar-actions">
+              <input id="courseSearch" class="search-input"
+                placeholder="Search courses...">
+            </div>
+          </div>
+
+          <div id="adminCourseMessage" class="notice">Loading courses...</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Course Information</th>
+                  <th>Publication Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminCourseList">
+                <tr><td colspan="4">Loading courses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STUDENT MANAGEMENT -->
+
+      <section id="adminStudents" class="admin-section">
+
+        <div class="page-heading">
+          <div>
+            <h1>Student Management</h1>
+            <p>View registered students, inspect their profiles and manage course enrolments.</p>
+          </div>
+
+          <button class="btn btn-primary" id="refreshStudentsButton">
+            ↻ Refresh Students
+          </button>
+        </div>
+
+        <div class="student-summary-grid">
+
+          <div class="student-summary-card">
+            <span>Total Registered Students</span>
+            <strong id="studentTotal">—</strong>
+          </div>
+
+          <div class="student-summary-card">
+            <span>Students With Enrolments</span>
+            <strong id="studentEnrolledTotal">—</strong>
+          </div>
+
+          <div class="student-summary-card">
+            <span>Total Course Enrolments</span>
+            <strong id="studentEnrolmentTotal">—</strong>
+          </div>
+
+        </div>
+
+        <!-- ADMIN DIRECT STUDENT REGISTRATION -->
+        <div class="content-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Register a Student Directly</h2>
+              <div class="section-description">Create the student's login and institute profile without requiring public self-registration.</div>
+            </div>
+          </div>
+          <form id="adminCreateStudentForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="newStudentName">Student Full Name *</label>
+                <input id="newStudentName" required maxlength="120" autocomplete="name" placeholder="Enter student's full name">
+              </div>
+              <div class="form-field">
+                <label for="newStudentEmail">Email Address *</label>
+                <input id="newStudentEmail" type="email" required autocomplete="email" placeholder="student@example.com">
+              </div>
+              <div class="form-field">
+                <label for="newStudentPhone">Phone Number</label>
+                <input id="newStudentPhone" type="tel" autocomplete="tel" placeholder="080...">
+              </div>
+              <div class="form-field">
+                <label for="newStudentPassword">Temporary Password *</label>
+                <input id="newStudentPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="createStudentButton">＋ Register Student</button>
+            </div>
+          </form>
+          <div id="createStudentMessage" class="notice hidden" aria-live="polite"></div>
+        </div>
+
+        <!-- ENROLMENT FORM -->
+
+        <div class="content-card">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Enrol Student in a Course</h2>
+              <div class="section-description">
+                Select an existing student and an existing institute course.
+              </div>
+            </div>
+          </div>
+
+          <form id="studentEnrolmentForm">
+
+            <div class="form-grid">
+
+              <div class="form-field">
+                <label for="enrolStudentSelect">Select Student *</label>
+                <select id="enrolStudentSelect" required>
+                  <option value="">Loading students...</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="enrolCourseSelect">Select Course *</label>
+                <select id="enrolCourseSelect" required>
+                  <option value="">Loading courses...</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="enrolStudentButton">
+                Enrol Student
+              </button>
+            </div>
+
+          </form>
+
+          <div id="studentEnrolmentMessage" class="notice hidden"></div>
+
+        </div>
+
+        <!-- STUDENT DIRECTORY -->
+
+        <div class="content-card">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Registered Student Directory</h2>
+              <div class="section-description" id="studentDirectoryCount">
+                Loading student records...
+              </div>
+            </div>
+
+            <div class="toolbar-actions">
+              <input
+                id="studentSearch"
+                class="search-input"
+                type="search"
+                placeholder="Search name, email or phone..."
+              >
+
+              <select id="studentEnrolmentFilter" class="student-filter">
+                <option value="all">All Students</option>
+                <option value="enrolled">With Enrolments</option>
+                <option value="not-enrolled">Without Enrolments</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="studentManagementMessage" class="notice">
+            Student records will appear here.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>Enrolments</th>
+                  <th>Registration Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="adminStudentList">
+                <tr>
+                  <td colspan="6">Loading student records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- STUDENT PROFILE -->
+
+        <div id="studentProfilePanel" class="content-card hidden">
+
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Student Profile</h2>
+              <div class="section-description">
+                Student account information and registered courses.
+              </div>
+            </div>
+
+            <button class="btn btn-light btn-small" id="closeStudentProfile">
+              Close Profile
+            </button>
+          </div>
+
+          <div id="studentProfileContent"></div>
+
+        </div>
+
+      </section>
+
+      <!-- LECTURERS -->
+
+      <section id="adminLecturers" class="admin-section">
+
+        <div class="page-heading">
+          <div>
+            <h1>Lecturer Management</h1>
+            <p>View registered lecturers and manage their course responsibilities.</p>
+          </div>
+          <button class="btn btn-primary" id="refreshLecturersButton">↻ Refresh Lecturers</button>
+        </div>
+
+        <div class="content-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Register a Lecturer Directly</h2>
+              <div class="section-description">Create a lecturer login and profile from the administration centre.</div>
+            </div>
+          </div>
+          <form id="adminCreateLecturerForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="newLecturerName">Lecturer Full Name *</label>
+                <input id="newLecturerName" required maxlength="120" autocomplete="name" placeholder="Enter lecturer's full name">
+              </div>
+              <div class="form-field">
+                <label for="newLecturerEmail">Email Address *</label>
+                <input id="newLecturerEmail" type="email" required autocomplete="email" placeholder="lecturer@example.com">
+              </div>
+              <div class="form-field">
+                <label for="newLecturerPhone">Phone Number</label>
+                <input id="newLecturerPhone" type="tel" autocomplete="tel" placeholder="080...">
+              </div>
+              <div class="form-field">
+                <label for="newLecturerPassword">Temporary Password *</label>
+                <input id="newLecturerPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="createLecturerButton">＋ Register Lecturer</button>
+            </div>
+          </form>
+          <div id="createLecturerMessage" class="notice hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="lecturer-stat-grid">
+          <div class="lecturer-stat-card">
+            <span>Total Registered Lecturers</span>
+            <strong id="lecturerTotal">—</strong>
+          </div>
+          <div class="lecturer-stat-card">
+            <span>Lecturers With Assignments</span>
+            <strong id="lecturerAssignedTotal">—</strong>
+          </div>
+          <div class="lecturer-stat-card">
+            <span>Total Course Assignments</span>
+            <strong id="lecturerAssignmentTotal">—</strong>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Registered Lecturer Directory</h2>
+              <div class="section-description" id="lecturerDirectoryCount">Loading lecturer records...</div>
+            </div>
+            <div class="toolbar-actions">
+              <input id="lecturerSearch" class="search-input" type="search"
+                placeholder="Search name, email or phone...">
+            </div>
+          </div>
+
+          <div id="lecturerManagementMessage" class="notice">Lecturer records will appear here.</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lecturer</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>Assigned Courses</th>
+                  <th>Registration Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminLecturerList">
+                <tr><td colspan="6">Loading lecturer records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="lecturerProfilePanel" class="content-card hidden">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Lecturer Profile & Teaching Assignments</h2>
+              <div class="section-description">Review contact information and manage course assignments.</div>
+            </div>
+            <button class="btn btn-light btn-small" id="closeLecturerProfile">Close Profile</button>
+          </div>
+          <div id="lecturerProfileContent"></div>
+        </div>
+
+      </section>
+
+      <!-- EXAMINATIONS -->
+
+      <section id="adminExams" class="admin-section">
+        <div class="page-heading">
+          <div>
+            <h1>Examination Management</h1>
+            <p>Create examinations, manage questions, import questions by CSV and control publication.</p>
+          </div>
+          <button class="btn btn-primary" id="newExamButton">＋ Create Examination</button>
+        </div>
+
+        <div id="examEditor" class="content-card hidden">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title" id="examFormTitle">Create Examination</h2>
+              <div class="section-description">Set the examination structure and availability.</div>
+            </div>
+          </div>
+          <form id="examForm">
+            <input type="hidden" id="editExamId">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="examCourse">Course *</label>
+                <select id="examCourse" required><option value="">Loading courses...</option></select>
+              </div>
+              <div class="form-field">
+                <label for="examTitle">Examination Title *</label>
+                <input id="examTitle" required maxlength="180" placeholder="e.g. First Semester Examination">
+              </div>
+              <div class="form-field">
+                <label for="examType">Examination Type *</label>
+                <select id="examType" required>
+                  <option value="objective">Objective Only</option>
+                  <option value="theory">Theory Only</option>
+                  <option value="mixed" selected>Objective + Theory</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="examDuration">Duration (minutes) *</label>
+                <input id="examDuration" type="number" min="1" max="600" value="120" required>
+              </div>
+              <div class="form-field">
+                <label for="examObjectiveMaximum">Objective Maximum Marks</label>
+                <input id="examObjectiveMaximum" type="number" min="0" max="1000" value="60" required>
+              </div>
+              <div class="form-field">
+                <label for="examTheoryMaximum">Theory Maximum Marks</label>
+                <input id="examTheoryMaximum" type="number" min="0" max="1000" value="40" required>
+              </div>
+              <div class="form-field">
+                <label for="examPassMark">Pass Mark *</label>
+                <input id="examPassMark" type="number" min="0" value="50" required>
+              </div>
+              <div class="form-field">
+                <label for="examSemester">Semester</label>
+                <select id="examSemester">
+                  <option value="">Not specified</option>
+                  <option value="First Semester">First Semester</option>
+                  <option value="Second Semester">Second Semester</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="examAvailableFrom">Available From</label>
+                <input id="examAvailableFrom" type="datetime-local">
+              </div>
+              <div class="form-field">
+                <label for="examAvailableUntil">Available Until</label>
+                <input id="examAvailableUntil" type="datetime-local">
+              </div>
+              <div class="form-field full">
+                <label for="examInstructions">Examination Instructions</label>
+                <textarea id="examInstructions" placeholder="Enter instructions for candidates..."></textarea>
+              </div>
+            </div>
+            <div class="notice">Total marks are calculated from the objective and theory allocations. Their sum must equal the examination total.</div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveExamButton">Save Examination</button>
+              <button type="button" class="btn btn-light" id="cancelExamButton">Cancel</button>
+            </div>
+          </form>
+          <div id="examFormMessage" class="notice hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="content-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title">Examinations</h2>
+              <div class="section-description" id="examCount">Examination records</div>
+            </div>
+            <div class="toolbar-actions">
+              <input id="examSearch" class="search-input" type="search" placeholder="Search examinations...">
+              <button class="btn btn-light btn-small" id="refreshExamsButton">↻ Refresh</button>
+            </div>
+          </div>
+          <div id="examManagementMessage" class="notice">Loading examinations...</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Course</th><th>Examination</th><th>Type</th><th>Marks</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adminExamList"><tr><td colspan="7">Loading examinations...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="examQuestionPanel" class="content-card hidden">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-title" id="questionPanelTitle">Question Management</h2>
+              <div class="section-description">Add questions individually or import a CSV file.</div>
+            </div>
+            <button type="button" class="btn btn-light btn-small" id="closeQuestionPanel">Close</button>
+          </div>
+          <div class="form-card">
+            <h3 class="section-title">Add a Question</h3>
+            <form id="questionForm">
+              <input type="hidden" id="questionExamId">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="questionType">Question Type *</label>
+                  <select id="questionType"><option value="objective">Objective</option><option value="theory">Theory</option></select>
+                </div>
+                <div class="form-field">
+                  <label for="questionMarks">Marks *</label>
+                  <input id="questionMarks" type="number" min="1" step="0.5" required value="1">
+                </div>
+                <div class="form-field full">
+                  <label for="questionText">Question *</label>
+                  <textarea id="questionText" required placeholder="Enter the question..." style="min-height:85px"></textarea>
+                </div>
+                <div class="form-field objective-question-field"><label for="optionA">Option A *</label><input id="optionA"></div>
+                <div class="form-field objective-question-field"><label for="optionB">Option B *</label><input id="optionB"></div>
+                <div class="form-field objective-question-field"><label for="optionC">Option C *</label><input id="optionC"></div>
+                <div class="form-field objective-question-field"><label for="optionD">Option D *</label><input id="optionD"></div>
+                <div class="form-field objective-question-field"><label for="correctOption">Correct Option *</label><select id="correctOption"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+              </div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary" id="saveQuestionButton">Add Question</button></div>
+            </form>
+            <div id="questionFormMessage" class="notice hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="section-title">Bulk Import Questions (CSV)</h3>
+            <p class="section-description">Required headers: question_type, question_text, marks, option_a, option_b, option_c, option_d, correct_option. For theory questions, leave the option and correct_option columns empty.</p>
+            <div class="form-actions">
+              <input type="file" id="questionCsvFile" accept=".csv,text/csv">
+              <button type="button" class="btn btn-primary" id="importQuestionCsvButton">Import CSV</button>
+              <button type="button" class="btn btn-light" id="downloadQuestionCsvTemplate">Download CSV Template</button>
+            </div>
+            <div id="csvImportMessage" class="notice hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="section-toolbar">
+            <div><h3 class="section-title">Question List</h3><div class="section-description" id="questionCount">Questions in this examination</div></div>
+            <button type="button" class="btn btn-light btn-small" id="refreshQuestionsButton">↻ Refresh Questions</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Question</th><th>Type</th><th>Marks</th><th>Actions</th></tr></thead>
+              <tbody id="adminQuestionList"><tr><td colspan="5">Select an examination to view questions.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+
+      <section id="adminResults" class="admin-section">
+        <div class="page-heading">
+          <div>
+            <h1>Results & Reports</h1>
+            <p>Manage student performance and academic records.</p>
+          </div>
+        </div>
+
+        <div class="content-card module-placeholder">
+          <div class="module-icon">📊</div>
+          <h2>Results & Reports</h2>
+          <p>
+            This module will provide examination marking,
+            theory approval, grades, transcripts and report cards.
+          </p>
+          <span class="pill">Next development module</span>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+
+      <section id="adminSettings" class="admin-section">
+        <div class="page-heading">
+          <div>
+            <h1>Academic Settings</h1>
+            <p>Control the academic structure of the institute.</p>
+          </div>
+        </div>
+
+        <div class="content-card module-placeholder">
+          <div class="module-icon">⚙️</div>
+          <h2>Academic Settings</h2>
+          <p>
+            This module will manage academic sessions,
+            semesters, grading scales, examination rules
+            and institute-wide configuration.
+          </p>
+          <span class="pill">Next development module</span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <strong>CACOM BIBLE EXPLORER INTERDENOMINATIONAL INSTITUTE</strong><br>
+      Bible Theology Seminary (Study Center)<br>
+      Rooted In The Word, Teaching The Nation
+    </footer>
+
+  </div>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+
+<section id="studentDashboard" class="hidden">
+  <div style="max-width:1100px;margin:30px auto;padding:15px">
+
+    <div class="panel">
+      <div class="topline" style="display:flex;justify-content:space-between;gap:12px">
+        <div>
+          <span class="pill">STUDENT</span>
+          <h2 id="studentWelcome">Student Dashboard</h2>
+          <p id="studentProfile" class="muted"></p>
+        </div>
+        <button class="btn btn-light signout">Sign Out</button>
+      </div>
+      <div class="notice">
+        Examination access depends on your enrolment and published examination availability.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Available Courses</h2>
+      <div id="courses"></div>
+    </div>
+
+    <div class="panel">
+      <h2>My Enrolments</h2>
+      <div id="enrolments"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LECTURER DASHBOARD -->
+
+<section id="lecturerDashboard" class="hidden">
+  <div style="max-width:1100px;margin:30px auto;padding:15px">
+    <div class="panel">
+      <span class="pill">LECTURER</span>
+      <h2>Lecturer Dashboard</h2>
+      <p id="lecturerProfile" class="muted"></p>
+      <p>Lecturer account recognised.</p>
+      <button class="btn btn-light signout">Sign Out</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+'use strict';
+
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+  'https://kkgerefmpmpufpuocvee.supabase.co';
+
+const SUPABASE_KEY =
+  'sb_publishable_-vzlyM_5-t8-KE2YKzJBEg_4ol5VQt8';
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let currentUserId = null;
+let dashboardRun = 0;
+let allCourses = [];
+
+/* STUDENT MANAGEMENT DATA */
+
+let allStudents = [];
+let allEnrolments = [];
+let selectedStudentId = null;
+
+/* LECTURER MANAGEMENT DATA */
+let allLecturers = [];
+let allCourseStaff = [];
+let selectedLecturerId = null;
+
+/* MESSAGE HELPERS */
+
+function showMessage(text, type = 'normal') {
+  const el = $('message');
+  el.textContent = text;
+  el.className = 'notice';
+
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+}
+
+function courseMessage(text, type = 'normal') {
+  const el = $('adminCourseMessage');
+  el.textContent = text;
+  el.className = 'notice';
+
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+}
+
+function studentMessage(text, type = 'normal') {
+  const el = $('studentManagementMessage');
+  el.textContent = text;
+  el.className = 'notice';
+
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+}
+
+function enrolmentMessage(text, type = 'normal') {
+  const el = $('studentEnrolmentMessage');
+  el.textContent = text;
+  el.className = 'notice';
+
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+
+  el.classList.remove('hidden');
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[char]));
+}
+
+function formatDate(value) {
+  if (!value) return 'Not available';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return 'Not available';
+
+  return date.toLocaleDateString('en-NG', {
+    day:'2-digit',
+    month:'short',
+    year:'numeric'
+  });
+}
+
+/* DASHBOARD VISIBILITY */
+
+function hideDashboards() {
+  [
+    'auth',
+    'adminDashboard',
+    'studentDashboard',
+    'lecturerDashboard'
+  ].forEach(id => $(id).classList.add('hidden'));
+}
+
+function showAuth() {
+  hideDashboards();
+  $('auth').classList.remove('hidden');
+}
+
+/* ADMIN NAVIGATION */
+
+const sectionTitles = {
+  adminOverview:'Administration Dashboard',
+  adminCourses:'Course Management',
+  adminStudents:'Student Management',
+  adminLecturers:'Lecturer Management',
+  adminExams:'Examination Management',
+  adminResults:'Results & Reports',
+  adminSettings:'Academic Settings'
+};
+
+function openAdminSection(sectionId) {
+  const section = $(sectionId);
+
+  if (!section || !section.classList.contains('admin-section')) {
+    return;
+  }
+
+  document.querySelectorAll('.admin-section')
+    .forEach(item => item.classList.remove('active'));
+
+  document.querySelectorAll('.nav-button')
+    .forEach(item => item.classList.remove('active'));
+
+  section.classList.add('active');
+
+  document.querySelectorAll('.nav-button').forEach(button => {
+    if (button.dataset.section === sectionId) {
+      button.classList.add('active');
+    }
+  });
+
+  document.querySelectorAll('.quick-link').forEach(button => {
+    if (button.dataset.section === sectionId) {
+      button.classList.add('active');
+    }
+  });
+
+  $('topbarTitle').textContent =
+    sectionTitles[sectionId] || 'Administration';
+
+  closeMobileSidebar();
+
+  if (sectionId === 'adminCourses') {
+    loadAdminCourses();
+  }
+
+  if (sectionId === 'adminOverview') {
+    loadDashboardStats();
+  }
+
+  if (sectionId === 'adminStudents') {
+    loadStudentManagement();
+  }
+
+  if (sectionId === 'adminLecturers') {
+    loadLecturerManagement();
+  }
+
+  if (sectionId === 'adminExams') {
+    loadExaminationManagement();
+  }
+}
+
+document.querySelectorAll('.nav-button').forEach(button => {
+  button.addEventListener('click', () => {
+    openAdminSection(button.dataset.section);
+  });
+});
+
+document.querySelectorAll('.quick-link').forEach(button => {
+  button.addEventListener('click', () => {
+    openAdminSection(button.dataset.section);
+  });
+});
+
+/* RESPONSIVE MOBILE SIDEBAR */
+
+function openMobileSidebar() {
+  $('adminSidebar').classList.add('open');
+  $('sidebarOverlay').classList.add('visible');
+}
+
+function closeMobileSidebar() {
+  $('adminSidebar').classList.remove('open');
+  $('sidebarOverlay').classList.remove('visible');
+}
+
+$('mobileMenu').addEventListener('click', () => {
+  if ($('adminSidebar').classList.contains('open')) {
+    closeMobileSidebar();
+  } else {
+    openMobileSidebar();
+  }
+});
+
+$('sidebarOverlay').addEventListener('click', closeMobileSidebar);
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMobileSidebar();
+});
+
+/* ADMIN COURSE MANAGEMENT */
+
+function closeCourseEditor() {
+  $('courseEditor').classList.add('hidden');
+  $('courseForm').reset();
+  $('editCourseId').value = '';
+  $('courseFormTitle').textContent = 'Create New Course';
+}
+
+$('newCourseButton').addEventListener('click', () => {
+  closeCourseEditor();
+  $('courseEditor').classList.remove('hidden');
+
+  $('courseEditor').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+});
+
+$('cancelCourseButton').addEventListener('click', closeCourseEditor);
+
+/* DASHBOARD STATISTICS */
+
+async function loadDashboardStats() {
+  if (!currentUserId) return;
+
+  const [courseResult, studentResult, examResult] = await Promise.all([
+    client.from('courses').select('id,is_published'),
+    client.from('profiles').select('id').eq('role', 'student'),
+    client.from('exams').select('id')
+  ]);
+
+  if (courseResult.error) {
+    console.error('Course statistics:', courseResult.error.message);
+  } else {
+    const courses = courseResult.data || [];
+    const published = courses.filter(item => item.is_published).length;
+
+    $('statCourses').textContent = courses.length;
+    $('statPublished').textContent = published;
+  }
+
+  if (studentResult.error) {
+    console.error('Student statistics:', studentResult.error.message);
+    $('statStudents').textContent = '—';
+  } else {
+    $('statStudents').textContent = studentResult.data.length;
+  }
+
+  if ($('statExams')) {
+    $('statExams').textContent = examResult.error ? '—' : (examResult.data || []).length;
+  }
+}
+
+/* LOAD ADMIN COURSES */
+
+async function loadAdminCourses() {
+  if (!currentUserId) return;
+
+  courseMessage('Loading institute courses...');
+
+  $('adminCourseList').innerHTML = `
+    <tr><td colspan="4">Loading courses...</td></tr>
+  `;
+
+  const { data, error } = await client
+    .from('courses')
+    .select('id,course_code,title,description,is_published')
+    .order('course_code');
+
+  if (error) {
+    courseMessage(error.message, 'error');
+    return;
+  }
+
+  allCourses = data || [];
+
+  $('courseCount').textContent =
+    allCourses.length + ' course(s) registered';
+
+  courseMessage(
+    allCourses.length + ' course(s) loaded successfully.',
+    'success'
+  );
+
+  renderAdminCourses();
+  loadDashboardStats();
+
+  updateEnrolmentCourseOptions();
+}
+
+/* RENDER COURSE TABLE */
+
+function renderAdminCourses() {
+  const search = $('courseSearch').value.trim().toLowerCase();
+
+  const filtered = allCourses.filter(course => {
+    const text = [
+      course.course_code,
+      course.title,
+      course.description
+    ].join(' ').toLowerCase();
+
+    return text.includes(search);
+  });
+
+  if (!filtered.length) {
+    $('adminCourseList').innerHTML = `
+      <tr>
+        <td colspan="4">
+          <div class="empty-state">No matching courses found.</div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  $('adminCourseList').innerHTML = filtered.map(course => `
+    <tr>
+      <td>
+        <span class="course-code">
+          ${escapeHTML(course.course_code)}
+        </span>
+      </td>
+
+      <td>
+        <div class="course-name">${escapeHTML(course.title)}</div>
+        <div class="course-description">
+          ${escapeHTML(course.description || 'No description added')}
+        </div>
+      </td>
+
+      <td>
+        <span class="status ${
+          course.is_published ? 'published' : 'unpublished'
+        }">
+          ${course.is_published ? 'Published' : 'Unpublished'}
+        </span>
+      </td>
+
+      <td>
+        <div class="table-actions">
+
+          <button class="btn btn-light btn-small"
+            data-edit-course="${escapeHTML(course.id)}">
+            Edit
+          </button>
+
+          <button class="btn btn-light btn-small"
+            data-toggle-course="${escapeHTML(course.id)}"
+            data-published="${course.is_published}">
+            ${course.is_published ? 'Unpublish' : 'Publish'}
+          </button>
+
+          <button class="btn btn-danger btn-small"
+            data-delete-course="${escapeHTML(course.id)}">
+            Delete
+          </button>
+
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+$('courseSearch').addEventListener('input', renderAdminCourses);
+
+/* CREATE AND UPDATE COURSES */
+
+$('courseForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentUserId) {
+    courseMessage('Please sign in again.', 'error');
+    return;
+  }
+
+  const id = $('editCourseId').value;
+
+  const course = {
+    course_code:$('courseCode').value.trim(),
+    title:$('courseTitle').value.trim(),
+    description:$('courseDescription').value.trim(),
+    is_published:$('coursePublished').checked
+  };
+
+  if (!course.course_code || !course.title) {
+    courseMessage('Course code and title are required.', 'error');
+    return;
+  }
+
+  $('saveCourseButton').disabled = true;
+  $('saveCourseButton').textContent = 'Saving...';
+
+  try {
+    let result;
+
+    if (id) {
+      result = await client.from('courses').update(course).eq('id', id);
+    } else {
+      result = await client.from('courses').insert(course);
+    }
+
+    if (result.error) throw result.error;
+
+    closeCourseEditor();
+
+    courseMessage(
+      id ? 'Course updated successfully.' : 'Course created successfully.',
+      'success'
+    );
+
+    await loadAdminCourses();
+
+  } catch (error) {
+    courseMessage(error.message, 'error');
+  } finally {
+    $('saveCourseButton').disabled = false;
+    $('saveCourseButton').textContent = 'Save Course';
+  }
+});
+
+/* COURSE ACTIONS */
+
+$('adminCourseList').addEventListener('click', async event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+
+  const editId = button.dataset.editCourse;
+  const toggleId = button.dataset.toggleCourse;
+  const deleteId = button.dataset.deleteCourse;
+
+  if (editId) {
+    const course = allCourses.find(item => item.id === editId);
+    if (!course) return;
+
+    $('editCourseId').value = course.id;
+    $('courseCode').value = course.course_code || '';
+    $('courseTitle').value = course.title || '';
+    $('courseDescription').value = course.description || '';
+    $('coursePublished').checked = !!course.is_published;
+
+    $('courseFormTitle').textContent = 'Edit Course';
+    $('courseEditor').classList.remove('hidden');
+
+    $('courseEditor').scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+
+    return;
+  }
+
+  if (toggleId) {
+    const published = button.dataset.published === 'true';
+    button.disabled = true;
+
+    try {
+      const { error } = await client
+        .from('courses')
+        .update({ is_published:!published })
+        .eq('id', toggleId);
+
+      if (error) throw error;
+
+      courseMessage(
+        published ? 'Course unpublished successfully.' : 'Course published successfully.',
+        'success'
+      );
+
+      await loadAdminCourses();
+
+    } catch (error) {
+      courseMessage(error.message, 'error');
+    } finally {
+      button.disabled = false;
+    }
+
+    return;
+  }
+
+  if (deleteId) {
+    const confirmed = confirm(
+      'Delete this course? Related enrolments or examinations may prevent deletion.'
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+
+    try {
+      const { error } = await client
+        .from('courses')
+        .delete()
+        .eq('id', deleteId);
+
+      if (error) throw error;
+
+      courseMessage('Course deleted successfully.', 'success');
+      await loadAdminCourses();
+
+    } catch (error) {
+      courseMessage('Unable to delete course: ' + error.message, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  }
+});
+
+/* ==========================================
+   STUDENT MANAGEMENT MODULE
+========================================== */
+
+/* LOAD STUDENT RECORDS AND ENROLMENTS */
+
+async function loadStudentManagement() {
+  if (!currentUserId) return;
+
+  studentMessage('Loading registered student records...');
+
+  $('adminStudentList').innerHTML = `
+    <tr><td colspan="6">Loading student records...</td></tr>
+  `;
+
+  $('studentTotal').textContent = '...';
+  $('studentEnrolledTotal').textContent = '...';
+  $('studentEnrolmentTotal').textContent = '...';
+
+  try {
+    const [studentResult, enrolmentResult, courseResult] = await Promise.all([
+      client
+        .from('profiles')
+        .select('id,full_name,email,phone,role,created_at')
+        .eq('role', 'student')
+        .order('created_at', { ascending:false }),
+
+      client
+        .from('enrollments')
+        .select('id,student_id,course_id,status,enrolled_at')
+        .order('enrolled_at', { ascending:false }),
+
+      client
+        .from('courses')
+        .select('id,course_code,title,is_published')
+        .order('course_code')
+    ]);
+
+    if (studentResult.error) throw new Error(
+      'Could not load student profiles: ' + studentResult.error.message
+    );
+
+    if (enrolmentResult.error) throw new Error(
+      'Could not load student enrolments: ' + enrolmentResult.error.message
+    );
+
+    if (courseResult.error) throw new Error(
+      'Could not load course information: ' + courseResult.error.message
+    );
+
+    allStudents = studentResult.data || [];
+    allEnrolments = enrolmentResult.data || [];
+
+    // Keep the course list used by the enrolment form up to date.
+    allCourses = courseResult.data || [];
+
+    updateStudentStatistics();
+    renderStudentDirectory();
+    updateEnrolmentStudentOptions();
+    updateEnrolmentCourseOptions();
+
+    studentMessage(
+      allStudents.length + ' registered student account(s) loaded successfully.',
+      'success'
+    );
+
+  } catch (error) {
+    console.error('Student management:', error);
+    studentMessage(error.message, 'error');
+
+    $('adminStudentList').innerHTML = `
+      <tr>
+        <td colspan="6">
+          <div class="empty-state">
+            ${escapeHTML(error.message)}
+          </div>
+        </td>
+      </tr>
+    `;
+
+    $('studentTotal').textContent = '—';
+    $('studentEnrolledTotal').textContent = '—';
+    $('studentEnrolmentTotal').textContent = '—';
+  }
+}
+
+/* STUDENT STATISTICS */
+
+function getStudentEnrolments(studentId) {
+  return allEnrolments.filter(item => item.student_id === studentId);
+}
+
+function updateStudentStatistics() {
+  const studentsWithEnrolments = new Set(
+    allEnrolments.map(item => item.student_id)
+  );
+
+  $('studentTotal').textContent = allStudents.length;
+  $('studentEnrolledTotal').textContent = studentsWithEnrolments.size;
+  $('studentEnrolmentTotal').textContent = allEnrolments.length;
+
+  $('statStudents').textContent = allStudents.length;
+}
+
+/* STUDENT DIRECTORY RENDERING */
+
+function renderStudentDirectory() {
+  const search = $('studentSearch').value.trim().toLowerCase();
+  const filter = $('studentEnrolmentFilter').value;
+
+  let filtered = allStudents.filter(student => {
+    const searchable = [
+      student.full_name,
+      student.email,
+      student.phone
+    ].join(' ').toLowerCase();
+
+    return searchable.includes(search);
+  });
+
+  if (filter === 'enrolled') {
+    filtered = filtered.filter(student =>
+      getStudentEnrolments(student.id).length > 0
+    );
+  }
+
+  if (filter === 'not-enrolled') {
+    filtered = filtered.filter(student =>
+      getStudentEnrolments(student.id).length === 0
+    );
+  }
+
+  $('studentDirectoryCount').textContent =
+    filtered.length + ' of ' + allStudents.length + ' student(s)';
+
+  if (!filtered.length) {
+    $('adminStudentList').innerHTML = `
+      <tr>
+        <td colspan="6">
+          <div class="empty-state">
+            ${
+              allStudents.length
+                ? 'No students match your search or filter.'
+                : 'No student accounts have registered yet.'
+            }
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  $('adminStudentList').innerHTML = filtered.map(student => {
+    const enrolments = getStudentEnrolments(student.id);
+    const name = student.full_name || 'Unnamed Student';
+    const initial = name.trim().charAt(0).toUpperCase() || 'S';
+
+    return `
+      <tr>
+
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="student-avatar">${escapeHTML(initial)}</div>
+            <div>
+              <div class="student-name">${escapeHTML(name)}</div>
+              <div class="student-contact">
+                ${escapeHTML(student.id.slice(0, 8))}
+              </div>
+            </div>
+          </div>
+        </td>
+
+        <td>${escapeHTML(student.email || 'No email')}</td>
+
+        <td>${escapeHTML(student.phone || 'Not provided')}</td>
+
+        <td>
+          <span class="pill">
+            ${enrolments.length} course(s)
+          </span>
+        </td>
+
+        <td>${escapeHTML(formatDate(student.created_at))}</td>
+
+        <td>
+          <div class="table-actions">
+            <button
+              class="btn btn-light btn-small"
+              data-view-student="${escapeHTML(student.id)}">
+              View Profile
+            </button>
+          </div>
+        </td>
+
+      </tr>
+    `;
+  }).join('');
+}
+
+/* UPDATE STUDENT SELECT OPTIONS */
+
+function updateEnrolmentStudentOptions() {
+  const select = $('enrolStudentSelect');
+  const previousValue = select.value;
+
+  if (!allStudents.length) {
+    select.innerHTML = '<option value="">No registered students found</option>';
+    return;
+  }
+
+  select.innerHTML = `
+    <option value="">Choose a student</option>
+    ${allStudents.map(student => `
+      <option value="${escapeHTML(student.id)}">
+        ${escapeHTML(student.full_name || student.email || 'Unnamed Student')}
+        — ${escapeHTML(student.email || 'No email')}
+      </option>
+    `).join('')}
+  `;
+
+  if (previousValue && allStudents.some(item => item.id === previousValue)) {
+    select.value = previousValue;
+  }
+}
+
+/* UPDATE COURSE SELECT OPTIONS */
+
+function updateEnrolmentCourseOptions() {
+  const select = $('enrolCourseSelect');
+  const previousValue = select.value;
+
+  if (!allCourses.length) {
+    select.innerHTML = '<option value="">No courses found</option>';
+    return;
+  }
+
+  select.innerHTML = `
+    <option value="">Choose a course</option>
+    ${allCourses.map(course => `
+      <option value="${escapeHTML(course.id)}">
+        ${escapeHTML(course.course_code)} — ${escapeHTML(course.title)}
+        ${course.is_published ? '' : '(Unpublished)'}
+      </option>
+    `).join('')}
+  `;
+
+  if (previousValue && allCourses.some(item => item.id === previousValue)) {
+    select.value = previousValue;
+  }
+}
+
+/* SEARCH AND FILTER */
+
+$('studentSearch').addEventListener('input', renderStudentDirectory);
+
+$('studentEnrolmentFilter').addEventListener('change', renderStudentDirectory);
+
+$('refreshStudentsButton').addEventListener('click', async () => {
+  $('refreshStudentsButton').disabled = true;
+  $('refreshStudentsButton').textContent = 'Refreshing...';
+
+  await loadStudentManagement();
+
+  $('refreshStudentsButton').disabled = false;
+  $('refreshStudentsButton').textContent = '↻ Refresh Students';
+});
+
+/* VIEW STUDENT PROFILE */
+
+function viewStudentProfile(studentId) {
+  const student = allStudents.find(item => item.id === studentId);
+
+  if (!student) {
+    studentMessage('Student record could not be found.', 'error');
+    return;
+  }
+
+  selectedStudentId = studentId;
+
+  const enrolments = getStudentEnrolments(studentId);
+  const name = student.full_name || 'Unnamed Student';
+  const initial = name.trim().charAt(0).toUpperCase() || 'S';
+
+  const enrolmentHTML = enrolments.length
+    ? enrolments.map(item => {
+        const course = allCourses.find(c => c.id === item.course_id);
+        const courseName = course
+          ? course.course_code + ' — ' + course.title
+          : 'Course information unavailable';
+
+        return `
+          <div class="enrolment-item">
+            <div>
+              <strong>${escapeHTML(courseName)}</strong>
+              <small>
+                Status: ${escapeHTML(item.status || 'Enrolled')}
+                · ${escapeHTML(formatDate(item.enrolled_at))}
+              </small>
+            </div>
+
+            <button
+              class="btn btn-danger btn-small"
+              data-remove-enrolment="${escapeHTML(item.id)}"
+              data-student-id="${escapeHTML(studentId)}">
+              Remove
+            </button>
+          </div>
+        `;
+      }).join('')
+    : `
+      <div class="empty-state">
+        This student is not enrolled in any course yet.
+      </div>
+    `;
+
+  $('studentProfileContent').innerHTML = `
+    <div style="display:flex;align-items:center;gap:13px;margin-bottom:20px">
+      <div class="student-avatar" style="width:52px;height:52px;font-size:20px">
+        ${escapeHTML(initial)}
+      </div>
+      <div>
+        <h2 style="margin:0;color:var(--purple-dark)">
+          ${escapeHTML(name)}
+        </h2>
+        <span class="pill">STUDENT ACCOUNT</span>
+      </div>
+    </div>
+
+    <div class="student-profile-layout">
+
+      <div class="student-detail-box">
+        <h3>Personal Information</h3>
+
+        <div class="student-detail-line">
+          <span>Full Name</span>
+          <strong>${escapeHTML(name)}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Email</span>
+          <strong>${escapeHTML(student.email || 'Not provided')}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Phone</span>
+          <strong>${escapeHTML(student.phone || 'Not provided')}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Registration Date</span>
+          <strong>${escapeHTML(formatDate(student.created_at))}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Account Role</span>
+          <strong>${escapeHTML(student.role || 'student')}</strong>
+        </div>
+
+        <div class="student-detail-line">
+          <span>Student ID</span>
+          <strong>${escapeHTML(student.id)}</strong>
+        </div>
+      </div>
+
+      <div class="student-detail-box">
+        <h3>Course Enrolments (${enrolments.length})</h3>
+        ${enrolmentHTML}
+      </div>
+
+    </div>
+  `;
+
+  $('studentProfilePanel').classList.remove('hidden');
+
+  $('studentProfilePanel').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+}
+
+$('adminStudentList').addEventListener('click', event => {
+  const button = event.target.closest('[data-view-student]');
+  if (!button) return;
+
+  viewStudentProfile(button.dataset.viewStudent);
+});
+
+$('closeStudentProfile').addEventListener('click', () => {
+  selectedStudentId = null;
+  $('studentProfilePanel').classList.add('hidden');
+});
+
+/* ENROL STUDENT IN COURSE */
+
+$('studentEnrolmentForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!currentUserId) {
+    enrolmentMessage('Your administrator session has expired. Sign in again.', 'error');
+    return;
+  }
+
+  const studentId = $('enrolStudentSelect').value;
+  const courseId = $('enrolCourseSelect').value;
+
+  if (!studentId || !courseId) {
+    enrolmentMessage('Please select both a student and a course.', 'error');
+    return;
+  }
+
+  const student = allStudents.find(item => item.id === studentId);
+  const course = allCourses.find(item => item.id === courseId);
+
+  if (!student || !course) {
+    enrolmentMessage('The selected student or course could not be found.', 'error');
+    return;
+  }
+
+  const alreadyEnrolled = allEnrolments.some(item =>
+    item.student_id === studentId && item.course_id === courseId
+  );
+
+  if (alreadyEnrolled) {
+    enrolmentMessage('This student is already enrolled in the selected course.', 'error');
+    return;
+  }
+
+  const button = $('enrolStudentButton');
+  button.disabled = true;
+  button.textContent = 'Enrolling...';
+
+  try {
+    const { error } = await client
+      .from('enrollments')
+      .insert({
+        student_id:studentId,
+        course_id:courseId
+      });
+
+    if (error) throw error;
+
+    enrolmentMessage(
+      student.full_name + ' has been enrolled in ' +
+      course.course_code + ' successfully.',
+      'success'
+    );
+
+    await loadStudentManagement();
+
+    if (selectedStudentId === studentId) {
+      viewStudentProfile(studentId);
+    }
+
+  } catch (error) {
+    console.error('Student enrolment:', error);
+
+    enrolmentMessage(
+      'Unable to enrol student: ' + error.message,
+      'error'
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Enrol Student';
+  }
+});
+
+/* REMOVE STUDENT ENROLMENT */
+
+$('studentProfileContent').addEventListener('click', async event => {
+  const button = event.target.closest('[data-remove-enrolment]');
+  if (!button) return;
+
+  const enrolmentId = button.dataset.removeEnrolment;
+  const studentId = button.dataset.studentId;
+
+  const confirmed = confirm(
+    'Remove this student from the selected course?'
+  );
+
+  if (!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = 'Removing...';
+
+  try {
+    const { error } = await client
+      .from('enrollments')
+      .delete()
+      .eq('id', enrolmentId);
+
+    if (error) throw error;
+
+    enrolmentMessage('Student course enrolment removed successfully.', 'success');
+
+    await loadStudentManagement();
+
+    if (allStudents.some(item => item.id === studentId)) {
+      viewStudentProfile(studentId);
+    } else {
+      $('studentProfilePanel').classList.add('hidden');
+    }
+
+  } catch (error) {
+    console.error('Remove enrolment:', error);
+
+    enrolmentMessage(
+      'Unable to remove enrolment: ' + error.message,
+      'error'
+    );
+
+    button.disabled = false;
+    button.textContent = 'Remove';
+  }
+});
+
+
+/* ==========================================
+   ADMIN DIRECT ACCOUNT REGISTRATION
+   Accounts are created by a protected Supabase Edge Function.
+========================================== */
+
+function setCreateAccountMessage(elementId, message, type = 'normal') {
+  const el = $(elementId);
+  el.textContent = message;
+  el.className = 'notice';
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+  el.classList.remove('hidden');
+}
+
+async function createInstituteAccount(role, form) {
+  const isStudent = role === 'student';
+  const prefix = isStudent ? 'Student' : 'Lecturer';
+  const name = $('new' + prefix + 'Name').value.trim();
+  const email = $('new' + prefix + 'Email').value.trim().toLowerCase();
+  const phone = $('new' + prefix + 'Phone').value.trim();
+  const password = $('new' + prefix + 'Password').value;
+  const button = $('create' + prefix + 'Button');
+  const messageId = 'create' + prefix + 'Message';
+
+  if (!name || !email || password.length < 8) {
+    setCreateAccountMessage(messageId, 'Enter a full name, valid email and password of at least 8 characters.', 'error');
+    return;
+  }
+
+  if (!currentUserId) {
+    setCreateAccountMessage(messageId, 'Your admin session has expired. Sign in again.', 'error');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Creating account...';
+  setCreateAccountMessage(messageId, 'Creating the ' + role + ' login and profile securely...');
+
+  try {
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (sessionError) throw sessionError;
+    const accessToken = sessionData.session?.access_token;
+    if (!accessToken) throw new Error('Admin session not found. Please sign in again.');
+
+    const { data, error } = await client.functions.invoke('admin-create-user', {
+      body: { full_name:name, email, phone, password, role },
+      headers: { Authorization:'Bearer ' + accessToken }
+    });
+
+    if (error) {
+      let detail = error.message || 'The registration function returned an error.';
+      try {
+        const context = error.context;
+        if (context && typeof context.json === 'function') {
+          const payload = await context.json();
+          if (payload?.error) detail = payload.error;
+        }
+      } catch (_) {}
+      throw new Error(detail);
+    }
+
+    if (data?.error) throw new Error(data.error);
+
+    form.reset();
+    setCreateAccountMessage(
+      messageId,
+      prefix + ' account created successfully. The account is confirmed and can now sign in using the email and temporary password you supplied.',
+      'success'
+    );
+
+    if (isStudent) {
+      await loadStudentManagement();
+    } else {
+      await loadLecturerManagement();
+    }
+  } catch (error) {
+    console.error('Admin account creation:', error);
+    setCreateAccountMessage(messageId, 'Could not create account: ' + error.message, 'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = isStudent ? '＋ Register Student' : '＋ Register Lecturer';
+  }
+}
+
+$('adminCreateStudentForm').addEventListener('submit', event => {
+  event.preventDefault();
+  createInstituteAccount('student', event.currentTarget);
+});
+
+$('adminCreateLecturerForm').addEventListener('submit', event => {
+  event.preventDefault();
+  createInstituteAccount('lecturer', event.currentTarget);
+});
+
+/* ==========================================
+   LECTURER MANAGEMENT MODULE
+========================================== */
+
+function lecturerMessage(message, type = 'normal') {
+  const el = $('lecturerManagementMessage');
+  el.textContent = message;
+  el.className = 'notice';
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+}
+
+function getLecturerAssignments(lecturerId) {
+  return allCourseStaff.filter(item => item.staff_id === lecturerId);
+}
+
+function updateLecturerStatistics() {
+  const assignedLecturers = new Set(allCourseStaff.map(item => item.staff_id));
+  $('lecturerTotal').textContent = allLecturers.length;
+  $('lecturerAssignedTotal').textContent = assignedLecturers.size;
+  $('lecturerAssignmentTotal').textContent = allCourseStaff.length;
+}
+
+async function loadLecturerManagement() {
+  if (!currentUserId) return;
+
+  lecturerMessage('Loading lecturer records and course assignments...');
+  $('adminLecturerList').innerHTML =
+    '<tr><td colspan="6">Loading lecturer records...</td></tr>';
+  $('lecturerTotal').textContent = '...';
+  $('lecturerAssignedTotal').textContent = '...';
+  $('lecturerAssignmentTotal').textContent = '...';
+
+  try {
+    const [lecturerResult, assignmentResult, courseResult] = await Promise.all([
+      client.from('profiles')
+        .select('id,full_name,email,phone,role,created_at')
+        .eq('role', 'lecturer')
+        .order('created_at', { ascending:false }),
+      client.from('course_staff')
+        .select('id,course_id,staff_id,assigned_by,assigned_at')
+        .order('assigned_at', { ascending:false }),
+      client.from('courses')
+        .select('id,course_code,title,is_published')
+        .order('course_code')
+    ]);
+
+    if (lecturerResult.error) {
+      throw new Error('Could not load lecturer profiles: ' + lecturerResult.error.message);
+    }
+    if (assignmentResult.error) {
+      throw new Error('Could not load lecturer assignments: ' + assignmentResult.error.message);
+    }
+    if (courseResult.error) {
+      throw new Error('Could not load courses: ' + courseResult.error.message);
+    }
+
+    allLecturers = lecturerResult.data || [];
+    allCourseStaff = assignmentResult.data || [];
+
+    // Refresh the shared course cache without changing course-management behaviour.
+    const fetchedCourses = courseResult.data || [];
+    if (fetchedCourses.length || !allCourses.length) allCourses = fetchedCourses;
+
+    updateLecturerStatistics();
+    renderLecturerDirectory();
+
+    if (selectedLecturerId && allLecturers.some(item => item.id === selectedLecturerId)) {
+      renderLecturerProfile(selectedLecturerId);
+    } else if (selectedLecturerId) {
+      selectedLecturerId = null;
+      $('lecturerProfilePanel').classList.add('hidden');
+    }
+
+    lecturerMessage(
+      allLecturers.length + ' registered lecturer account(s) and ' +
+      allCourseStaff.length + ' course assignment(s) loaded.',
+      'success'
+    );
+  } catch (error) {
+    console.error('Lecturer management:', error);
+    lecturerMessage(error.message, 'error');
+    $('adminLecturerList').innerHTML = `
+      <tr><td colspan="6"><div class="empty-state">${escapeHTML(error.message)}</div></td></tr>
+    `;
+    $('lecturerTotal').textContent = '—';
+    $('lecturerAssignedTotal').textContent = '—';
+    $('lecturerAssignmentTotal').textContent = '—';
+  }
+}
+
+function renderLecturerDirectory() {
+  const search = $('lecturerSearch').value.trim().toLowerCase();
+
+  const filtered = allLecturers.filter(lecturer => {
+    const searchable = [
+      lecturer.full_name,
+      lecturer.email,
+      lecturer.phone
+    ].join(' ').toLowerCase();
+    return searchable.includes(search);
+  });
+
+  $('lecturerDirectoryCount').textContent =
+    filtered.length + ' of ' + allLecturers.length + ' lecturer(s)';
+
+  if (!filtered.length) {
+    $('adminLecturerList').innerHTML = `
+      <tr><td colspan="6"><div class="empty-state">${
+        allLecturers.length
+          ? 'No lecturers match your search.'
+          : 'No lecturer accounts have registered yet.'
+      }</div></td></tr>
+    `;
+    return;
+  }
+
+  $('adminLecturerList').innerHTML = filtered.map(lecturer => {
+    const name = lecturer.full_name || 'Unnamed Lecturer';
+    const initial = name.trim().charAt(0).toUpperCase() || 'L';
+    const assignmentCount = getLecturerAssignments(lecturer.id).length;
+
+    return `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="student-avatar">${escapeHTML(initial)}</div>
+            <div>
+              <div class="student-name">${escapeHTML(name)}</div>
+              <div class="student-contact">${escapeHTML(lecturer.id.slice(0, 8))}</div>
+            </div>
+          </div>
+        </td>
+        <td>${escapeHTML(lecturer.email || 'No email')}</td>
+        <td>${escapeHTML(lecturer.phone || 'Not provided')}</td>
+        <td><span class="pill">${assignmentCount} course(s)</span></td>
+        <td>${escapeHTML(formatDate(lecturer.created_at))}</td>
+        <td>
+          <div class="table-actions">
+            <button class="btn btn-light btn-small"
+              data-view-lecturer="${escapeHTML(lecturer.id)}">View & Assign</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderLecturerProfile(lecturerId) {
+  const lecturer = allLecturers.find(item => item.id === lecturerId);
+  if (!lecturer) {
+    lecturerMessage('Lecturer record could not be found.', 'error');
+    return;
+  }
+
+  selectedLecturerId = lecturerId;
+  const assignments = getLecturerAssignments(lecturerId);
+  const name = lecturer.full_name || 'Unnamed Lecturer';
+  const initial = name.trim().charAt(0).toUpperCase() || 'L';
+  const assignedCourseIds = new Set(assignments.map(item => item.course_id));
+  const availableCourses = allCourses.filter(course => !assignedCourseIds.has(course.id));
+
+  const assignmentHTML = assignments.length
+    ? assignments.map(assignment => {
+        const course = allCourses.find(item => item.id === assignment.course_id);
+        const courseLabel = course
+          ? course.course_code + ' — ' + course.title
+          : 'Course information unavailable';
+        return `
+          <div class="lecturer-assignment-item">
+            <div>
+              <strong>${escapeHTML(courseLabel)}</strong>
+              <small>Assigned: ${escapeHTML(formatDate(assignment.assigned_at))}</small>
+            </div>
+            <button class="btn btn-danger btn-small"
+              data-remove-lecturer-assignment="${escapeHTML(assignment.id)}">Remove Assignment</button>
+          </div>
+        `;
+      }).join('')
+    : '<div class="empty-state">No courses have been assigned to this lecturer.</div>';
+
+  const courseOptions = availableCourses.length
+    ? availableCourses.map(course => `
+        <option value="${escapeHTML(course.id)}">
+          ${escapeHTML(course.course_code)} — ${escapeHTML(course.title)}
+          ${course.is_published ? '' : '(Unpublished)'}
+        </option>
+      `).join('')
+    : '<option value="">All existing courses are already assigned</option>';
+
+  $('lecturerProfileContent').innerHTML = `
+    <div class="lecturer-profile-heading">
+      <div class="student-avatar" style="width:52px;height:52px;font-size:20px">
+        ${escapeHTML(initial)}
+      </div>
+      <div>
+        <h2 style="margin:0;color:var(--purple-dark)">${escapeHTML(name)}</h2>
+        <span class="pill">LECTURER ACCOUNT</span>
+      </div>
+    </div>
+
+    <div class="lecturer-profile-layout">
+      <div class="student-detail-box">
+        <h3>Personal Information</h3>
+        <div class="student-detail-line"><span>Full Name</span><strong>${escapeHTML(name)}</strong></div>
+        <div class="student-detail-line"><span>Email</span><strong>${escapeHTML(lecturer.email || 'Not provided')}</strong></div>
+        <div class="student-detail-line"><span>Phone</span><strong>${escapeHTML(lecturer.phone || 'Not provided')}</strong></div>
+        <div class="student-detail-line"><span>Registration Date</span><strong>${escapeHTML(formatDate(lecturer.created_at))}</strong></div>
+        <div class="student-detail-line"><span>Account Role</span><strong>${escapeHTML(lecturer.role || 'lecturer')}</strong></div>
+        <div class="student-detail-line"><span>Lecturer ID</span><strong>${escapeHTML(lecturer.id)}</strong></div>
+      </div>
+
+      <div class="student-detail-box">
+        <h3>Assign Lecturer to a Course</h3>
+        <form id="lecturerAssignmentForm" class="lecturer-assignment-form">
+          <div class="form-field">
+            <label for="lecturerCourseSelect">Select an existing course *</label>
+            <select id="lecturerCourseSelect" required ${availableCourses.length ? '' : 'disabled'}>
+              <option value="">Choose a course</option>
+              ${courseOptions}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="assignLecturerButton"
+            ${availableCourses.length ? '' : 'disabled'}>Assign Course</button>
+        </form>
+        <div id="lecturerAssignmentMessage" class="notice hidden"></div>
+        <p class="muted" style="font-size:11px;margin-bottom:0">
+          Assignments grant a course responsibility record. Lecturer accounts are not deleted or modified here.
+        </p>
+      </div>
+    </div>
+
+    <div class="student-detail-box" style="margin-top:15px">
+      <h3>Assigned Courses (${assignments.length})</h3>
+      ${assignmentHTML}
+    </div>
+  `;
+
+  $('lecturerProfilePanel').classList.remove('hidden');
+  $('lecturerProfilePanel').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+$('lecturerSearch').addEventListener('input', renderLecturerDirectory);
+
+$('refreshLecturersButton').addEventListener('click', async () => {
+  const button = $('refreshLecturersButton');
+  button.disabled = true;
+  button.textContent = 'Refreshing...';
+  await loadLecturerManagement();
+  button.disabled = false;
+  button.textContent = '↻ Refresh Lecturers';
+});
+
+$('adminLecturerList').addEventListener('click', event => {
+  const button = event.target.closest('[data-view-lecturer]');
+  if (!button) return;
+  renderLecturerProfile(button.dataset.viewLecturer);
+});
+
+$('closeLecturerProfile').addEventListener('click', () => {
+  selectedLecturerId = null;
+  $('lecturerProfilePanel').classList.add('hidden');
+});
+
+$('lecturerProfileContent').addEventListener('submit', async event => {
+  if (event.target.id !== 'lecturerAssignmentForm') return;
+  event.preventDefault();
+
+  if (!currentUserId || !selectedLecturerId) {
+    lecturerMessage('Your administrator session or selected lecturer is no longer available.', 'error');
+    return;
+  }
+
+  const courseId = $('lecturerCourseSelect').value;
+  if (!courseId) {
+    const msg = $('lecturerAssignmentMessage');
+    msg.textContent = 'Please select a course.';
+    msg.className = 'notice error';
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  const duplicate = allCourseStaff.some(item =>
+    item.staff_id === selectedLecturerId && item.course_id === courseId
+  );
+  if (duplicate) {
+    const msg = $('lecturerAssignmentMessage');
+    msg.textContent = 'This lecturer is already assigned to that course.';
+    msg.className = 'notice error';
+    msg.classList.remove('hidden');
+    return;
+  }
+
+  const button = $('assignLecturerButton');
+  button.disabled = true;
+  button.textContent = 'Assigning...';
+
+  try {
+    const { error } = await client.from('course_staff').insert({
+      course_id:courseId,
+      staff_id:selectedLecturerId,
+      assigned_by:currentUserId
+    });
+    if (error) throw error;
+
+    await loadLecturerManagement();
+    if (selectedLecturerId) renderLecturerProfile(selectedLecturerId);
+
+    // Recreate the inline success message after the profile is refreshed.
+    const msg = $('lecturerAssignmentMessage');
+    if (msg) {
+      msg.textContent = 'Lecturer successfully assigned to the selected course.';
+      msg.className = 'notice success';
+      msg.classList.remove('hidden');
+    }
+  } catch (error) {
+    console.error('Assign lecturer:', error);
+    const msg = $('lecturerAssignmentMessage');
+    if (msg) {
+      msg.textContent = 'Unable to assign lecturer: ' + error.message;
+      msg.className = 'notice error';
+      msg.classList.remove('hidden');
+    }
+  } finally {
+    const currentButton = $('assignLecturerButton');
+    if (currentButton) {
+      currentButton.disabled = false;
+      currentButton.textContent = 'Assign Course';
+    }
+  }
+});
+
+$('lecturerProfileContent').addEventListener('click', async event => {
+  const button = event.target.closest('[data-remove-lecturer-assignment]');
+  if (!button) return;
+
+  const assignmentId = button.dataset.removeLecturerAssignment;
+  if (!confirm('Remove this lecturer from the selected course? The lecturer account will remain active.')) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Removing...';
+
+  try {
+    const { error } = await client.from('course_staff')
+      .delete()
+      .eq('id', assignmentId);
+    if (error) throw error;
+
+    await loadLecturerManagement();
+    if (selectedLecturerId) renderLecturerProfile(selectedLecturerId);
+    lecturerMessage('Course assignment removed. The lecturer account remains unchanged.', 'success');
+  } catch (error) {
+    console.error('Remove lecturer assignment:', error);
+    lecturerMessage('Unable to remove course assignment: ' + error.message, 'error');
+    button.disabled = false;
+    button.textContent = 'Remove Assignment';
+  }
+});
+
+/* EXAMINATION MANAGEMENT */
+
+let allExaminations = [];
+let activeQuestionExamId = null;
+
+function examMessage(message, type = 'normal') {
+  const el = $('examManagementMessage');
+  if (!el) return;
+  el.textContent = message;
+  el.className = 'notice';
+  if (type === 'error') el.classList.add('error');
+  if (type === 'success') el.classList.add('success');
+}
+
+function localDateTimeValue(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+
+function resetExamForm() {
+  $('examForm').reset();
+  $('editExamId').value = '';
+  $('examFormTitle').textContent = 'Create Examination';
+  $('saveExamButton').textContent = 'Save Examination';
+  $('examObjectiveMaximum').value = 60;
+  $('examTheoryMaximum').value = 40;
+  $('examDuration').value = 120;
+  $('examPassMark').value = 50;
+  $('examEditor').classList.add('hidden');
+  $('examFormMessage').classList.add('hidden');
+}
+
+function updateExamTypeFields() {
+  const type = $('examType').value;
+  const objective = $('examObjectiveMaximum');
+  const theory = $('examTheoryMaximum');
+  if (type === 'objective') {
+    objective.value = Number(objective.value) || 100;
+    theory.value = 0;
+    theory.disabled = true;
+    objective.disabled = false;
+  } else if (type === 'theory') {
+    objective.value = 0;
+    objective.disabled = true;
+    theory.value = Number(theory.value) || 100;
+    theory.disabled = false;
+  } else {
+    objective.disabled = false;
+    theory.disabled = false;
+    if (Number(objective.value) === 0 && Number(theory.value) === 0) {
+      objective.value = 60;
+      theory.value = 40;
+    }
+  }
+}
+
+function updateQuestionTypeFields() {
+  const objective = $('questionType').value === 'objective';
+  document.querySelectorAll('.objective-question-field').forEach(field => {
+    field.classList.toggle('hidden', !objective);
+  });
+  ['optionA','optionB','optionC','optionD','correctOption'].forEach(id => {
+    $(id).required = objective;
+  });
+}
+
+async function loadExaminationManagement() {
+  if (!currentUserId) return;
+  examMessage('Loading examinations...');
+  $('adminExamList').innerHTML = '<tr><td colspan="7">Loading examinations...</td></tr>';
+
+  if (!allCourses.length) {
+    const { data: courses, error: courseError } = await client
+      .from('courses').select('id,course_code,title,description,is_published').order('course_code');
+    if (courseError) {
+      examMessage('Unable to load courses: ' + courseError.message, 'error');
+      return;
+    }
+    allCourses = courses || [];
+  }
+
+  $('examCourse').innerHTML = '<option value="">Select a course</option>' + allCourses.map(course =>
+    `<option value="${escapeHTML(course.id)}">${escapeHTML(course.course_code)} — ${escapeHTML(course.title)}</option>`
+  ).join('');
+
+  const { data, error } = await client
+    .from('exams')
+    .select('id,course_id,title,instructions,exam_type,duration_minutes,total_marks,pass_mark,available_from,available_until,is_published,semester,objective_maximum,theory_maximum,created_at')
+    .order('created_at', { ascending:false });
+
+  if (error) {
+    allExaminations = [];
+    renderAdminExaminations();
+    examMessage('Unable to load examinations: ' + error.message, 'error');
+    return;
+  }
+
+  allExaminations = data || [];
+  $('statExams').textContent = allExaminations.length;
+  $('examCount').textContent = `${allExaminations.length} examination(s) created`;
+  examMessage(`${allExaminations.length} examination(s) loaded.`, 'success');
+  renderAdminExaminations();
+}
+
+function renderAdminExaminations() {
+  const search = $('examSearch').value.trim().toLowerCase();
+  const rows = allExaminations.filter(exam => {
+    const course = allCourses.find(item => item.id === exam.course_id);
+    return [exam.title, exam.exam_type, course?.course_code, course?.title]
+      .join(' ').toLowerCase().includes(search);
+  });
+  if (!rows.length) {
+    $('adminExamList').innerHTML = '<tr><td colspan="7"><div class="empty-state">No examinations found. Create an examination to get started.</div></td></tr>';
+    return;
+  }
+  $('adminExamList').innerHTML = rows.map(exam => {
+    const course = allCourses.find(item => item.id === exam.course_id);
+    return `<tr>
+      <td><span class="course-code">${escapeHTML(course?.course_code || 'Course')}</span><div class="muted">${escapeHTML(course?.title || '')}</div></td>
+      <td><strong>${escapeHTML(exam.title)}</strong><div class="muted">${escapeHTML(exam.semester || 'Semester not specified')}</div></td>
+      <td>${escapeHTML(exam.exam_type)}</td>
+      <td>${Number(exam.total_marks)} <small class="muted">(${Number(exam.objective_maximum)} obj. / ${Number(exam.theory_maximum)} theory)</small></td>
+      <td>${Number(exam.duration_minutes)} mins</td>
+      <td><span class="status ${exam.is_published ? 'published' : 'unpublished'}">${exam.is_published ? 'Published' : 'Draft'}</span></td>
+      <td><div class="table-actions">
+        <button class="btn btn-light btn-small" data-exam-questions="${escapeHTML(exam.id)}">Questions</button>
+        <button class="btn btn-light btn-small" data-exam-edit="${escapeHTML(exam.id)}">Edit</button>
+        <button class="btn btn-light btn-small" data-exam-publish="${escapeHTML(exam.id)}">${exam.is_published ? 'Unpublish' : 'Publish'}</button>
+        <button class="btn btn-danger btn-small" data-exam-delete="${escapeHTML(exam.id)}">Delete</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+$('newExamButton').addEventListener('click', () => {
+  resetExamForm();
+  $('examEditor').classList.remove('hidden');
+  updateExamTypeFields();
+  $('examEditor').scrollIntoView({ behavior:'smooth', block:'start' });
+});
+$('cancelExamButton').addEventListener('click', resetExamForm);
+$('examType').addEventListener('change', updateExamTypeFields);
+$('examSearch').addEventListener('input', renderAdminExaminations);
+$('refreshExamsButton').addEventListener('click', loadExaminationManagement);
+$('examObjectiveMaximum').addEventListener('input', () => {
+  const total = Number($('examObjectiveMaximum').value || 0) + Number($('examTheoryMaximum').value || 0);
+  if (Number($('examPassMark').value) > total) $('examPassMark').value = total;
+});
+$('examTheoryMaximum').addEventListener('input', () => {
+  const total = Number($('examObjectiveMaximum').value || 0) + Number($('examTheoryMaximum').value || 0);
+  if (Number($('examPassMark').value) > total) $('examPassMark').value = total;
+});
+
+$('examForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const type = $('examType').value;
+  const objectiveMaximum = type === 'theory' ? 0 : Number($('examObjectiveMaximum').value);
+  const theoryMaximum = type === 'objective' ? 0 : Number($('examTheoryMaximum').value);
+  const totalMarks = objectiveMaximum + theoryMaximum;
+  const passMark = Number($('examPassMark').value);
+  const duration = Number($('examDuration').value);
+  const from = $('examAvailableFrom').value;
+  const until = $('examAvailableUntil').value;
+
+  if (!totalMarks || objectiveMaximum < 0 || theoryMaximum < 0 || passMark < 0 || passMark > totalMarks) {
+    $('examFormMessage').textContent = 'Check the mark allocation and pass mark. The total must be greater than zero and the pass mark cannot exceed it.';
+    $('examFormMessage').className = 'notice error';
+    return;
+  }
+  if ((type === 'objective' && objectiveMaximum <= 0) || (type === 'theory' && theoryMaximum <= 0) ||
+      (type === 'mixed' && (objectiveMaximum <= 0 || theoryMaximum <= 0))) {
+    $('examFormMessage').textContent = 'The selected examination type requires a valid mark allocation for each included component.';
+    $('examFormMessage').className = 'notice error';
+    return;
+  }
+  if (!duration || duration < 1 || (from && until && new Date(until) <= new Date(from))) {
+    $('examFormMessage').textContent = 'Enter a valid duration and ensure the closing date is later than the opening date.';
+    $('examFormMessage').className = 'notice error';
+    return;
+  }
+
+  const payload = {
+    course_id:$('examCourse').value,
+    title:$('examTitle').value.trim(),
+    instructions:$('examInstructions').value.trim() || null,
+    exam_type:type,
+    duration_minutes:duration,
+    total_marks:totalMarks,
+    pass_mark:passMark,
+    objective_maximum:objectiveMaximum,
+    theory_maximum:theoryMaximum,
+    semester:$('examSemester').value || null,
+    available_from:from ? new Date(from).toISOString() : null,
+    available_until:until ? new Date(until).toISOString() : null
+  };
+  if (!payload.course_id || !payload.title) return;
+  const id = $('editExamId').value;
+  const button = $('saveExamButton');
+  button.disabled = true;
+  button.textContent = 'Saving...';
+  try {
+    const result = id
+      ? await client.from('exams').update(payload).eq('id', id)
+      : await client.from('exams').insert(payload);
+    if (result.error) throw result.error;
+    resetExamForm();
+    await loadExaminationManagement();
+    examMessage(id ? 'Examination updated successfully.' : 'Examination created successfully.', 'success');
+  } catch (error) {
+    $('examFormMessage').textContent = 'Unable to save examination: ' + error.message;
+    $('examFormMessage').className = 'notice error';
+    $('examFormMessage').classList.remove('hidden');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Save Examination';
+  }
+});
+
+$('adminExamList').addEventListener('click', async event => {
+  const questionButton = event.target.closest('[data-exam-questions]');
+  const editButton = event.target.closest('[data-exam-edit]');
+  const publishButton = event.target.closest('[data-exam-publish]');
+  const deleteButton = event.target.closest('[data-exam-delete]');
+
+  if (questionButton) {
+    openExamQuestions(questionButton.dataset.examQuestions);
+    return;
+  }
+  if (editButton) {
+    const exam = allExaminations.find(item => item.id === editButton.dataset.examEdit);
+    if (!exam) return;
+    resetExamForm();
+    $('editExamId').value = exam.id;
+    $('examCourse').value = exam.course_id;
+    $('examTitle').value = exam.title || '';
+    $('examType').value = exam.exam_type;
+    $('examDuration').value = exam.duration_minutes;
+    $('examObjectiveMaximum').value = exam.objective_maximum;
+    $('examTheoryMaximum').value = exam.theory_maximum;
+    $('examPassMark').value = exam.pass_mark;
+    $('examSemester').value = exam.semester || '';
+    $('examAvailableFrom').value = localDateTimeValue(exam.available_from);
+    $('examAvailableUntil').value = localDateTimeValue(exam.available_until);
+    $('examInstructions').value = exam.instructions || '';
+    $('examFormTitle').textContent = 'Edit Examination';
+    $('saveExamButton').textContent = 'Update Examination';
+    $('examEditor').classList.remove('hidden');
+    updateExamTypeFields();
+    $('examEditor').scrollIntoView({ behavior:'smooth', block:'start' });
+    return;
+  }
+  if (publishButton) {
+    const exam = allExaminations.find(item => item.id === publishButton.dataset.examPublish);
+    if (!exam) return;
+    const next = !exam.is_published;
+    if (next && !confirm('Publish this examination? Students who meet the access rules may be able to see it.')) return;
+    publishButton.disabled = true;
+    try {
+      const { error } = await client.from('exams').update({ is_published:next }).eq('id', exam.id);
+      if (error) throw error;
+      await loadExaminationManagement();
+      examMessage(next ? 'Examination published.' : 'Examination unpublished.', 'success');
+    } catch (error) {
+      examMessage('Unable to change publication status: ' + error.message, 'error');
+      publishButton.disabled = false;
+    }
+    return;
+  }
+  if (deleteButton) {
+    const exam = allExaminations.find(item => item.id === deleteButton.dataset.examDelete);
+    if (!exam || !confirm(`Delete “${exam.title}” and its questions? This action cannot be undone.`)) return;
+    deleteButton.disabled = true;
+    try {
+      const { error } = await client.from('exams').delete().eq('id', exam.id);
+      if (error) throw error;
+      if (activeQuestionExamId === exam.id) $('examQuestionPanel').classList.add('hidden');
+      await loadExaminationManagement();
+      examMessage('Examination deleted.', 'success');
+    } catch (error) {
+      examMessage('Unable to delete examination: ' + error.message, 'error');
+      deleteButton.disabled = false;
+    }
+  }
+});
+
+async function openExamQuestions(examId) {
+  const exam = allExaminations.find(item => item.id === examId);
+  if (!exam) return;
+  activeQuestionExamId = examId;
+  $('questionExamId').value = examId;
+  $('questionPanelTitle').textContent = 'Questions: ' + exam.title;
+  $('examQuestionPanel').classList.remove('hidden');
+  $('questionForm').reset();
+  $('questionMarks').value = 1;
+  updateQuestionTypeFields();
+  await loadExamQuestions();
+  $('examQuestionPanel').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+async function loadExamQuestions() {
+  if (!activeQuestionExamId) return;
+  $('adminQuestionList').innerHTML = '<tr><td colspan="5">Loading questions...</td></tr>';
+  const { data, error } = await client.from('questions')
+    .select('id,exam_id,question_text,question_type,options,marks,sort_order,created_at')
+    .eq('exam_id', activeQuestionExamId)
+    .order('sort_order', { ascending:true });
+  if (error) {
+    $('adminQuestionList').innerHTML = `<tr><td colspan="5">${escapeHTML(error.message)}</td></tr>`;
+    return;
+  }
+  const questions = data || [];
+  $('questionCount').textContent = `${questions.length} question(s) added`;
+  if (!questions.length) {
+    $('adminQuestionList').innerHTML = '<tr><td colspan="5"><div class="empty-state">No questions have been added to this examination.</div></td></tr>';
+    return;
+  }
+  $('adminQuestionList').innerHTML = questions.map((q, index) => `
+    <tr><td>${index + 1}</td><td>${escapeHTML(q.question_text)}${q.options ? `<div class="muted">${q.options.map((option, i) => `${String.fromCharCode(65+i)}. ${escapeHTML(option)}`).join(' · ')}</div>` : ''}</td>
+    <td>${escapeHTML(q.question_type)}</td><td>${Number(q.marks)}</td>
+    <td><button class="btn btn-danger btn-small" data-question-delete="${escapeHTML(q.id)}">Delete</button></td></tr>`).join('');
+}
+
+$('questionType').addEventListener('change', updateQuestionTypeFields);
+$('closeQuestionPanel').addEventListener('click', () => $('examQuestionPanel').classList.add('hidden'));
+$('refreshQuestionsButton').addEventListener('click', loadExamQuestions);
+
+async function saveOneExamQuestion(question, examId) {
+  const { data, error } = await client.from('questions').insert(question)
+    .select('id').single();
+  if (error) throw error;
+  if (question.question_type === 'objective') {
+    const { error:keyError } = await client.from('answer_keys').insert({
+      question_id:data.id,
+      correct_option:question.correct_option
+    });
+    if (keyError) {
+      await client.from('questions').delete().eq('id', data.id);
+      throw new Error('Question could not be securely saved with its answer key: ' + keyError.message);
+    }
+  }
+  return data;
+}
+
+$('questionForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const type = $('questionType').value;
+  const question = {
+    exam_id:activeQuestionExamId,
+    question_text:$('questionText').value.trim(),
+    question_type:type,
+    marks:Number($('questionMarks').value),
+    sort_order:document.querySelectorAll('#adminQuestionList tr').length
+  };
+  if (!activeQuestionExamId || !question.question_text || !question.marks || question.marks <= 0) return;
+  if (type === 'objective') {
+    const options = ['optionA','optionB','optionC','optionD'].map(id => $(id).value.trim());
+    if (options.some(value => !value)) {
+      $('questionFormMessage').textContent = 'Complete all four options.';
+      $('questionFormMessage').className = 'notice error';
+      $('questionFormMessage').classList.remove('hidden');
+      return;
+    }
+    question.options = options;
+    question.correct_option = $('correctOption').value;
+  } else {
+    question.options = null;
+  }
+  const button = $('saveQuestionButton');
+  button.disabled = true;
+  button.textContent = 'Saving...';
+  try {
+    await saveOneExamQuestion(question, activeQuestionExamId);
+    $('questionForm').reset();
+    $('questionMarks').value = 1;
+    updateQuestionTypeFields();
+    $('questionFormMessage').textContent = 'Question added successfully.';
+    $('questionFormMessage').className = 'notice success';
+    $('questionFormMessage').classList.remove('hidden');
+    await loadExamQuestions();
+  } catch (error) {
+    $('questionFormMessage').textContent = 'Unable to add question: ' + error.message;
+    $('questionFormMessage').className = 'notice error';
+    $('questionFormMessage').classList.remove('hidden');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Add Question';
+  }
+});
+
+$('adminQuestionList').addEventListener('click', async event => {
+  const button = event.target.closest('[data-question-delete]');
+  if (!button || !confirm('Delete this question? Its answer key will also be deleted.')) return;
+  button.disabled = true;
+  try {
+    const { error } = await client.from('questions').delete().eq('id', button.dataset.questionDelete);
+    if (error) throw error;
+    await loadExamQuestions();
+  } catch (error) {
+    alert('Unable to delete question: ' + error.message);
+    button.disabled = false;
+  }
+});
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (ch === '"' && quoted && next === '"') { field += '"'; i++; }
+    else if (ch === '"') quoted = !quoted;
+    else if (ch === ',' && !quoted) { row.push(field); field = ''; }
+    else if ((ch === '\n' || ch === '\r') && !quoted) {
+      if (ch === '\r' && next === '\n') i++;
+      row.push(field); field = '';
+      if (row.some(value => value.trim() !== '')) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  row.push(field);
+  if (row.some(value => value.trim() !== '')) rows.push(row);
+  return rows;
+}
+
+$('importQuestionCsvButton').addEventListener('click', async () => {
+  const file = $('questionCsvFile').files[0];
+  if (!activeQuestionExamId) return;
+  if (!file) {
+    $('csvImportMessage').textContent = 'Choose a CSV file first.';
+    $('csvImportMessage').className = 'notice error';
+    $('csvImportMessage').classList.remove('hidden');
+    return;
+  }
+  const button = $('importQuestionCsvButton');
+  button.disabled = true;
+  button.textContent = 'Importing...';
+  try {
+    const rows = parseCSV(await file.text());
+    if (rows.length < 2) throw new Error('The CSV file has no question rows.');
+    const headers = rows[0].map(value => value.trim().toLowerCase());
+    const required = ['question_type','question_text','marks','option_a','option_b','option_c','option_d','correct_option'];
+    const missing = required.filter(header => !headers.includes(header));
+    if (missing.length) throw new Error('Missing CSV column(s): ' + missing.join(', '));
+    const imported = [];
+    for (let index = 1; index < rows.length; index++) {
+      const values = rows[index];
+      const item = Object.fromEntries(headers.map((header, i) => [header, (values[i] || '').trim()]));
+      const type = item.question_type.toLowerCase();
+      const marks = Number(item.marks);
+      if (!['objective','theory'].includes(type) || !item.question_text || !Number.isFinite(marks) || marks <= 0) {
+        throw new Error(`Invalid question data on CSV row ${index + 1}.`);
+      }
+      const question = {
+        exam_id:activeQuestionExamId,
+        question_text:item.question_text,
+        question_type:type,
+        marks,
+        sort_order:document.querySelectorAll('#adminQuestionList tr').length + imported.length
+      };
+      if (type === 'objective') {
+        const options = [item.option_a,item.option_b,item.option_c,item.option_d];
+        if (options.some(value => !value) || !['A','B','C','D'].includes(item.correct_option.toUpperCase())) {
+          throw new Error(`Objective question on CSV row ${index + 1} requires four options and correct_option A, B, C or D.`);
+        }
+        question.options = options;
+        question.correct_option = item.correct_option.toUpperCase();
+      } else question.options = null;
+      await saveOneExamQuestion(question, activeQuestionExamId);
+      imported.push(question);
+    }
+    $('csvImportMessage').textContent = `${imported.length} question(s) imported successfully.`;
+    $('csvImportMessage').className = 'notice success';
+    $('csvImportMessage').classList.remove('hidden');
+    $('questionCsvFile').value = '';
+    await loadExamQuestions();
+  } catch (error) {
+    $('csvImportMessage').textContent = 'CSV import stopped: ' + error.message + ' Any earlier rows imported before this error remain saved.';
+    $('csvImportMessage').className = 'notice error';
+    $('csvImportMessage').classList.remove('hidden');
+    await loadExamQuestions();
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Import CSV';
+  }
+});
+
+$('downloadQuestionCsvTemplate').addEventListener('click', () => {
+  const csv = 'question_type,question_text,marks,option_a,option_b,option_c,option_d,correct_option\n' +
+    'objective,"Which book begins the Bible?",1,Genesis,Exodus,Leviticus,Numbers,A\n' +
+    'theory,"Explain the importance of the Pentateuch.",10,,,,,\n';
+  const url = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8;' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'cacom-question-import-template.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+});
+
+/* STUDENT DATA */
+
+async function loadStudentData() {
+  const { data: courses, error: courseError } = await client
+    .from('courses')
+    .select('id,course_code,title,description')
+    .eq('is_published', true)
+    .order('course_code');
+
+  if (courseError) {
+    $('courses').textContent = courseError.message;
+  } else if (!courses?.length) {
+    $('courses').textContent = 'No published courses available yet.';
+  } else {
+    $('courses').innerHTML = courses.map(course => `
+      <div class="panel" style="margin:12px 0">
+        <span class="pill">${escapeHTML(course.course_code)}</span>
+        <h3>${escapeHTML(course.title)}</h3>
+        <p class="muted">${escapeHTML(course.description || '')}</p>
+      </div>
+    `).join('');
+  }
+
+  const { data: enrolments, error: enrolmentError } = await client
+    .from('enrollments')
+    .select('id,status,course_id,courses(course_code,title)')
+    .order('enrolled_at', { ascending:false });
+
+  if (enrolmentError) {
+    $('enrolments').textContent = enrolmentError.message;
+  } else if (!enrolments?.length) {
+    $('enrolments').textContent =
+      'No course enrolments are linked to this account yet.';
+  } else {
+    $('enrolments').innerHTML = enrolments.map(item => `
+      <p>
+        <strong>${escapeHTML(item.courses?.course_code || 'Course')}</strong>
+        — ${escapeHTML(item.courses?.title || '')}
+        · ${escapeHTML(item.status || 'pending')}
+      </p>
+    `).join('');
+  }
+}
+
+/* ROLE RECOGNITION */
+
+async function showDashboard(user) {
+  if (!user) return;
+
+  const run = ++dashboardRun;
+  currentUserId = user.id;
+
+  hideDashboards();
+  showMessage('Checking your account permissions...');
+
+  try {
+    const { data: profile, error } = await client
+      .from('profiles')
+      .select('full_name,email,role')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (run !== dashboardRun) return;
+    if (error) throw error;
+    if (!profile) throw new Error('Account profile not found.');
+
+    const role = String(profile.role || 'student').toLowerCase();
+
+    const name =
+      profile.full_name ||
+      user.user_metadata?.full_name ||
+      user.email ||
+      'CACOM User';
+
+    if (role === 'admin') {
+      hideDashboards();
+      $('adminDashboard').classList.remove('hidden');
+
+      $('topbarName').textContent = name;
+      $('overviewWelcome').textContent = 'Welcome, ' + name;
+
+      document.querySelector('.user-avatar').textContent =
+        name.trim().charAt(0).toUpperCase();
+
+      showMessage('Administrator signed in successfully.', 'success');
+
+      openAdminSection('adminOverview');
+      await loadDashboardStats();
+
+    } else if (role === 'lecturer') {
+      hideDashboards();
+      $('lecturerDashboard').classList.remove('hidden');
+
+      $('lecturerProfile').textContent =
+        name + ' · ' + (profile.email || user.email || '');
+
+      showMessage('Lecturer signed in successfully.');
+
+    } else {
+      hideDashboards();
+      $('studentDashboard').classList.remove('hidden');
+
+      $('studentWelcome').textContent = 'Welcome, ' + name;
+      $('studentProfile').textContent =
+        profile.email || user.email || '';
+
+      showMessage('Student signed in successfully.');
+
+      await loadStudentData();
+    }
+
+  } catch (error) {
+    if (run !== dashboardRun) return;
+
+    showMessage(error.message, 'error');
+    showAuth();
+  }
+}
+
+/* SIGN UP */
+
+$('signup').addEventListener('click', async () => {
+  const full_name = $('name').value.trim();
+  const email = $('email').value.trim();
+  const phone = $('phone').value.trim();
+  const password = $('password').value;
+
+  if (!full_name || !email || password.length < 8) {
+    showMessage(
+      'Enter your full name and email. Password must contain at least 8 characters.',
+      'error'
+    );
+    return;
+  }
+
+  $('signup').disabled = true;
+
+  try {
+    const { data, error } = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        data:{ full_name, phone }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await showDashboard(data.user);
+    } else {
+      showMessage(
+        'Registration received. Check your email for confirmation, then sign in.'
+      );
+    }
+
+  } catch (error) {
+    showMessage(error.message, 'error');
+  } finally {
+    $('signup').disabled = false;
+  }
+});
+
+/* SIGN IN */
+
+$('signin').addEventListener('click', async () => {
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  if (!email || !password) {
+    showMessage('Enter your email and password.', 'error');
+    return;
+  }
+
+  $('signin').disabled = true;
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await showDashboard(data.user);
+
+  } catch (error) {
+    showMessage(error.message, 'error');
+  } finally {
+    $('signin').disabled = false;
+  }
+});
+
+/* SIGN OUT */
+
+async function signOut() {
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    showMessage(error.message, 'error');
+    return;
+  }
+
+  dashboardRun++;
+  currentUserId = null;
+  allStudents = [];
+  allEnrolments = [];
+  selectedStudentId = null;
+  allLecturers = [];
+  allCourseStaff = [];
+  selectedLecturerId = null;
+  allExaminations = [];
+  activeQuestionExamId = null;
+
+  closeMobileSidebar();
+  closeCourseEditor();
+  $('studentProfilePanel').classList.add('hidden');
+  $('lecturerProfilePanel').classList.add('hidden');
+
+  showAuth();
+  showMessage('You have signed out.');
+}
+
+$('signout').addEventListener('click', signOut);
+
+document.querySelectorAll('.signout').forEach(button => {
+  button.addEventListener('click', signOut);
+});
+
+/* AUTH SESSION EVENTS */
+
+client.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') {
+    dashboardRun++;
+    currentUserId = null;
+    allLecturers = [];
+    allCourseStaff = [];
+    selectedLecturerId = null;
+    $('lecturerProfilePanel').classList.add('hidden');
+    showAuth();
+    showMessage('You have signed out.');
+  }
+
+  if (event === 'SIGNED_IN' && session?.user) {
+    setTimeout(() => showDashboard(session.user), 0);
+  }
+});
+
+/* RESTORE LOGIN SESSION */
+
+client.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showMessage(error.message, 'error');
+    showAuth();
+    return;
+  }
+
+  if (data.session?.user) {
+    showDashboard(data.session.user);
+  } else {
+    showAuth();
+  }
+});
+
+})();
+</script>
+
+</body>
+</html>
