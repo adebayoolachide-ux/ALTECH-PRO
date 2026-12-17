@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#241447">
+  <meta name="description" content="CACOM Bible Explorer Interdenominational Institute — Bible Theology Seminary and Interdenominational Institute — official academic website and student portal.">
+  <title>CACOM Bible Explorer | Bible Theology Seminary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#21143d;--purple:#56319a;--violet:#7954c7;--lav:#f3effb;--gold:#d8b66a;--muted:#6e6880;--line:#e8e1f1;--white:#fff;--shadow:0 20px 55px rgba(38,20,69,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fcfbfe;color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+    .top{background:var(--ink);color:#eee8fa;font-size:13px;padding:9px 0}.top .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px}.brand-logo{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid #ead9a7;box-shadow:0 5px 16px #2c174714}.brand strong{display:block;font-size:14px;letter-spacing:.07em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em}
+    nav{display:flex;gap:27px;font-size:13px;font-weight:700;color:#514766}.nav-actions{display:flex;gap:10px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid transparent;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--purple);color:white;box-shadow:0 9px 20px #56319a30}.outline{border-color:#d8cce9;color:var(--purple);background:white}.menu{display:none;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:20px}
+    .hero{padding:82px 0 75px;background:radial-gradient(circle at 85% 15%,#e8def9 0,transparent 30%),linear-gradient(125deg,#fbf9ff,#f2edf9)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}h1,h2,h3{line-height:1.15}h1{font:800 clamp(40px,5vw,66px)/1.08 "Playfair Display",serif;letter-spacing:-.03em;margin:20px 0}h1 span{color:var(--purple)}.lead{font-size:17px;color:var(--muted);max-width:590px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0}.note{font-size:12px;color:#746b82}.portal-art{background:linear-gradient(145deg,#fff,#f7f2ff);border:1px solid #eadff7;border-radius:28px;padding:22px;box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}.portal-art:before{content:"";position:absolute;inset:12px;border:1px solid #d9bd78;border-radius:20px;pointer-events:none}.school-emblem{width:min(100%,470px);height:auto;display:block;position:relative;z-index:1;filter:drop-shadow(0 12px 16px #24144718)}
+    section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.kicker{font-size:11px;color:var(--purple);font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font:700 clamp(30px,4vw,42px) "Playfair Display",serif;margin:12px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 25px #2c174708}.icon{width:45px;height:45px;border-radius:13px;background:var(--lav);display:grid;place-items:center;color:var(--purple);font-size:21px}.card h3{font-size:17px;margin:17px 0 8px}.card p{font-size:13px;color:var(--muted);margin:0}
+    .courses{background:#f7f4fb}.course-list{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.course{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;display:flex;gap:13px;align-items:center}.course b{font-size:11px;color:var(--purple);background:var(--lav);padding:7px;border-radius:8px}.course span{font-size:13px;font-weight:700}
+    .access{background:linear-gradient(140deg,#2a1949,#4c2c83);color:white}.access .section-head p{color:#d9cfea}.access-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.access-card{background:#ffffff12;border:1px solid #ffffff2b;border-radius:20px;padding:28px}.access-card h3{font:700 25px "Playfair Display",serif;margin:17px 0 8px}.access-card p{color:#ded5ec;font-size:13px}.access-card .btn{margin-top:12px}.access-card .outline{background:white}
+    .notice{margin-top:22px;padding:15px 18px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff28;color:#eee8f7;font-size:12px}
+    .contact{background:#fff}.contact-box{background:var(--lav);border-radius:22px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px}.contact-box h2{font:700 30px "Playfair Display",serif;margin:0 0 8px}.contact-box p{color:var(--muted);margin:0;font-size:13px}
+    footer{background:#1c1233;color:#d9d0e8;padding:38px 0 22px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot .brand small{color:#b9abcF}.foot p{font-size:12px;color:#b9afca}.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.copyright{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;font-size:11px;color:#aa9fbd;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:#150c25b8;display:none;place-items:center;padding:18px;z-index:50}.modal.show{display:grid}.modal-box{width:min(460px,100%);background:white;border-radius:20px;padding:28px;box-shadow:var(--shadow)}.modal-box h2{font:700 27px "Playfair Display",serif;margin:0 0 8px}.modal-box p{color:var(--muted);font-size:13px}.modal-box label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px}.modal-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;font:inherit}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-msg{background:var(--lav);padding:12px;border-radius:9px;font-size:12px;color:var(--purple);margin-top:15px}
+    @media(max-width:850px){nav{display:none}.menu{display:block}.nav-actions .btn{display:none}.hero-grid{grid-template-columns:1fr;gap:35px}.grid,.course-list{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.top .container{justify-content:center;text-align:center}.nav{height:72px}.brand strong{font-size:11px}.brand small{font-size:8px}.brand-logo{width:44px;height:44px}.hero{padding:55px 0}.grid,.course-list,.access-grid{grid-template-columns:1fr}.contact-box{display:block}.contact-box .btn{margin-top:18px}section{padding:58px 0}.portal-art{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="container"><span>3/5 Church Street, Odo-Pako, Ilo-Ifako, Ota, Ogun State</span><span>0704 411 1791</span></div></div>
+  <header><div class="container nav">
+    <a class="brand" href="#home"><img class="brand-logo" src="cacom-logo.jpeg" alt="CACOM Bible Explorer official crest"><span><strong>CACOM BIBLE EXPLORER</strong><small>INTERDENOMINATIONAL INSTITUTE</small></span></a>
+    <nav><a href="#home">Home</a><a href="#features">Platform</a><a href="#courses">Courses</a><a href="#access">Sign in</a><a href="#contact">Contact</a></nav>
+    <div class="nav-actions"><a class="btn outline" href="portal.html">Staff access</a><a class="btn primary" href="portal.html">Student access</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="container hero-grid">
+      <div><div class="eyebrow"><span class="dot"></span> Independent CACOM digital campus</div>
+        <h1>Rooted in the Word.<br><span>Equipped for the future.</span></h1>
+        <p class="lead">Welcome to the official digital campus of CACOM Bible Explorer Interdenominational Institute. A dedicated home for learning, assessments, academic records and ministerial development.</p>
+        <div class="hero-actions"><a class="btn primary" href="portal.html">Enter CACOM Portal →</a><a class="btn outline" href="#courses">Explore courses</a></div>
+        <p class="note">Official CACOM portal access is provided through this school website. Students, lecturers and administrators sign in through the same secure portal.</p>
+      </div>
+      <div class="portal-art"><img class="school-emblem" src="cacom-logo.jpeg" alt="CACOM Bible Explorer Interdenominational Institute crest"></div>
+    </div></section>
+    <section id="features"><div class="container"><div class="section-head"><div class="kicker">A complete digital campus</div><h2>Everything in one CACOM platform</h2><p>The platform will bring academic activities, examinations and administration together under CACOM's own identity.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">⌂</div><h3>Student dashboard</h3><p>Personal profile, registered courses, examination timetable, attempt history and published results.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>Computer-based tests</h3><p>Timed examinations, randomized questions, autosave, objective marking and controlled attempts.</p></article>
+        <article class="card"><div class="icon">✎</div><h3>Theory assessments</h3><p>Written responses and an audio-answer workflow with separately stored recordings and transcripts.</p></article>
+        <article class="card"><div class="icon">♧</div><h3>Lecturer workspace</h3><p>Course question banks, assessment review, theory marking and student performance records.</p></article>
+        <article class="card"><div class="icon">⚙</div><h3>Administration</h3><p>Manage users, roles, courses, exam schedules, bulk question imports and portal settings.</p></article>
+        <article class="card"><div class="icon">◉</div><h3>Exam integrity tools</h3><p>Attempt controls, activity logs and optional camera monitoring subject to clear consent and browser support.</p></article>
+      </div>
+    </div></section>
+    <section class="courses" id="courses"><div class="container"><div class="section-head"><div class="kicker">Bible Theology Seminary</div><h2>Foundation course catalogue</h2><p>Initial courses configured for the CACOM foundation programme.</p></div>
+      <div class="course-list">
+        <div class="course"><b>CTH 101</b><span>Introduction to the Bible</span></div><div class="course"><b>CTH 102</b><span>Old Testament Survey</span></div><div class="course"><b>CTH 103</b><span>New Testament Survey</span></div><div class="course"><b>CTH 104</b><span>Basic Christian Doctrine I</span></div><div class="course"><b>CTH 105</b><span>Spiritual Formation I</span></div><div class="course"><b>CTH 106</b><span>Christian Living &amp; Ethics</span></div>
+      </div>
+    </div></section>
+    <section class="access" id="access"><div class="container"><div class="section-head"><div class="kicker" style="color:#d8b66a">Secure portal access</div><h2>Choose your CACOM workspace</h2><p>Student, lecturer and administrator services will operate within this website. External examination services are not used.</p></div>
+      <div class="access-grid">
+        <article class="access-card"><div class="icon">♙</div><h3>Student portal</h3><p>For registered students to access their profile, courses, examination schedule, assessments and results.</p><a class="btn outline" href="portal.html">Student sign in</a></article>
+        <article class="access-card"><div class="icon">▣</div><h3>Lecturer &amp; administrator</h3><p>For authorized staff to manage academic content, questions, examinations, grading and student records.</p><a class="btn outline" href="portal.html">Staff sign in</a></article>
+      </div>
+      <div class="notice"><strong>Secure access:</strong> Use the official CACOM portal link above to sign in. Your dashboard and available features depend on your account role and permissions.</div>
+    </div></section>
+    <section class="contact" id="contact"><div class="container"><div class="contact-box"><div><h2>Rooted In The Word, Teaching The Nation.</h2><p>CACOM Bible Explorer Interdenominational Institute · 3/5 Church Street, Odo-Pako, Ilo-Ifako, Ota, Ogun State · 07044111791</p></div><a class="btn primary" href="https://wa.me/2347044111791" target="_blank" rel="noopener">Contact CACOM</a></div></div></section>
+  </main>
+  <footer><div class="container"><div class="foot"><a class="brand" href="#home"><img class="brand-logo" src="cacom-logo.jpeg" alt="CACOM Bible Explorer official crest"><span><strong style="color:white">CACOM BIBLE EXPLORER</strong><small>INTERDENOMINATIONAL INSTITUTE</small></span></a><div class="foot-links"><a href="#home">Home</a><a href="#features">Platform</a><a href="#courses">Courses</a><a href="#access">Portal access</a><a href="#contact">Contact</a></div></div><div class="copyright"><span>© <span id="year"></span> CACOM Bible Explorer Interdenominational Institute.</span><span>Rooted In The Word, Teaching The Nation.</span></div></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('access').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
