@@ -6,28 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lecturer Dashboard | CACOM Bible Explorer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{
-  --purple:#542080;
-  --purple-dark:#351052;
-  --purple-light:#f3eafa;
-  --gold:#d5ad55;
-  --bg:#f7f5fa;
-  --white:#fff;
-  --text:#292333;
-  --muted:#777181;
-  --border:#e8e2ed;
-  --green:#16834b;
-  --red:#c43d4c;
+:root {
+ --purple:#542080;
+ --dark:#351052;
+ --light:#f3eafa;
+ --gold:#d5ad55;
+ --bg:#f7f5fa;
+ --white:#fff;
+ --text:#292333;
+ --muted:#777181;
+ --border:#e8e2ed;
+ --green:#16834b;
+ --red:#c43d4c;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{min-height:100vh}
+
 .sidebar{
  position:fixed;left:0;top:0;bottom:0;width:255px;
- background:var(--purple-dark);color:white;padding:22px 15px;
+ background:var(--dark);color:white;padding:22px 15px;
  display:flex;flex-direction:column;z-index:20;
 }
 .brand{padding:8px 10px 24px;border-bottom:1px solid #ffffff25}
@@ -45,73 +46,73 @@ button{cursor:pointer}
 .sidebar-bottom{margin-top:auto;padding:15px 8px;border-top:1px solid #ffffff25}
 .sidebar-user{font-size:12px;color:#eee;line-height:1.6;overflow-wrap:anywhere}
 .logout{margin-top:12px;width:100%;border:1px solid #ffffff55;background:transparent;color:white;padding:10px;border-radius:8px}
+
 .main{margin-left:255px;min-height:100vh}
 .topbar{
  background:white;border-bottom:1px solid var(--border);padding:16px 25px;
  display:flex;align-items:center;justify-content:space-between;gap:15px;
  position:sticky;top:0;z-index:10;
 }
-.topbar h1{font-size:19px;color:var(--purple-dark);margin:0}
+.topbar h1{font-size:19px;color:var(--dark);margin:0}
 .topbar small{color:var(--muted)}
-.mobile-menu{display:none;border:0;background:var(--purple-light);color:var(--purple);padding:9px 12px;border-radius:8px}
+.mobile-menu{display:none;border:0;background:var(--light);color:var(--purple);padding:9px 12px;border-radius:8px}
 .content{padding:25px;max-width:1500px;margin:auto}
+
 .welcome{
- background:linear-gradient(120deg,var(--purple-dark),#7542a0);
+ background:linear-gradient(120deg,var(--dark),#7542a0);
  color:white;padding:25px;border-radius:15px;margin-bottom:22px;
  position:relative;overflow:hidden;
 }
-.welcome:after{content:"✦";position:absolute;right:30px;top:-20px;font-size:130px;color:#ffffff12}
 .welcome h2{margin:0 0 8px;font-size:22px}
 .welcome p{margin:0;color:#e7d9f2;font-size:13px}
+
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
-.stat{
- background:white;border:1px solid var(--border);border-radius:12px;
- padding:19px;min-height:112px;
-}
+.stat{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;min-height:112px}
 .stat .symbol{font-size:22px}
-.stat strong{display:block;font-size:27px;color:var(--purple-dark);margin:8px 0 3px}
+.stat strong{display:block;font-size:27px;color:var(--dark);margin:8px 0 3px}
 .stat span{font-size:12px;color:var(--muted)}
+
 .panel{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
-.panel h3{font-size:16px;color:var(--purple-dark);margin:0}
+.panel h3{font-size:16px;color:var(--dark);margin:0}
 .muted{color:var(--muted);font-size:12px}
+
 .course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .course-card{border:1px solid var(--border);border-radius:11px;padding:17px;background:#fff}
-.course-code{font-size:11px;font-weight:bold;color:var(--purple);background:var(--purple-light);padding:6px 9px;border-radius:6px;display:inline-block}
+.course-code{font-size:11px;font-weight:bold;color:var(--purple);background:var(--light);padding:6px 9px;border-radius:6px;display:inline-block}
 .course-card h4{font-size:15px;margin:13px 0 7px}
 .course-card p{font-size:12px;color:var(--muted);line-height:1.5}
-.course-card button{margin-top:10px}
+
 .btn{border:0;background:var(--purple);color:white;padding:10px 14px;border-radius:7px;font-size:12px}
-.btn:hover{background:var(--purple-dark)}
-.btn.secondary{background:var(--purple-light);color:var(--purple)}
+.btn:hover{background:var(--dark)}
+.btn.secondary{background:var(--light);color:var(--purple)}
 .btn.outline{background:white;color:var(--purple);border:1px solid var(--purple)}
-.btn.danger{background:#fff0f1;color:var(--red)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search,.filter{
- border:1px solid var(--border);padding:10px 12px;border-radius:7px;
- background:white;min-width:180px;color:var(--text);font-size:12px;
-}
+.search,.filter{border:1px solid var(--border);padding:10px 12px;border-radius:7px;background:white;min-width:180px;color:var(--text);font-size:12px}
+
 .table-wrap{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
-th{background:#faf8fc;color:var(--purple-dark);font-weight:700}
+th{background:#faf8fc;color:var(--dark);font-weight:700}
 td{color:#40394a}
 .student-cell{display:flex;align-items:center;gap:10px;min-width:180px}
-.avatar{width:39px;height:39px;flex:0 0 39px;border-radius:50%;object-fit:cover;background:var(--purple-light);display:flex;align-items:center;justify-content:center;color:var(--purple);font-weight:bold}
+.avatar{width:39px;height:39px;flex:0 0 39px;border-radius:50%;object-fit:cover;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--purple);font-weight:bold;overflow:hidden}
 .status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8f7ee;color:var(--green);font-size:10px}
 .empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}
 .loading{text-align:center;padding:35px;color:var(--muted)}
 .profile-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:start}
-.profile-photo{width:145px;height:145px;object-fit:cover;border-radius:14px;background:var(--purple-light)}
+.profile-photo{width:145px;height:145px;object-fit:cover;border-radius:14px;background:var(--light)}
 .profile-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .info-box{background:#faf8fc;border:1px solid var(--border);border-radius:8px;padding:12px}
 .info-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
 .info-box strong{font-size:13px;overflow-wrap:anywhere}
-.notice{padding:12px 14px;border-radius:8px;background:#f3eafa;color:var(--purple-dark);font-size:12px;line-height:1.6;margin-bottom:15px}
-.error{background:#fff0f1;color:#a72d3b;padding:12px;border-radius:8px;font-size:12px;margin:10px 0}
+.notice{padding:12px 14px;border-radius:8px;background:var(--light);color:var(--dark);font-size:12px;line-height:1.6;margin-bottom:15px}
 .hidden{display:none!important}
+.error{background:#fff0f1;color:#a72d3b;padding:12px;border-radius:8px;font-size:12px;margin:10px 0}
 .mobile-overlay{display:none}
+
 @media(max-width:1000px){
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -139,8 +140,10 @@ td{color:#40394a}
 }
 </style>
 </head>
+
 <body>
 <div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand">
@@ -149,10 +152,22 @@ td{color:#40394a}
  </div>
 
  <div class="menu-label">LECTURER WORKSPACE</div>
- <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard',this)"><span class="nav-icon">▦</span>Dashboard</button>
- <button class="nav-btn" data-page="courses" onclick="showPage('courses',this)"><span class="nav-icon">📚</span>My Courses</button>
- <button class="nav-btn" data-page="students" onclick="showPage('students',this)"><span class="nav-icon">👨‍🎓</span>My Students</button>
- <button class="nav-btn" data-page="account" onclick="showPage('account',this)"><span class="nav-icon">👤</span>My Account</button>
+
+ <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">
+  <span class="nav-icon">▦</span>Dashboard
+ </button>
+
+ <button class="nav-btn" data-page="courses" onclick="showPage('courses')">
+  <span class="nav-icon">📚</span>My Courses
+ </button>
+
+ <button class="nav-btn" data-page="students" onclick="showPage('students')">
+  <span class="nav-icon">👨‍🎓</span>My Students
+ </button>
+
+ <button class="nav-btn" data-page="account" onclick="showPage('account')">
+  <span class="nav-icon">👤</span>My Account
+ </button>
 
  <div class="sidebar-bottom">
   <div class="sidebar-user">
@@ -164,111 +179,148 @@ td{color:#40394a}
 </aside>
 
 <main class="main">
- <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px">
-   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+<header class="topbar">
+ <div style="display:flex;align-items:center;gap:12px">
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <div>
+   <h1 id="pageTitle">Lecturer Dashboard</h1>
+   <small>CACOM Bible Explorer Interdenominational Institute</small>
+  </div>
+ </div>
+ <div class="muted" id="todayDate"></div>
+</header>
+
+<div class="content">
+
+<section id="page-dashboard">
+ <div class="welcome">
+  <h2>Welcome, <span id="welcomeName">Lecturer</span> 👋</h2>
+  <p>Manage your assigned courses and view students enrolled in them.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="symbol">📚</div><strong id="statCourses">0</strong><span>Assigned Courses</span></div>
+  <div class="stat"><div class="symbol">👨‍🎓</div><strong id="statStudents">0</strong><span>Enrolled Students</span></div>
+  <div class="stat"><div class="symbol">🟢</div><strong id="statActive">0</strong><span>Active Enrolments</span></div>
+  <div class="stat"><div class="symbol">🏫</div><strong>CACOM</strong><span>Institution</span></div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <h3>My Assigned Courses</h3>
+   <button class="btn secondary" onclick="showPage('courses')">View All Courses →</button>
+  </div>
+  <div id="dashboardCourses" class="course-grid">
+   <div class="loading">Loading your courses...</div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Recently Loaded Students</h3>
+   <button class="btn secondary" onclick="showPage('students')">View Students →</button>
+  </div>
+  <div id="dashboardStudents">
+   <div class="loading">Loading students...</div>
+  </div>
+ </div>
+</section>
+
+<section id="page-courses" class="hidden">
+ <div class="panel">
+  <div class="panel-head">
    <div>
-    <h1 id="pageTitle">Lecturer Dashboard</h1>
-    <small>CACOM Bible Explorer Interdenominational Institute</small>
+    <h3>My Assigned Courses</h3>
+    <p class="muted">Courses assigned to your lecturer account.</p>
+   </div>
+   <button class="btn outline" onclick="loadLecturerData()">↻ Refresh</button>
+  </div>
+  <div id="allCourses" class="course-grid">
+   <div class="loading">Loading courses...</div>
+  </div>
+ </div>
+</section>
+
+<section id="page-students" class="hidden">
+ <div class="panel">
+  <div class="panel-head">
+   <div>
+    <h3>My Students</h3>
+    <p class="muted">Students enrolled in courses assigned to you.</p>
+   </div>
+   <div class="toolbar">
+    <button class="btn outline" onclick="printStudents()">🖨 Print</button>
+    <button class="btn secondary" onclick="exportStudents()">↓ Export CSV</button>
    </div>
   </div>
-  <div class="muted" id="todayDate"></div>
- </header>
 
- <div class="content">
-  <section id="page-dashboard">
-   <div class="welcome">
-    <h2>Welcome, <span id="welcomeName">Lecturer</span> 👋</h2>
-    <p>Manage your assigned courses and view the students enrolled in them.</p>
-   </div>
-   <div class="stats">
-    <div class="stat"><div class="symbol">📚</div><strong id="statCourses">0</strong><span>Assigned Courses</span></div>
-    <div class="stat"><div class="symbol">👨‍🎓</div><strong id="statStudents">0</strong><span>Enrolled Students</span></div>
-    <div class="stat"><div class="symbol">🟢</div><strong id="statActive">0</strong><span>Active Enrolments</span></div>
-    <div class="stat"><div class="symbol">🏫</div><strong id="statInstitute">CACOM</strong><span>Institution</span></div>
-   </div>
-   <div class="panel">
-    <div class="panel-head">
-     <h3>My Assigned Courses</h3>
-     <button class="btn secondary" onclick="showPage('courses')">View All Courses →</button>
-    </div>
-    <div id="dashboardCourses" class="course-grid"><div class="loading">Loading your courses...</div></div>
-   </div>
-   <div class="panel">
-    <div class="panel-head"><h3>Recently Loaded Students</h3><button class="btn secondary" onclick="showPage('students')">View Students →</button></div>
-    <div id="dashboardStudents"><div class="loading">Loading students...</div></div>
-   </div>
-  </section>
+  <div class="toolbar" style="margin-bottom:15px">
+   <input class="search" id="studentSearch" placeholder="Search student name, email or phone..." oninput="renderStudents()">
+   <select class="filter" id="courseFilter" onchange="renderStudents()">
+    <option value="">All my courses</option>
+   </select>
+  </div>
 
-  <section id="page-courses" class="hidden">
-   <div class="panel">
-    <div class="panel-head">
-     <div><h3>My Assigned Courses</h3><p class="muted">Courses assigned to your lecturer account.</p></div>
-     <button class="btn outline" onclick="loadLecturerData()">↻ Refresh</button>
-    </div>
-    <div id="allCourses" class="course-grid"><div class="loading">Loading courses...</div></div>
-   </div>
-  </section>
-
-  <section id="page-students" class="hidden">
-   <div class="panel">
-    <div class="panel-head">
-     <div><h3>My Students</h3><p class="muted">Students enrolled in courses assigned to you.</p></div>
-     <div class="toolbar">
-      <button class="btn outline" onclick="printStudents()">🖨 Print</button>
-      <button class="btn secondary" onclick="exportStudents()">↓ Export CSV</button>
-     </div>
-    </div>
-    <div class="toolbar" style="margin-bottom:15px">
-     <input class="search" id="studentSearch" placeholder="Search student name, email or phone..." oninput="renderStudents()">
-     <select class="filter" id="courseFilter" onchange="renderStudents()">
-      <option value="">All my courses</option>
-     </select>
-    </div>
-    <div id="studentTable"><div class="loading">Loading student records...</div></div>
-   </div>
-  </section>
-
-  <section id="page-account" class="hidden">
-   <div class="panel">
-    <div class="panel-head"><h3>My Lecturer Account</h3></div>
-    <div class="profile-layout">
-     <div><div class="avatar" id="accountAvatar" style="width:130px;height:130px;font-size:40px">L</div></div>
-     <div class="profile-info">
-      <div class="info-box"><small>Full Name</small><strong id="accountName">—</strong></div>
-      <div class="info-box"><small>Email Address</small><strong id="accountEmail">—</strong></div>
-      <div class="info-box"><small>Phone Number</small><strong id="accountPhone">Not provided</strong></div>
-      <div class="info-box"><small>Account Role</small><strong>Lecturer</strong></div>
-      <div class="info-box"><small>Assigned Courses</small><strong id="accountCourses">0</strong></div>
-      <div class="info-box"><small>Institution</small><strong>CACOM Bible Explorer</strong></div>
-     </div>
-    </div>
-   </div>
-   <div class="notice">Your lecturer account and course assignments are managed by the CACOM administration. Contact the administrator if your course assignments or account details need correction.</div>
-  </section>
+  <div id="studentTable">
+   <div class="loading">Loading student records...</div>
+  </div>
  </div>
+</section>
+
+<section id="page-account" class="hidden">
+ <div class="panel">
+  <div class="panel-head"><h3>My Lecturer Account</h3></div>
+  <div class="profile-layout">
+   <div>
+    <div class="avatar" id="accountAvatar" style="width:130px;height:130px;font-size:40px">L</div>
+   </div>
+   <div class="profile-info">
+    <div class="info-box"><small>Full Name</small><strong id="accountName">—</strong></div>
+    <div class="info-box"><small>Email Address</small><strong id="accountEmail">—</strong></div>
+    <div class="info-box"><small>Phone Number</small><strong id="accountPhone">Not provided</strong></div>
+    <div class="info-box"><small>Account Role</small><strong>Lecturer</strong></div>
+    <div class="info-box"><small>Assigned Courses</small><strong id="accountCourses">0</strong></div>
+    <div class="info-box"><small>Institution</small><strong>CACOM Bible Explorer</strong></div>
+   </div>
+  </div>
+ </div>
+ <div class="notice">
+  Your lecturer account and course assignments are managed by CACOM administration.
+  Contact the administrator if your course assignments or account details need correction.
+ </div>
+</section>
+
+</div>
 </main>
 </div>
 
 <script>
 const SUPABASE_URL = "https://kkgerefmpmpufpuocvee.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-vzlyM_5-t8-KE2YKzJBEg_4ol5VQt8";
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser = null;
 let lecturerProfile = null;
 let assignedCourses = [];
 let enrolledStudents = [];
-let allStudentRows = [];
 let photoCache = {};
 
 const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-}[c]));
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[c]));
+}
 
 function initials(name){
- return String(name || "S").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase() || "S";
+ return String(name||"S").trim().split(/\s+/).slice(0,2)
+  .map(x=>x[0]||"").join("").toUpperCase()||"S";
 }
 
 function toggleMenu(){
@@ -276,26 +328,50 @@ function toggleMenu(){
  $("overlay").classList.toggle("show");
 }
 
-function showPage(page, button){
- document.querySelectorAll('[id^="page-"]').forEach(el=>el.classList.add("hidden"));
+function showPage(page){
+ document.querySelectorAll('[id^="page-"]').forEach(el=>{
+  el.classList.add("hidden");
+ });
+
  const target=$("page-"+page);
  if(target) target.classList.remove("hidden");
- document.querySelectorAll(".nav-btn").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
- const titles={dashboard:"Lecturer Dashboard",courses:"My Courses",students:"My Students",account:"My Account"};
+
+ document.querySelectorAll(".nav-btn").forEach(el=>{
+  el.classList.toggle("active",el.dataset.page===page);
+ });
+
+ const titles={
+  dashboard:"Lecturer Dashboard",
+  courses:"My Courses",
+  students:"My Students",
+  account:"My Account"
+ };
+
  $("pageTitle").textContent=titles[page]||"Lecturer Dashboard";
+
  $("sidebar").classList.remove("open");
  $("overlay").classList.remove("show");
+
  if(page==="students") renderStudents();
 }
 
 async function initialise(){
- $("todayDate").textContent=new Date().toLocaleDateString("en-NG",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+ $("todayDate").textContent=new Date().toLocaleDateString("en-NG",{
+  weekday:"short",
+  day:"numeric",
+  month:"short",
+  year:"numeric"
+ });
+
  const {data:{session},error}=await client.auth.getSession();
- if(error || !session){
+
+ if(error||!session){
   window.location.replace("index.html");
   return;
  }
+
  currentUser=session.user;
+
  await loadLecturerData();
 }
 
@@ -311,10 +387,12 @@ async function loadLecturerData(){
    .maybeSingle();
 
   if(profileError) throw profileError;
-  if(!profile || profile.role!=="lecturer"){
+
+  if(!profile||profile.role!=="lecturer"){
    showFatal("This account is not registered as a lecturer. Please contact the CACOM administrator.");
    return;
   }
+
   lecturerProfile=profile;
   updateProfileDisplay();
 
@@ -325,7 +403,9 @@ async function loadLecturerData(){
 
   if(assignmentError) throw assignmentError;
 
-  const courseIds=[...new Set((assignments||[]).map(x=>x.course_id).filter(Boolean))];
+  const courseIds=[...new Set(
+   (assignments||[]).map(x=>x.course_id).filter(Boolean)
+  )];
 
   if(!courseIds.length){
    assignedCourses=[];
@@ -342,6 +422,7 @@ async function loadLecturerData(){
    .in("id",courseIds);
 
   if(courseError) throw courseError;
+
   assignedCourses=courses||[];
 
   const {data:enrolments,error:enrolError}=await client
@@ -351,35 +432,51 @@ async function loadLecturerData(){
 
   if(enrolError) throw enrolError;
 
-  const studentIds=[...new Set((enrolments||[]).map(x=>x.student_id).filter(Boolean))];
+  const studentIds=[...new Set(
+   (enrolments||[]).map(x=>x.student_id).filter(Boolean)
+  )];
 
   let profiles=[];
+
   if(studentIds.length){
    const {data:studentProfiles,error:studentError}=await client
     .from("profiles")
     .select("id,full_name,email,phone,role")
     .in("id",studentIds)
     .eq("role","student");
+
    if(studentError) throw studentError;
+
    profiles=studentProfiles||[];
   }
 
   const profileMap=new Map(profiles.map(p=>[p.id,p]));
+
   enrolledStudents=(enrolments||[])
-   .map(e=>({...e,student:profileMap.get(e.student_id),course:assignedCourses.find(c=>c.id===e.course_id)}))
+   .map(e=>({
+    ...e,
+    student:profileMap.get(e.student_id),
+    course:assignedCourses.find(c=>c.id===e.course_id)
+   }))
    .filter(e=>e.student);
 
   updateDashboard();
   renderCourses();
   renderStudents();
+
  }catch(error){
   console.error("Lecturer dashboard error:",error);
-  showFatal("Unable to load lecturer information. Please refresh the page. Details: "+(error.message||"Database request failed"));
+
+  showFatal(
+   "Unable to load lecturer information. Please refresh the page. Details: "+
+   (error.message||"Database request failed")
+  );
  }
 }
 
 function updateProfileDisplay(){
  const name=lecturerProfile.full_name||"Lecturer";
+
  $("welcomeName").textContent=name.split(" ")[0];
  $("sideName").textContent=name;
  $("sideEmail").textContent=lecturerProfile.email||currentUser.email||"";
@@ -390,35 +487,75 @@ function updateProfileDisplay(){
 }
 
 function updateDashboard(){
- const active=enrolledStudents.filter(e=>!e.status || String(e.status).toLowerCase()==="active").length;
- const uniqueStudents=new Set(enrolledStudents.map(e=>e.student_id));
+ const active=enrolledStudents.filter(e=>
+  !e.status||String(e.status).toLowerCase()==="active"
+ ).length;
+
+ const uniqueStudents=new Set(
+  enrolledStudents.map(e=>e.student_id)
+ );
+
  $("statCourses").textContent=assignedCourses.length;
  $("statStudents").textContent=uniqueStudents.size;
  $("statActive").textContent=active;
  $("accountCourses").textContent=assignedCourses.length;
 
- const courseHtml=assignedCourses.length?assignedCourses.map(c=>courseCard(c)).join(""):'<div class="empty">No courses have been assigned to your account yet.</div>';
- $("dashboardCourses").innerHTML=courseHtml;
- $("allCourses").innerHTML=courseHtml;
+ const recent=[...new Map(
+  enrolledStudents.map(e=>[e.student_id,e])
+ ).values()].slice(0,6);
 
- const recent=[...new Map(enrolledStudents.map(e=>[e.student_id,e])).values()].slice(0,6);
- $("dashboardStudents").innerHTML=recent.length?studentTableHtml(recent,false):'<div class="empty">No students are currently enrolled in your assigned courses.</div>';
+ $("dashboardStudents").innerHTML=recent.length
+  ?studentTableHtml(recent,false)
+  :'<div class="empty">No students are currently enrolled in your assigned courses.</div>';
 
  const filter=$("courseFilter");
  const oldValue=filter.value;
- filter.innerHTML='<option value="">All my courses</option>'+assignedCourses.map(c=>`<option value="${esc(c.id)}">${esc(c.course_code)} — ${esc(c.title)}</option>`).join("");
- if(assignedCourses.some(c=>c.id===oldValue)) filter.value=oldValue;
+
+ filter.innerHTML='<option value="">All my courses</option>'+
+  assignedCourses.map(c=>
+   `<option value="${esc(c.id)}">${esc(c.course_code)} — ${esc(c.title)}</option>`
+  ).join("");
+
+ if(assignedCourses.some(c=>c.id===oldValue)){
+  filter.value=oldValue;
+ }
 }
 
-function courseCard(course){
- const count=enrolledStudents.filter(e=>e.course_id===course.id).length;
- return `<div class="course-card">
-  <span class="course-code">${esc(course.course_code||"COURSE")}</span>
-  <h4>${esc(course.title||"Untitled Course")}</h4>
-  <p>${esc(course.description||"Course assigned to your lecturer account.")}</p>
-  <p><strong>${count}</strong> enrolled student(s)</p>
-  <button class="btn secondary" onclick="openCourseStudents('${esc(course.id)}')">View Students →</button>
- </div>`;
+/* FIXED: This function was missing in the previous version. */
+function renderCourses(){
+ const dashboardContainer=$("dashboardCourses");
+ const allContainer=$("allCourses");
+
+ if(!assignedCourses||assignedCourses.length===0){
+  const empty='<div class="empty">No courses have been assigned to your lecturer account yet. Please contact the CACOM administrator.</div>';
+
+  if(dashboardContainer) dashboardContainer.innerHTML=empty;
+  if(allContainer) allContainer.innerHTML=empty;
+
+  return;
+ }
+
+ const html=assignedCourses.map(course=>{
+  const count=enrolledStudents.filter(
+   student=>student.course_id===course.id
+  ).length;
+
+  return `
+   <div class="course-card">
+    <span class="course-code">${esc(course.course_code||"COURSE")}</span>
+    <h4>${esc(course.title||"Untitled Course")}</h4>
+    <p>${esc(course.description||"Course assigned to your lecturer account.")}</p>
+    <p><strong>${count}</strong> enrolled student(s)</p>
+    <button class="btn secondary"
+     onclick="openCourseStudents('${esc(course.id)}')">
+     View Students →
+    </button>
+   </div>
+  `;
+ }).join("");
+
+ if(dashboardContainer) dashboardContainer.innerHTML=html;
+ if(allContainer) allContainer.innerHTML=html;
 }
 
 function openCourseStudents(courseId){
@@ -430,49 +567,115 @@ function openCourseStudents(courseId){
 function renderStudents(){
  const search=($("studentSearch")?.value||"").trim().toLowerCase();
  const courseId=$("courseFilter")?.value||"";
- let rows=enrolledStudents.filter(e=>{
+
+ const rows=enrolledStudents.filter(e=>{
   const p=e.student||{};
   const matchesCourse=!courseId||e.course_id===courseId;
-  const text=[p.full_name,p.email,p.phone,e.course?.course_code,e.course?.title].join(" ").toLowerCase();
+  const text=[
+   p.full_name,p.email,p.phone,
+   e.course?.course_code,e.course?.title
+  ].join(" ").toLowerCase();
+
   return matchesCourse&&text.includes(search);
  });
- const unique=[...new Map(rows.map(e=>[e.student_id,e])).values()];
- $("studentTable").innerHTML=unique.length?studentTableHtml(unique,true):'<div class="empty">No matching students were found.</div>';
+
+ const unique=[...new Map(
+  rows.map(e=>[e.student_id,e])
+ ).values()];
+
+ $("studentTable").innerHTML=unique.length
+  ?studentTableHtml(unique,true)
+  :'<div class="empty">No matching students were found.</div>';
+
+ unique.forEach(async e=>{
+  const photo=await getStudentPhoto(e.student_id);
+  if(!photo) return;
+
+  const avatar=$("avatar-"+e.student_id);
+
+  if(avatar){
+   avatar.innerHTML=`<img src="${esc(photo)}" alt="Student photograph" style="width:100%;height:100%;object-fit:cover">`;
+  }
+ });
 }
 
 function studentTableHtml(rows,showCourse){
- return `<div class="table-wrap"><table>
- <thead><tr><th>Student</th><th>Phone</th><th>Email</th>${showCourse?'<th>Course</th>':''}<th>Enrolment</th><th>Action</th></tr></thead>
- <tbody>${rows.map(e=>{
+ return `
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+  <th>Student</th>
+  <th>Phone</th>
+  <th>Email</th>
+  ${showCourse?"<th>Course</th>":""}
+  <th>Enrolment</th>
+  <th>Action</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${rows.map(e=>{
   const p=e.student||{};
   const name=p.full_name||"Student";
-  return `<tr>
-   <td><div class="student-cell"><div class="avatar" id="avatar-${esc(p.id)}">${esc(initials(name))}</div><strong>${esc(name)}</strong></div></td>
-   <td>${esc(p.phone||"—")}</td>
-   <td>${esc(p.email||"—")}</td>
-   ${showCourse?`<td>${esc(e.course?.course_code||"—")}</td>`:""}
-   <td><span class="status">${esc(e.status||"Enrolled")}</span></td>
-   <td><button class="btn secondary" onclick="viewStudent('${esc(p.id)}')">View Profile</button></td>
-  </tr>`;
- }).join("")}</tbody></table></div>`;
+
+  return `
+   <tr>
+    <td>
+     <div class="student-cell">
+      <div class="avatar" id="avatar-${esc(p.id)}">${esc(initials(name))}</div>
+      <strong>${esc(name)}</strong>
+     </div>
+    </td>
+    <td>${esc(p.phone||"—")}</td>
+    <td>${esc(p.email||"—")}</td>
+    ${showCourse?`<td>${esc(e.course?.course_code||"—")}</td>`:""}
+    <td><span class="status">${esc(e.status||"Enrolled")}</span></td>
+    <td><button class="btn secondary" onclick="viewStudent('${esc(p.id)}')">View Profile</button></td>
+   </tr>
+  `;
+ }).join("")}
+ </tbody>
+ </table>
+ </div>`;
 }
 
 async function getStudentPhoto(studentId){
- if(photoCache[studentId]!==undefined) return photoCache[studentId];
+ if(photoCache[studentId]!==undefined){
+  return photoCache[studentId];
+ }
+
  try{
-  const {data:files,error}=await client.storage.from("cacom-profile-photos").list(String(studentId),{
-   limit:50,sortBy:{column:"created_at",order:"desc"}
-  });
+  const {data:files,error}=await client
+   .storage
+   .from("cacom-profile-photos")
+   .list(String(studentId),{
+    limit:50,
+    sortBy:{column:"created_at",order:"desc"}
+   });
+
   if(error) throw error;
+
   const images=(files||[])
    .filter(f=>f.name&&/\.(jpe?g|png|webp)$/i.test(f.name))
    .sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  if(!images.length){photoCache[studentId]="";return "";}
+
+  if(!images.length){
+   photoCache[studentId]="";
+   return "";
+  }
+
   const path=String(studentId)+"/"+images[0].name;
-  const {data,error:signError}=await client.storage.from("cacom-profile-photos").createSignedUrl(path,3600);
+
+  const {data,error:signError}=await client
+   .storage
+   .from("cacom-profile-photos")
+   .createSignedUrl(path,3600);
+
   if(signError) throw signError;
+
   photoCache[studentId]=data?.signedUrl||"";
   return photoCache[studentId];
+
  }catch(error){
   console.warn("Could not load student photo:",studentId,error);
   photoCache[studentId]="";
@@ -483,9 +686,17 @@ async function getStudentPhoto(studentId){
 async function viewStudent(studentId){
  const enrolments=enrolledStudents.filter(e=>e.student_id===studentId);
  const student=enrolments[0]?.student;
+
  if(!student) return;
- const courseNames=[...new Set(enrolments.map(e=>e.course?.course_code+" — "+e.course?.title).filter(Boolean))];
+
+ const courseNames=[...new Set(
+  enrolments.map(e=>
+   e.course?.course_code+" — "+e.course?.title
+  ).filter(Boolean)
+ )];
+
  const photo=await getStudentPhoto(studentId);
+
  const image=photo
   ?`<img class="profile-photo" src="${esc(photo)}" alt="Student photograph">`
   :`<div class="avatar" style="width:130px;height:130px;border-radius:14px;font-size:40px">${esc(initials(student.full_name))}</div>`;
@@ -496,8 +707,14 @@ async function viewStudent(studentId){
  const modal=document.createElement("div");
  modal.id="studentProfileModal";
  modal.style.cssText="position:fixed;inset:0;background:#0008;z-index:100;display:flex;align-items:center;justify-content:center;padding:15px";
- modal.innerHTML=`<div style="background:white;width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:22px">
-  <div class="panel-head"><h3>Student Profile</h3><button class="btn secondary" onclick="document.getElementById('studentProfileModal').remove()">✕ Close</button></div>
+
+ modal.innerHTML=`
+ <div style="background:white;width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:22px">
+  <div class="panel-head">
+   <h3>Student Profile</h3>
+   <button class="btn secondary" onclick="document.getElementById('studentProfileModal').remove()">✕ Close</button>
+  </div>
+
   <div class="profile-layout">
    <div>${image}</div>
    <div class="profile-info">
@@ -507,61 +724,150 @@ async function viewStudent(studentId){
     <div class="info-box"><small>Role</small><strong>Student</strong></div>
    </div>
   </div>
-  <div class="info-box" style="margin-top:15px"><small>Assigned Course Enrolments</small><strong>${courseNames.map(esc).join("<br>")||"No course information"}</strong></div>
+
+  <div class="info-box" style="margin-top:15px">
+   <small>Assigned Course Enrolments</small>
+   <strong>${courseNames.map(esc).join("<br>")||"No course information"}</strong>
+  </div>
  </div>`;
+
  document.body.appendChild(modal);
- modal.addEventListener("click",e=>{if(e.target===modal)modal.remove()});
+
+ modal.addEventListener("click",e=>{
+  if(e.target===modal) modal.remove();
+ });
+}
+
+function getFilteredUniqueStudents(){
+ const search=($("studentSearch")?.value||"").trim().toLowerCase();
+ const courseId=$("courseFilter")?.value||"";
+
+ const filtered=enrolledStudents.filter(e=>{
+  const p=e.student||{};
+  const matchesCourse=!courseId||e.course_id===courseId;
+  const text=[
+   p.full_name,p.email,p.phone,
+   e.course?.course_code,e.course?.title
+  ].join(" ").toLowerCase();
+
+  return matchesCourse&&text.includes(search);
+ });
+
+ return [...new Map(filtered.map(e=>[e.student_id,e])).values()];
 }
 
 function exportStudents(){
- const search=($("studentSearch")?.value||"").trim().toLowerCase();
- const courseId=$("courseFilter")?.value||"";
- const rows=[...new Map(enrolledStudents.filter(e=>{
-  const p=e.student||{};
-  const matchesCourse=!courseId||e.course_id===courseId;
-  return matchesCourse&&[p.full_name,p.email,p.phone,e.course?.course_code,e.course?.title].join(" ").toLowerCase().includes(search);
- }).map(e=>[e.student_id,e])).values()];
- if(!rows.length){alert("There are no student records to export.");return;}
- const data=[["Student Name","Phone","Email","Course Code","Course Title","Enrolment Status"]];
- rows.forEach(e=>data.push([e.student.full_name||"",e.student.phone||"",e.student.email||"",e.course?.course_code||"",e.course?.title||"",e.status||""]));
- const csv=data.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+ const rows=getFilteredUniqueStudents();
+
+ if(!rows.length){
+  alert("There are no student records to export.");
+  return;
+ }
+
+ const data=[
+  ["Student Name","Phone","Email","Course Code","Course Title","Enrolment Status"]
+ ];
+
+ rows.forEach(e=>{
+  data.push([
+   e.student.full_name||"",
+   e.student.phone||"",
+   e.student.email||"",
+   e.course?.course_code||"",
+   e.course?.title||"",
+   e.status||""
+  ]);
+ });
+
+ const csv=data.map(row=>
+  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+ ).join("\r\n");
+
+ const blob=new Blob(["\uFEFF"+csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download="CACOM-lecturer-students.csv";a.click();
+
+ a.href=url;
+ a.download="CACOM-lecturer-students.csv";
+ a.click();
+
  URL.revokeObjectURL(url);
 }
 
 function printStudents(){
- const search=($("studentSearch")?.value||"").trim().toLowerCase();
- const courseId=$("courseFilter")?.value||"";
- const rows=[...new Map(enrolledStudents.filter(e=>{
-  const p=e.student||{};
-  return (!courseId||e.course_id===courseId)&&[p.full_name,p.email,p.phone,e.course?.course_code,e.course?.title].join(" ").toLowerCase().includes(search);
- }).map(e=>[e.student_id,e])).values()];
- if(!rows.length){alert("There are no student records to print.");return;}
- const content=`<!DOCTYPE html><html><head><title>CACOM Student List</title><style>
- body{font-family:Arial;padding:30px;color:#222}h2{text-align:center;color:#542080}
- p{text-align:center;font-size:12px}table{width:100%;border-collapse:collapse;margin-top:25px}
+ const rows=getFilteredUniqueStudents();
+
+ if(!rows.length){
+  alert("There are no student records to print.");
+  return;
+ }
+
+ const content=`
+ <!DOCTYPE html>
+ <html>
+ <head>
+ <title>CACOM Student List</title>
+ <style>
+ body{font-family:Arial;padding:30px;color:#222}
+ h2{text-align:center;color:#542080}
+ p{text-align:center;font-size:12px}
+ table{width:100%;border-collapse:collapse;margin-top:25px}
  th,td{border:1px solid #bbb;padding:10px;text-align:left;font-size:11px}
- th{background:#f0e8f6}footer{margin-top:25px;font-size:11px}
- </style></head><body><h2>CACOM BIBLE EXPLORER</h2>
+ th{background:#f0e8f6}
+ footer{margin-top:25px;font-size:11px}
+ </style>
+ </head>
+ <body>
+ <h2>CACOM BIBLE EXPLORER</h2>
  <p>BIBLE THEOLOGY SEMINARY (STUDY CENTER)<br>LECTURER STUDENT LIST</p>
  <p>Lecturer: ${esc(lecturerProfile.full_name)}</p>
- <table><thead><tr><th>S/N</th><th>Student Name</th><th>Phone</th><th>Email</th><th>Course</th></tr></thead>
- <tbody>${rows.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.student.full_name)}</td><td>${esc(e.student.phone||"—")}</td><td>${esc(e.student.email||"—")}</td><td>${esc(e.course?.course_code||"")}</td></tr>`).join("")}</tbody></table>
- <footer>Printed from CACOM Lecturer Portal</footer></body></html>`;
+ <table>
+ <thead>
+ <tr><th>S/N</th><th>Student Name</th><th>Phone</th><th>Email</th><th>Course</th></tr>
+ </thead>
+ <tbody>
+ ${rows.map((e,i)=>`
+ <tr>
+  <td>${i+1}</td>
+  <td>${esc(e.student.full_name)}</td>
+  <td>${esc(e.student.phone||"—")}</td>
+  <td>${esc(e.student.email||"—")}</td>
+  <td>${esc(e.course?.course_code||"")}</td>
+ </tr>`).join("")}
+ </tbody>
+ </table>
+ <footer>Printed from CACOM Lecturer Portal</footer>
+ </body>
+ </html>`;
+
  const win=window.open("","_blank");
- if(!win){alert("Please allow pop-ups to print the student list.");return;}
- win.document.write(content);win.document.close();win.focus();win.print();
+
+ if(!win){
+  alert("Please allow pop-ups to print the student list.");
+  return;
+ }
+
+ win.document.write(content);
+ win.document.close();
+ win.focus();
+ win.print();
 }
 
 function showFatal(message){
- document.querySelector(".content").innerHTML=`<div class="panel"><h3>Lecturer Dashboard</h3><div class="error">${esc(message)}</div><button class="btn" onclick="location.reload()">Try Again</button></div>`;
+ document.querySelector(".content").innerHTML=`
+ <div class="panel">
+  <h3>Lecturer Dashboard</h3>
+  <div class="error">${esc(message)}</div>
+  <button class="btn" onclick="location.reload()">Try Again</button>
+ </div>`;
 }
 
 async function signOut(){
  if(!confirm("Are you sure you want to sign out?")) return;
+
  await client.auth.signOut();
  window.location.replace("index.html");
 }
