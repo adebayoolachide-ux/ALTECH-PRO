@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecturer Dashboard | CACOM Bible Explorer</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--purple:#542080;--dark:#351052;--light:#f3eafa;--gold:#d5ad55;--bg:#f7f5fa;--white:#fff;--text:#292333;--muted:#777181;--border:#e8e2ed;--green:#16834b;--red:#c43d4c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:255px;background:var(--dark);color:white;padding:22px 15px;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
+.brand{padding:8px 10px 24px;border-bottom:1px solid #ffffff25}.brand h2{font-size:17px;line-height:1.4;margin:0}.brand p{font-size:10px;letter-spacing:1.3px;color:#d9c9e8;margin:5px 0 0}
+.menu-label{font-size:10px;color:#cbb6dd;letter-spacing:1.5px;margin:25px 10px 10px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;color:#eee5f5;background:transparent;padding:12px;border-radius:9px;text-align:left;margin:3px 0;font-size:13px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff20;color:#fff}.nav-btn.active{border-left:3px solid var(--gold)}.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;padding:15px 8px;border-top:1px solid #ffffff25}.sidebar-user{font-size:12px;color:#eee;line-height:1.6;overflow-wrap:anywhere}
+.logout{margin-top:12px;width:100%;border:1px solid #ffffff55;background:transparent;color:white;padding:10px;border-radius:8px}
+.main{margin-left:255px;min-height:100vh}.topbar{background:white;border-bottom:1px solid var(--border);padding:16px 25px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:10}
+.topbar h1{font-size:19px;color:var(--dark);margin:0}.topbar small{color:var(--muted)}.mobile-menu{display:none;border:0;background:var(--light);color:var(--purple);padding:9px 12px;border-radius:8px}
+.content{padding:25px;max-width:1500px;margin:auto}.welcome{background:linear-gradient(120deg,var(--dark),#7542a0);color:white;padding:25px;border-radius:15px;margin-bottom:22px}
+.welcome h2{margin:0 0 8px;font-size:22px}.welcome p{margin:0;color:#e7d9f2;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;min-height:112px}
+.stat .symbol{font-size:22px}.stat strong{display:block;font-size:27px;color:var(--dark);margin:8px 0 3px}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.panel h3{font-size:16px;color:var(--dark);margin:0}.muted{color:var(--muted);font-size:12px}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.course-card{border:1px solid var(--border);border-radius:11px;padding:17px;background:#fff}
+.course-code{font-size:11px;font-weight:bold;color:var(--purple);background:var(--light);padding:6px 9px;border-radius:6px;display:inline-block}
+.course-card h4{font-size:15px;margin:13px 0 7px}.course-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.btn{border:0;background:var(--purple);color:white;padding:10px 14px;border-radius:7px;font-size:12px}.btn:hover{background:var(--dark)}
+.btn.secondary{background:var(--light);color:var(--purple)}.btn.outline{background:white;color:var(--purple);border:1px solid var(--purple)}.btn.danger{background:#fff0f1;color:#a72d3b}.btn:disabled{opacity:.5;cursor:not-allowed}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.search,.filter,.field{border:1px solid var(--border);padding:10px 12px;border-radius:7px;background:white;min-width:180px;color:var(--text);font-size:12px}
+textarea.field{width:100%;min-height:85px;resize:vertical}.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
+th{background:#faf8fc;color:var(--dark);font-weight:700}td{color:#40394a}
+.student-cell{display:flex;align-items:center;gap:10px;min-width:180px}.avatar{width:39px;height:39px;flex:0 0 39px;border-radius:50%;object-fit:cover;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--purple);font-weight:bold;overflow:hidden}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8f7ee;color:var(--green);font-size:10px}
+.status.pending{background:#fff5dc;color:#8a6200}.status.draft{background:#eee;color:#555}.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}
+.loading{text-align:center;padding:35px;color:var(--muted)}.profile-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:start}
+.profile-photo{width:145px;height:145px;object-fit:cover;border-radius:14px;background:var(--light)}.profile-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info-box{background:#faf8fc;border:1px solid var(--border);border-radius:8px;padding:12px}.info-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.info-box strong{font-size:13px;overflow-wrap:anywhere}
+.notice{padding:12px 14px;border-radius:8px;background:var(--light);color:var(--dark);font-size:12px;line-height:1.6;margin-bottom:15px}
+.hidden{display:none!important}.error{background:#fff0f1;color:#a72d3b;padding:12px;border-radius:8px;font-size:12px;margin:10px 0}
+.success{background:#e8f7ee;color:#126c3d;padding:12px;border-radius:8px;font-size:12px;margin:10px 0}
+.mobile-overlay{display:none}.answer-box{border:1px solid var(--border);border-radius:9px;padding:15px;margin:12px 0;background:#fff}
+.answer-box h4{color:var(--dark);font-size:13px;margin:0 0 10px}.answer-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;background:#faf8fc;padding:12px;border-radius:7px}
+.mark-form{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:end;margin-top:12px}
+.mark-form label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}
+.modal-backdrop{position:fixed;inset:0;background:#0008;z-index:100;display:flex;align-items:center;justify-content:center;padding:15px}
+.modal-card{background:white;width:min(850px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:22px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.settings-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.settings-field input{width:100%;min-width:0}
+.settings-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s;width:270px}.sidebar.open{transform:translateX(0)}
+.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:15}.main{margin-left:0}.mobile-menu{display:block}
+.topbar{padding:13px 15px}.topbar h1{font-size:16px}.content{padding:15px}.welcome{padding:20px}.welcome h2{font-size:19px}
+.stats{gap:9px}.stat{padding:13px;min-height:100px}.stat strong{font-size:23px}.course-grid{grid-template-columns:1fr}
+.profile-layout{grid-template-columns:1fr}.profile-info{grid-template-columns:1fr}.panel{padding:14px}
+.search,.filter{width:100%;min-width:0}.toolbar{width:100%}.mark-form{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><h2>CACOM BIBLE EXPLORER</h2><p>LECTURER PORTAL</p></div>
+<div class="menu-label">LECTURER WORKSPACE</div>
+<button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')"><span class="nav-icon">▦</span>Dashboard</button>
+<button class="nav-btn" data-page="courses" onclick="showPage('courses')"><span class="nav-icon">📚</span>My Courses</button>
+<button class="nav-btn" data-page="students" onclick="showPage('students')"><span class="nav-icon">👨‍🎓</span>My Students</button>
+<div class="menu-label">ACADEMIC WORK</div>
+<button class="nav-btn" data-page="assessments" onclick="showPage('assessments')"><span class="nav-icon">📝</span>Course Assessments</button>
+<button class="nav-btn" data-page="exams" onclick="showPage('exams')"><span class="nav-icon">📋</span>Examinations</button>
+<button class="nav-btn" data-page="marking" onclick="showPage('marking')"><span class="nav-icon">✍️</span>Theory Marking</button>
+<button class="nav-btn" data-page="media" onclick="showPage('media')"><span class="nav-icon">🎥</span>Exam Media & Recordings</button>
+<button class="nav-btn" data-page="examresults" onclick="showPage('examresults')"><span class="nav-icon">📊</span>Exam Results</button>
+<button class="nav-btn" data-page="results" onclick="showPage('results')"><span class="nav-icon">🎓</span>Course Results</button>
+<div class="menu-label">ACCOUNT</div>
+<button class="nav-btn" data-page="account" onclick="showPage('account')"><span class="nav-icon">👤</span>My Account</button>
+<button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙️</span>Settings</button>
+<div class="sidebar-bottom"><div class="sidebar-user"><strong id="sideName">Lecturer</strong><br><span id="sideEmail">Loading account...</span></div>
+<button class="logout" onclick="signOut()">↪ Sign Out</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" onclick="toggleMenu()">☰</button><div><h1 id="pageTitle">Lecturer Dashboard</h1><small>CACOM Bible Explorer Interdenominational Institute</small></div></div><div class="muted" id="todayDate"></div></header>
+<div class="content">
+<section id="page-dashboard">
+<div class="welcome"><h2>Welcome, <span id="welcomeName">Lecturer</span> 👋</h2><p>Manage your assigned courses, students, assessments and examinations.</p></div>
+<div class="stats">
+<div class="stat"><div class="symbol">📚</div><strong id="statCourses">0</strong><span>Assigned Courses</span></div>
+<div class="stat"><div class="symbol">👨‍🎓</div><strong id="statStudents">0</strong><span>Enrolled Students</span></div>
+<div class="stat"><div class="symbol">🟢</div><strong id="statActive">0</strong><span>Active Enrolments</span></div>
+<div class="stat"><div class="symbol">📋</div><strong id="statPending">0</strong><span>Pending Theory Answers</span></div>
+</div>
+<div class="panel"><div class="panel-head"><h3>My Assigned Courses</h3><button class="btn secondary" onclick="showPage('courses')">View All Courses →</button></div><div id="dashboardCourses" class="course-grid"><div class="loading">Loading your courses...</div></div></div>
+<div class="panel"><div class="panel-head"><h3>Recently Loaded Students</h3><button class="btn secondary" onclick="showPage('students')">View Students →</button></div><div id="dashboardStudents"><div class="loading">Loading students...</div></div></div>
+<div class="panel"><div class="panel-head"><h3>Academic Work Shortcuts</h3></div><div class="toolbar"><button class="btn" onclick="showPage('assessments')">Course Assessments</button><button class="btn" onclick="showPage('exams')">Examinations</button><button class="btn" onclick="showPage('marking')">Mark Theory Answers</button><button class="btn" onclick="showPage('examresults')">Exam Results</button></div></div>
+</section>
+<section id="page-courses" class="hidden"><div class="panel"><div class="panel-head"><div><h3>My Assigned Courses</h3><p class="muted">Courses assigned to your lecturer account.</p></div><button class="btn outline" onclick="loadLecturerData()">↻ Refresh</button></div><div id="allCourses" class="course-grid"><div class="loading">Loading courses...</div></div></div></section>
+<section id="page-students" class="hidden"><div class="panel"><div class="panel-head"><div><h3>My Students</h3><p class="muted">Students enrolled in courses assigned to you.</p></div><div class="toolbar"><button class="btn outline" onclick="printStudents()">🖨 Print</button><button class="btn secondary" onclick="exportStudents()">↓ Export CSV</button><button class="btn outline" onclick="loadLecturerData()">↻ Refresh</button></div></div>
+<div class="toolbar" style="margin-bottom:15px"><input class="search" id="studentSearch" placeholder="Search student name, email or phone..." oninput="renderStudents()"><select class="filter" id="courseFilter" onchange="renderStudents()"><option value="">All my courses</option></select></div><div id="studentCount" class="muted"></div><div id="studentTable"><div class="loading">Loading student records...</div></div></div></section>
+<section id="page-assessments" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Course Assessments</h3><p class="muted">View assessment scores recorded for students in your assigned courses.</p></div><button class="btn outline" onclick="loadAssessments()">↻ Refresh</button></div>
+<div class="notice">Assessment records are currently read-only for lecturers under the database permissions. You can review scores and remarks here; administrators manage assessment creation and editing.</div>
+<div class="toolbar" style="margin-bottom:15px"><select id="assessmentCourse" class="filter" onchange="renderAssessments()"><option value="">All courses</option></select><input id="assessmentSearch" class="search" placeholder="Search student..." oninput="renderAssessments()"></div><div id="assessmentTable"><div class="loading">Loading assessments...</div></div></div></section>
+<section id="page-exams" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Examinations & Submissions</h3><p class="muted">Examinations created for your assigned courses and student attempts.</p></div><button class="btn outline" onclick="loadExams()">↻ Refresh</button></div><div id="examList"><div class="loading">Loading examinations...</div></div></div>
+<div class="panel"><div class="panel-head"><h3>Submitted Examination Attempts</h3></div><div class="toolbar" style="margin-bottom:15px"><select id="attemptExamFilter" class="filter" onchange="renderAttempts()"><option value="">All examinations</option></select><select id="attemptStatusFilter" class="filter" onchange="renderAttempts()"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="in_progress">In progress</option></select></div><div id="attemptTable"><div class="loading">Loading attempts...</div></div></div></section>
+<section id="page-marking" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Theory Answer Marking</h3><p class="muted">Review submitted theory answers and award marks.</p></div><button class="btn outline" onclick="loadTheoryAnswers()">↻ Refresh</button></div><div class="notice">Only submitted attempts can be marked. Listen to the student voice answer in each question card, then enter marks and feedback. Marks are checked against each question's maximum marks and saved using the existing cacom_save_theory_mark function.</div><div id="theoryList"><div class="loading">Loading theory answers...</div></div></div></section>
+<section id="page-media" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Examination Videos & Theory Audio</h3><p class="muted">View recordings from submitted examinations in your assigned courses.</p></div><button class="btn outline" onclick="loadExamMedia()">↻ Refresh Recordings</button></div><div class="notice">Recordings are available only when the student device successfully uploaded them and your lecturer account has permission to read the private recording bucket.</div><div id="examMediaMessage" class="muted" aria-live="polite">Open this section to load recordings.</div><div id="examMediaList"><div class="loading">Recordings have not been loaded.</div></div></div></section>
+<section id="page-examresults" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Examination Results</h3><p class="muted">Objective and theory scores from submitted attempts.</p></div><button class="btn outline" onclick="loadExamResults()">↻ Refresh</button></div><div class="toolbar" style="margin-bottom:15px"><select id="resultExamFilter" class="filter" onchange="renderExamResults()"><option value="">All examinations</option></select></div><div id="examResultsTable"><div class="loading">Loading examination results...</div></div></div></section>
+<section id="page-results" class="hidden"><div class="panel"><div class="panel-head"><div><h3>Course Results</h3><p class="muted">Assessment results available for your assigned courses.</p></div><button class="btn outline" onclick="loadAssessments()">↻ Refresh</button></div><div class="notice">Final report cards are created, approved and published by CACOM administrators. This section displays the course assessment results accessible to your lecturer account.</div><div id="courseResultsTable"><div class="loading">Loading course results...</div></div></div></section>
+<section id="page-account" class="hidden"><div class="panel"><div class="panel-head"><h3>My Lecturer Account</h3><button class="btn outline" onclick="refreshAccount()">↻ Refresh</button></div><div class="profile-layout"><div><div class="avatar" id="accountAvatar" style="width:130px;height:130px;font-size:40px">L</div></div><div class="profile-info">
+<div class="info-box"><small>Full Name</small><strong id="accountName">—</strong></div><div class="info-box"><small>Email Address</small><strong id="accountEmail">—</strong></div><div class="info-box"><small>Phone Number</small><strong id="accountPhone">Not provided</strong></div><div class="info-box"><small>Account Role</small><strong>Lecturer</strong></div><div class="info-box"><small>Assigned Courses</small><strong id="accountCourses">0</strong></div><div class="info-box"><small>Institution</small><strong>CACOM Bible Explorer</strong></div></div></div></div></section>
+<section id="page-settings" class="hidden">
+<div class="panel"><div class="panel-head"><div><h3>Profile Settings</h3><p class="muted">Update the personal information attached to your lecturer account.</p></div></div>
+<div class="notice">Your email address and lecturer role are managed by the authentication and administration system. You can update your name and phone number here if your account permissions allow it.</div>
+<div id="profileMessage"></div>
+<div class="settings-grid">
+<div class="settings-field"><label for="settingName">Full Name</label><input class="field" id="settingName" type="text" maxlength="120" placeholder="Your full name"></div>
+<div class="settings-field"><label for="settingPhone">Phone Number</label><input class="field" id="settingPhone" type="tel" maxlength="30" placeholder="Your phone number"></div>
+<div class="settings-field"><label>Email Address</label><input class="field" id="settingEmail" type="email" readonly></div>
+<div class="settings-field"><label>Account Role</label><input class="field" value="Lecturer" readonly></div>
+</div>
+<div class="settings-actions"><button class="btn" id="saveProfileBtn" onclick="saveProfileSettings()">Save Profile Changes</button><button class="btn secondary" onclick="loadSettings()">Reset Changes</button></div>
+</div>
+<div class="panel"><div class="panel-head"><div><h3>Change Password</h3><p class="muted">Choose a secure password for your lecturer account.</p></div></div>
+<div class="notice">Your new password must contain at least 8 characters. You will remain signed in after a successful password update.</div>
+<div id="passwordMessage"></div>
+<div class="settings-grid">
+<div class="settings-field"><label for="newPassword">New Password</label><input class="field" id="newPassword" type="password" autocomplete="new-password" placeholder="Enter new password"></div>
+<div class="settings-field"><label for="confirmPassword">Confirm New Password</label><input class="field" id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm new password"></div>
+</div>
+<div class="settings-actions"><button class="btn" id="changePasswordBtn" onclick="changePassword()">Update Password</button></div>
+</div>
+<div class="panel"><div class="panel-head"><div><h3>Session & Security</h3><p class="muted">Manage your current login session.</p></div></div>
+<div class="info-box"><small>Signed-in email</small><strong id="settingsSessionEmail">—</strong></div>
+<div class="settings-actions"><button class="btn outline" onclick="refreshAccount()">Refresh Account</button><button class="btn danger" onclick="signOut()">Sign Out</button></div>
+</div>
+</section>
+</div></main></div>
+<script>
+const SUPABASE_URL="https://kkgerefmpmpufpuocvee.supabase.co";
+const SUPABASE_KEY="sb_publishable_-vzlyM_5-t8-KE2YKzJBEg_4ol5VQt8";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const EXAM_RECORDINGS_BUCKET="cacom-exam-recordings";
+let currentUser=null,lecturerProfile=null,assignedCourses=[],enrolledStudents=[],photoCache={};
+let assessmentRows=[],exams=[],attempts=[],theoryRows=[],examResultRows=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function initials(n){return String(n||"S").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"S";}
+function toggleMenu(){$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show");}
+function showPage(page){
+ document.querySelectorAll('[id^="page-"]').forEach(e=>e.classList.add("hidden"));
+ const target=$("page-"+page);if(target)target.classList.remove("hidden");
+ document.querySelectorAll(".nav-btn").forEach(e=>e.classList.toggle("active",e.dataset.page===page));
+ const titles={dashboard:"Lecturer Dashboard",courses:"My Courses",students:"My Students",account:"My Account",settings:"Settings",assessments:"Course Assessments",exams:"Examinations",marking:"Theory Marking",media:"Exam Media & Recordings",examresults:"Examination Results",results:"Course Results"};
+ $("pageTitle").textContent=titles[page]||"Lecturer Dashboard";
+ $("sidebar").classList.remove("open");$("overlay").classList.remove("show");
+ if(page==="students")renderStudents();
+ if(page==="assessments"||page==="results")loadAssessments();
+ if(page==="exams")loadExams();
+ if(page==="marking")loadTheoryAnswers();
+ if(page==="media")loadExamMedia();
+ if(page==="examresults")loadExamResults();
+ if(page==="settings")loadSettings();
+}
+async function initialise(){
+ $("todayDate").textContent=new Date().toLocaleDateString("en-NG",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+ const {data:{session},error}=await client.auth.getSession();
+ if(error||!session){window.location.replace("index.html");return;}
+ currentUser=session.user;await loadLecturerData();
+}
+async function loadLecturerData(){
+ if(!currentUser)return;
+ $("dashboardCourses").innerHTML='<div class="loading">Loading your courses...</div>';
+ $("allCourses").innerHTML='<div class="loading">Loading your courses...</div>';
+ $("studentTable").innerHTML='<div class="loading">Loading student records...</div>';
+ try{
+ const {data:profile,error:pe}=await client.from("profiles").select("id,full_name,email,phone,role").eq("id",currentUser.id).maybeSingle();
+ if(pe)throw pe;if(!profile||profile.role!=="lecturer"){showFatal("This account is not registered as a lecturer. Please contact the CACOM administrator.");return;}
+ lecturerProfile=profile;updateProfileDisplay();
+ const {data:assignments,error:ae}=await client.from("course_staff").select("staff_id,course_id").eq("staff_id",currentUser.id);
+ if(ae)throw ae;
+ const ids=[...new Set((assignments||[]).map(x=>x.course_id).filter(Boolean))];
+ if(!ids.length){
+ assignedCourses=[];enrolledStudents=[];assessmentRows=[];exams=[];attempts=[];
+ updateDashboard();renderCourses();renderStudents();return;
+ }
+ const {data:courses,error:ce}=await client.from("courses").select("id,course_code,title,description,is_published").in("id",ids);
+ if(ce)throw ce;assignedCourses=courses||[];
+ const {data:enrolments,error:ee}=await client.from("enrollments").select("id,student_id,course_id,status,enrolled_at").in("course_id",ids).order("enrolled_at",{ascending:false});
+ if(ee)throw ee;
+ const studentIds=[...new Set((enrolments||[]).map(x=>x.student_id).filter(Boolean))];
+ let profiles=[];
+ if(studentIds.length){
+ const {data:sp,error:se}=await client.from("profiles").select("id,full_name,email,phone,role").in("id",studentIds).eq("role","student");
+ if(se)throw se;profiles=sp||[];
+ }
+ const pm=new Map(profiles.map(p=>[p.id,p]));
+ enrolledStudents=(enrolments||[]).map(e=>({...e,student:pm.get(e.student_id),course:assignedCourses.find(c=>c.id===e.course_id)})).filter(e=>e.student);
+ updateDashboard();renderCourses();renderStudents();
+ }catch(error){console.error(error);showFatal("Unable to load lecturer information: "+(error.message||"Database request failed"));}
+}
+function updateProfileDisplay(){
+ const n=lecturerProfile.full_name||"Lecturer";
+ $("welcomeName").textContent=n.split(" ")[0];$("sideName").textContent=n;$("sideEmail").textContent=lecturerProfile.email||currentUser.email||"";
+ $("accountName").textContent=n;$("accountEmail").textContent=lecturerProfile.email||currentUser.email||"Not provided";$("accountPhone").textContent=lecturerProfile.phone||"Not provided";$("accountAvatar").textContent=initials(n);
+ $("accountCourses").textContent=assignedCourses.length;
+}
+function updateDashboard(){
+ const active=enrolledStudents.filter(e=>!e.status||String(e.status).toLowerCase()==="active").length;
+ $("statCourses").textContent=assignedCourses.length;
+ $("statStudents").textContent=new Set(enrolledStudents.map(e=>e.student_id)).size;
+ $("statActive").textContent=active;
+ const recent=[...new Map(enrolledStudents.map(e=>[e.student_id,e])).values()].slice(0,6);
+ $("dashboardStudents").innerHTML=recent.length?studentTableHtml(recent,false):'<div class="empty">No students are currently enrolled in your assigned courses.</div>';
+ const f=$("courseFilter"),old=f.value;
+ f.innerHTML='<option value="">All my courses</option>'+assignedCourses.map(c=>`<option value="${esc(c.id)}">${esc(c.course_code)} — ${esc(c.title)}</option>`).join("");
+ if(assignedCourses.some(c=>c.id===old))f.value=old;
+}
+function renderCourses(){
+ const empty='<div class="empty">No courses have been assigned to your lecturer account yet. Please contact the CACOM administrator.</div>';
+ if(!assignedCourses.length){$("dashboardCourses").innerHTML=empty;$("allCourses").innerHTML=empty;return;}
+ const html=assignedCourses.map(c=>`<div class="course-card"><span class="course-code">${esc(c.course_code||"COURSE")}</span><h4>${esc(c.title||"Untitled Course")}</h4><p>${esc(c.description||"Course assigned to your lecturer account.")}</p><p><strong>${enrolledStudents.filter(s=>s.course_id===c.id).length}</strong> enrolled student(s)</p><button class="btn secondary" onclick="openCourseStudents('${esc(c.id)}')">View Students →</button></div>`).join("");
+ $("dashboardCourses").innerHTML=html;$("allCourses").innerHTML=html;
+}
+function openCourseStudents(id){showPage("students");$("courseFilter").value=id;renderStudents();}
+function getFilteredUniqueStudents(){
+ const search=($("studentSearch")?.value||"").trim().toLowerCase(),courseId=$("courseFilter")?.value||"";
+ const f=enrolledStudents.filter(e=>{
+ const p=e.student||{},t=[p.full_name,p.email,p.phone,e.course?.course_code,e.course?.title,e.status].join(" ").toLowerCase();
+ return(!courseId||e.course_id===courseId)&&t.includes(search);
+ });
+ return [...new Map(f.map(e=>[e.student_id,e])).values()];
+}
+function renderStudents(){
+ const rows=getFilteredUniqueStudents();
+ $("studentCount").textContent=`Showing ${rows.length} unique student(s) from ${enrolledStudents.length} course enrolment record(s).`;
+ $("studentTable").innerHTML=rows.length?studentTableHtml(rows,true):'<div class="empty">No matching students were found. Try another search or course filter.</div>';
+ rows.forEach(async e=>{
+ const photo=await getStudentPhoto(e.student_id);
+ const av=document.getElementById("avatar-"+e.student_id);
+ if(photo&&av)av.innerHTML=`<img src="${esc(photo)}" alt="Student photograph" style="width:100%;height:100%;object-fit:cover">`;
+ });
+}
+function studentTableHtml(rows,showCourse){
+ return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Phone</th><th>Email</th>${showCourse?"<th>Course</th>":""}<th>Enrolment</th><th>Action</th></tr></thead><tbody>${rows.map(e=>{
+ const p=e.student||{},n=p.full_name||"Student";
+ return `<tr><td><div class="student-cell"><div class="avatar" id="avatar-${esc(p.id)}">${esc(initials(n))}</div><strong>${esc(n)}</strong></div></td><td>${esc(p.phone||"—")}</td><td>${esc(p.email||"—")}</td>${showCourse?`<td>${esc(e.course?.course_code||"—")}</td>`:""}<td><span class="status">${esc(e.status||"Enrolled")}</span></td><td><button class="btn secondary" onclick="viewStudent('${esc(p.id)}')">View Profile</button></td></tr>`;
+ }).join("")}</tbody></table></div>`;
+}
+async function getStudentPhoto(id){
+ if(photoCache[id]!==undefined)return photoCache[id];
+ try{
+ const {data:files,error}=await client.storage.from("cacom-profile-photos").list(String(id),{limit:50,sortBy:{column:"created_at",order:"desc"}});
+ if(error)throw error;
+ const imgs=(files||[]).filter(f=>f.name&&/\.(jpe?g|png|webp)$/i.test(f.name)).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ if(!imgs.length)return photoCache[id]="";
+ const {data,error:se}=await client.storage.from("cacom-profile-photos").createSignedUrl(id+"/"+imgs[0].name,3600);
+ if(se)throw se;
+ return photoCache[id]=data?.signedUrl||"";
+ }catch(e){console.warn("Student photo:",e);return photoCache[id]="";}
+}
+async function viewStudent(id){
+ const es=enrolledStudents.filter(e=>e.student_id===id),s=es[0]?.student;if(!s)return;
+ const photo=await getStudentPhoto(id);
+ const courses=[...new Set(es.map(e=>e.course?.course_code+" — "+e.course?.title).filter(Boolean))];
+ const old=$("studentProfileModal");if(old)old.remove();
+ const modal=document.createElement("div");modal.id="studentProfileModal";modal.className="modal-backdrop";
+ modal.innerHTML=`<div class="modal-card"><div class="panel-head"><h3>Student Profile</h3><button class="btn secondary" onclick="document.getElementById('studentProfileModal').remove()">✕ Close</button></div><div class="profile-layout"><div>${photo?`<img class="profile-photo" src="${esc(photo)}" alt="Student photograph">`:`<div class="avatar" style="width:130px;height:130px;border-radius:14px;font-size:40px">${esc(initials(s.full_name))}</div>`}</div><div class="profile-info"><div class="info-box"><small>Student Name</small><strong>${esc(s.full_name||"—")}</strong></div><div class="info-box"><small>Email</small><strong>${esc(s.email||"—")}</strong></div><div class="info-box"><small>Phone</small><strong>${esc(s.phone||"—")}</strong></div><div class="info-box"><small>Role</small><strong>Student</strong></div></div></div><div class="info-box" style="margin-top:15px"><small>Assigned Course Enrolments</small><strong>${courses.map(esc).join("<br>")||"No course information"}</strong></div></div>`;
+ document.body.appendChild(modal);modal.addEventListener("click",e=>{if(e.target===modal)modal.remove();});
+}
+function exportStudents(){
+ const rows=getFilteredUniqueStudents();if(!rows.length)return alert("There are no student records to export.");
+ const data=[["Student Name","Phone","Email","Course Code","Course Title","Enrolment Status"]];
+ rows.forEach(e=>data.push([e.student.full_name||"",e.student.phone||"",e.student.email||"",e.course?.course_code||"",e.course?.title||"",e.status||""]));
+ const csv=data.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="CACOM-lecturer-students.csv";a.click();URL.revokeObjectURL(url);
+}
+function printStudents(){
+ const rows=getFilteredUniqueStudents();if(!rows.length)return alert("There are no student records to print.");
+ const w=window.open("","_blank");if(!w)return alert("Please allow pop-ups to print.");
+ w.document.write(`<html><head><title>CACOM Student List</title><style>body{font-family:Arial;padding:30px}h2,p{text-align:center}table{width:100%;border-collapse:collapse;margin-top:25px}th,td{border:1px solid #bbb;padding:10px;text-align:left;font-size:11px}</style></head><body><h2>CACOM BIBLE EXPLORER</h2><p>BIBLE THEOLOGY SEMINARY (STUDY CENTER)<br>LECTURER STUDENT LIST</p><p>Lecturer: ${esc(lecturerProfile.full_name)}</p><table><tr><th>S/N</th><th>Student Name</th><th>Phone</th><th>Email</th><th>Course</th></tr>${rows.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.student.full_name)}</td><td>${esc(e.student.phone||"—")}</td><td>${esc(e.student.email||"—")}</td><td>${esc(e.course?.course_code||"")}</td></tr>`).join("")}</table></body></html>`);
+ w.document.close();w.focus();w.print();
+}
+
+/* COURSE ASSESSMENTS */
+async function loadAssessments(){
+ $("assessmentTable").innerHTML='<div class="loading">Loading course assessments...</div>';
+ $("courseResultsTable").innerHTML='<div class="loading">Loading course results...</div>';
+ if(!assignedCourses.length){$("assessmentTable").innerHTML='<div class="empty">No assigned courses.</div>';$("courseResultsTable").innerHTML='<div class="empty">No assigned courses.</div>';return;}
+ try{
+ const ids=assignedCourses.map(c=>c.id);
+ const {data,error}=await client.from("course_assessments").select("id,student_id,course_id,academic_session_id,semester,objective_score,theory_score,objective_maximum,theory_maximum,total_score,maximum_score,lecturer_remarks,grade,academic_remark,marked_at,updated_at").in("course_id",ids).order("updated_at",{ascending:false});
+ if(error)throw error;assessmentRows=data||[];
+ const studentIds=[...new Set(assessmentRows.map(x=>x.student_id))];
+ let ps=[];if(studentIds.length){const {data:p,error:pe}=await client.from("profiles").select("id,full_name,email").in("id",studentIds);if(pe)throw pe;ps=p||[];}
+ const pm=new Map(ps.map(p=>[p.id,p]));
+ assessmentRows=assessmentRows.map(a=>({...a,student:pm.get(a.student_id),course:assignedCourses.find(c=>c.id===a.course_id)}));
+ fillCourseSelect("assessmentCourse");renderAssessments();
+ $("courseResultsTable").innerHTML=assessmentRows.length?assessmentTableHTML(assessmentRows):'<div class="empty">No course assessment records are available yet.</div>';
+ }catch(e){console.error(e);$("assessmentTable").innerHTML=`<div class="error">${esc(e.message)}</div>`;$("courseResultsTable").innerHTML=`<div class="error">${esc(e.message)}</div>`;}
+}
+function fillCourseSelect(id){
+ const el=$(id);if(!el)return;const old=el.value;
+ el.innerHTML='<option value="">All courses</option>'+assignedCourses.map(c=>`<option value="${esc(c.id)}">${esc(c.course_code)} — ${esc(c.title)}</option>`).join("");
+ if(assignedCourses.some(c=>c.id===old))el.value=old;
+}
+function assessmentTableHTML(rows){
+ return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Semester</th><th>Objective</th><th>Theory</th><th>Total</th><th>Grade</th><th>Lecturer Remark</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${esc(a.student?.full_name||"Student")}</td><td>${esc(a.course?.course_code||"—")}</td><td>${esc(a.semester)}</td><td>${esc(a.objective_score)}/${esc(a.objective_maximum)}</td><td>${esc(a.theory_score)}/${esc(a.theory_maximum)}</td><td><strong>${esc(a.total_score??"—")}/${esc(a.maximum_score??"—")}</strong></td><td>${esc(a.grade||"—")}</td><td>${esc(a.lecturer_remarks||a.academic_remark||"—")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderAssessments(){
+ const cid=$("assessmentCourse")?.value||"",q=($("assessmentSearch")?.value||"").toLowerCase();
+ const rows=assessmentRows.filter(a=>(!cid||a.course_id===cid)&&[a.student?.full_name,a.course?.course_code,a.course?.title].join(" ").toLowerCase().includes(q));
+ $("assessmentTable").innerHTML=rows.length?assessmentTableHTML(rows):'<div class="empty">No matching assessment records.</div>';
+}
+
+/* EXAMINATIONS AND ATTEMPTS */
+async function loadExams(){
+ $("examList").innerHTML='<div class="loading">Loading examinations...</div>';
+ $("attemptTable").innerHTML='<div class="loading">Loading attempts...</div>';
+ try{
+ const ids=assignedCourses.map(c=>c.id);
+ if(!ids.length){exams=[];attempts=[];$("examList").innerHTML='<div class="empty">No assigned courses.</div>';$("attemptTable").innerHTML='<div class="empty">No examinations available.</div>';return;}
+ const {data,error}=await client.from("exams").select("id,course_id,title,instructions,exam_type,duration_minutes,total_marks,pass_mark,available_from,available_until,is_published,academic_session_id,semester,objective_maximum,theory_maximum,created_at").in("course_id",ids).order("created_at",{ascending:false});
+ if(error)throw error;exams=data||[];
+ $("examList").innerHTML=exams.length?`<div class="table-wrap"><table><thead><tr><th>Examination</th><th>Course</th><th>Type</th><th>Duration</th><th>Total</th><th>Availability</th><th>Status</th></tr></thead><tbody>${exams.map(e=>`<tr><td><strong>${esc(e.title)}</strong><br><span class="muted">${esc(e.semester||"")}</span></td><td>${esc(courseName(e.course_id))}</td><td>${esc(e.exam_type)}</td><td>${esc(e.duration_minutes)} min</td><td>${esc(e.total_marks)}</td><td>${esc(e.available_from?new Date(e.available_from).toLocaleString():"Not scheduled")}</td><td><span class="status ${e.is_published?"":"draft"}">${e.is_published?"Published":"Unpublished"}</span></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No examinations have been created for your assigned courses.</div>';
+ const opts='<option value="">All examinations</option>'+exams.map(e=>`<option value="${esc(e.id)}">${esc(e.title)}</option>`).join("");
+ const ef=$("attemptExamFilter"),rf=$("resultExamFilter"),old=ef.value,oldr=rf.value;
+ ef.innerHTML=opts;rf.innerHTML=opts;
+ ef.value=exams.some(e=>e.id===old)?old:"";rf.value=exams.some(e=>e.id===oldr)?oldr:"";
+ if(!exams.length){attempts=[];renderAttempts();renderExamResults();$("statPending").textContent="0";return;}
+ const {data:at,error:ate}=await client.from("exam_attempts").select("id,student_id,exam_id,started_at,submitted_at,status,score,total_marks,objective_score,objective_total_marks,theory_score,theory_total_marks,theory_marking_status").in("exam_id",exams.map(e=>e.id)).order("started_at",{ascending:false});
+ if(ate)throw ate;attempts=at||[];
+ const sids=[...new Set(attempts.map(a=>a.student_id))];let ps=[];
+ if(sids.length){const {data:p,error:pe}=await client.from("profiles").select("id,full_name,email").in("id",sids);if(pe)throw pe;ps=p||[];}
+ const pm=new Map(ps.map(p=>[p.id,p]));
+ attempts=attempts.map(a=>({...a,student:pm.get(a.student_id),exam:exams.find(e=>e.id===a.exam_id)}));
+ renderAttempts();renderExamResults();
+ $("statPending").textContent=attempts.filter(a=>a.status==="submitted"&&a.theory_marking_status!=="completed").length;
+ }catch(e){console.error(e);$("examList").innerHTML=`<div class="error">${esc(e.message)}</div>`;$("attemptTable").innerHTML=`<div class="error">${esc(e.message)}</div>`;}
+}
+function courseName(id){const c=assignedCourses.find(x=>x.id===id);return c?`${c.course_code} — ${c.title}`:"Unknown course";}
+function renderAttempts(){
+ const eid=$("attemptExamFilter")?.value||"",status=$("attemptStatusFilter")?.value||"";
+ const rows=attempts.filter(a=>(!eid||a.exam_id===eid)&&(!status||a.status===status));
+ $("attemptTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Examination</th><th>Submitted</th><th>Objective</th><th>Theory</th><th>Total</th><th>Marking</th><th>Action</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${esc(a.student?.full_name||"Student")}</td><td>${esc(a.exam?.title||"—")}</td><td>${esc(a.submitted_at?new Date(a.submitted_at).toLocaleString():"Not submitted")}</td><td>${esc(a.objective_score??"—")}/${esc(a.objective_total_marks??"—")}</td><td>${esc(a.theory_score??"—")}/${esc(a.theory_total_marks??"—")}</td><td><strong>${esc(a.score??"—")}/${esc(a.total_marks??"—")}</strong></td><td><span class="status ${a.theory_marking_status==="completed"?"":"pending"}">${esc(a.theory_marking_status||"pending")}</span></td><td><button class="btn secondary" onclick="viewAttempt('${esc(a.id)}')">View Answers</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No matching examination attempts.</div>';
+}
+
+/* EXAM MEDIA & RECORDINGS */
+async function loadExamMedia(){
+ const target=$("examMediaList"),message=$("examMediaMessage");
+ if(!target)return;
+ target.innerHTML='<div class="loading">Loading examination recordings...</div>';
+ if(message)message.textContent='Checking submitted attempts in your assigned courses...';
+ try{
+  if(!exams.length)await loadExams();
+  const submitted=attempts.filter(a=>a.status==='submitted'||a.status==='completed');
+  if(!submitted.length){target.innerHTML='<div class="empty">There are no submitted examination attempts in your assigned courses.</div>';if(message)message.textContent='No submitted attempts found.';return;}
+  let questions=[];
+  const examIds=[...new Set(submitted.map(a=>a.exam_id).filter(Boolean))];
+  if(examIds.length){
+   const {data,error}=await client.from('questions').select('id,exam_id,question_text,question_type').in('exam_id',examIds).eq('question_type','theory');
+   if(error)throw error;questions=data||[];
+  }
+  const qmap=new Map(questions.map(q=>[q.id,q]));
+  const rows=[];let inaccessible=0;
+  for(const attempt of submitted){
+   const folder=`${attempt.student_id}/${attempt.id}`;
+   const {data:files,error}=await client.storage.from(EXAM_RECORDINGS_BUCKET).list(folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
+   if(error){inaccessible++;console.warn('Recording folder could not be read:',folder,error.message);continue;}
+   for(const file of (files||[])){
+    if(!file.name||file.name==='.emptyFolderPlaceholder')continue;
+    const path=`${folder}/${file.name}`;
+    const isVideo=/^webcam-/i.test(file.name);
+    const theoryMatch=file.name.match(/^theory-([0-9a-f-]{36})-/i);
+    const question=theoryMatch?qmap.get(theoryMatch[1]):null;
+    const {data:signed,error:signedError}=await client.storage.from(EXAM_RECORDINGS_BUCKET).createSignedUrl(path,3600);
+    if(signedError||!signed?.signedUrl){inaccessible++;continue;}
+    const student=attempt.student?.full_name||'Student';
+    const exam=attempt.exam?.title||'Examination';
+    const course=attempt.exam?.course_id?courseName(attempt.exam.course_id):'Assigned course';
+    const media=isVideo
+      ? `<video controls preload="metadata" style="width:min(420px,100%);max-height:260px;background:#111;border-radius:8px" src="${esc(signed.signedUrl)}">Your browser cannot play this video.</video>`
+      : `<audio controls preload="none" style="width:min(360px,100%)" src="${esc(signed.signedUrl)}">Your browser cannot play this audio.</audio>`;
+    rows.push(`<div class="answer-box"><div class="panel-head"><div><h4>${esc(student)} — ${esc(exam)}</h4><span class="muted">${esc(course)} · Submitted: ${esc(attempt.submitted_at?new Date(attempt.submitted_at).toLocaleString():'Date unavailable')}</span></div><span class="status">${isVideo?'Webcam video':'Theory audio'}</span></div>${!isVideo?`<p class="muted"><strong>Question:</strong> ${esc(question?.question_text||'Theory question (not identified)')}</p>`:''}<div>${media}</div><p class="muted" style="margin-top:8px">File: ${esc(file.name)} · Signed playback link expires in 1 hour.</p></div>`);
+   }
+  }
+  target.innerHTML=rows.length?rows.join(''):'<div class="empty">No uploaded video or theory audio files were found for submitted examinations.</div>';
+  if(message)message.textContent=`Found ${rows.filter(x=>x.includes('Webcam video')).length} webcam video(s) and ${rows.filter(x=>x.includes('Theory audio')).length} theory audio recording(s).${inaccessible?` ${inaccessible} file/folder item(s) could not be accessed; check the storage SELECT policy for assigned lecturers.`:''}`;
+ }catch(e){console.error(e);target.innerHTML=`<div class="error">Unable to load recordings: ${esc(e.message)}</div>`;if(message)message.textContent='Recording access failed.';}
+}
+
+/* THEORY MARKING */
+async function loadTheoryAnswers(){
+ $("theoryList").innerHTML='<div class="loading">Loading theory submissions...</div>';
+ try{
+ if(!exams.length)await loadExams();
+ if(!exams.length){$("theoryList").innerHTML='<div class="empty">No examinations are available.</div>';return;}
+ const ids=exams.map(e=>e.id);
+ const {data:qs,error:qe}=await client.from("questions").select("id,exam_id,question_text,question_type,marks,sort_order").in("exam_id",ids).eq("question_type","theory").order("sort_order");
+ if(qe)throw qe;
+ if(!qs?.length){theoryRows=[];$("theoryList").innerHTML='<div class="empty">No theory questions exist in your assigned examinations.</div>';return;}
+ const {data:answers,error:ae}=await client.from("exam_answers").select("id,attempt_id,question_id,answer_text,selected_option,marks_awarded,updated_at").in("question_id",qs.map(q=>q.id));
+ if(ae)throw ae;
+ const submitted=attempts.filter(a=>a.status==="submitted"),amap=new Map(submitted.map(a=>[a.id,a]));
+ const valid=(answers||[]).filter(a=>amap.has(a.attempt_id));
+ let submissions=[];
+ if(valid.length){
+ const {data:ts,error:te}=await client.from("theory_submissions").select("id,answer_id,audio_path,transcript,lecturer_feedback,marks_awarded,reviewed_at,suggested_marks,marking_method").in("answer_id",valid.map(a=>a.id));
+ if(te)throw te;submissions=ts||[];
+ }
+ const qmap=new Map(qs.map(q=>[q.id,q])),smap=new Map(submissions.map(s=>[s.answer_id,s]));
+ // Resolve private-bucket audio by the same student/attempt/question naming convention used by student.html.
+ // Listing is performed once per submitted attempt, then matching audio is signed for playback.
+ const audioByAttempt=new Map();
+ for(const attempt of submitted){
+  const folder=`${attempt.student_id}/${attempt.id}`;
+  const {data:files,error:listError}=await client.storage.from(EXAM_RECORDINGS_BUCKET).list(folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});
+  if(listError){console.warn('Could not list theory audio for attempt',attempt.id,listError.message);audioByAttempt.set(attempt.id,[]);continue;}
+  const audioFiles=(files||[]).filter(f=>/^theory-[0-9a-f-]{36}-.+\.(webm|ogg|mp3|m4a|mp4)$/i.test(f.name||''));
+  const resolved=[];
+  for(const file of audioFiles){
+   const path=`${folder}/${file.name}`;
+   const {data:signed,error:signedError}=await client.storage.from(EXAM_RECORDINGS_BUCKET).createSignedUrl(path,3600);
+   if(!signedError&&signed?.signedUrl){
+    const match=file.name.match(/^theory-([0-9a-f-]{36})-/i);
+    resolved.push({questionId:match?.[1]||null,path,url:signed.signedUrl,name:file.name});
+   }
+  }
+  audioByAttempt.set(attempt.id,resolved);
+ }
+ theoryRows=valid.map(a=>{
+  const question=qmap.get(a.question_id),attempt=amap.get(a.attempt_id),submission=smap.get(a.id);
+  const storedPath=submission?.audio_path||null;
+  const found=(audioByAttempt.get(a.attempt_id)||[]).find(f=>f.questionId===a.question_id);
+  return {...a,question,attempt,submission,audioPath:storedPath||found?.path||null,audioUrl:found?.url||null,audioFileName:found?.name||null};
+ }).filter(x=>x.question);
+ $("theoryList").innerHTML=theoryRows.length?theoryRows.map(x=>theoryCard(x)).join(""):'<div class="empty">No theory answers are awaiting review.</div>';
+ }catch(e){console.error(e);$("theoryList").innerHTML=`<div class="error">${esc(e.message)}</div>`;}
+}
+function theoryCard(x){
+ const s=x.submission||{},a=x.attempt||{},q=x.question||{};
+ return `<div class="answer-box"><div class="panel-head"><div><h4>${esc(a.student?.full_name||"Student")} — ${esc(a.exam?.title||"Examination")}</h4><span class="muted">Maximum marks: ${esc(q.marks)} · ${s.reviewed_at?"Marked":"Awaiting marking"}</span></div><span class="status ${s.reviewed_at?"":"pending"}">${s.reviewed_at?"Marked":"Pending"}</span></div><h4>Question</h4><div class="answer-text">${esc(q.question_text)}</div><h4 style="margin-top:12px">Student's written answer</h4><div class="answer-text">${esc(x.answer_text||s.transcript||"No written answer supplied.")}</div><div class="notice" style="margin-top:12px"><strong>Student voice answer</strong><br>${x.audioUrl?`<audio controls preload="none" style="width:min(480px,100%);margin-top:8px" src="${esc(x.audioUrl)}">Your browser cannot play this audio.</audio><div class="muted" style="margin-top:5px">${esc(x.audioFileName||"Theory audio recording")} · Playback link expires in 1 hour.</div>`:`No playable voice recording was found for this question.${x.audioPath?` Stored path: ${esc(x.audioPath)}`:""}`}</div><div class="mark-form"><div><label>Marks awarded (max ${esc(q.marks)})</label><input class="field" type="number" min="0" max="${Number(q.marks)||0}" step="0.01" id="marks-${esc(x.id)}" value="${s.marks_awarded??x.marks_awarded??""}" placeholder="Enter marks"></div><div><label>Lecturer feedback</label><input class="field" id="feedback-${esc(x.id)}" value="${esc(s.lecturer_feedback||"")}" placeholder="Feedback for student"></div><button class="btn" onclick="saveTheoryMark('${esc(x.id)}')">Save Mark</button></div></div>`;
+}
+async function saveTheoryMark(answerId){
+ const row=theoryRows.find(x=>x.id===answerId);if(!row)return;
+ const input=$("marks-"+answerId),feedback=$("feedback-"+answerId),marks=Number(input.value),max=Number(row.question.marks);
+ if(input.value.trim()===""||!Number.isFinite(marks)||marks<0||marks>max)return alert("Enter a valid mark between 0 and "+max+".");
+ if(row.attempt.status!=="submitted")return alert("Only submitted attempts can be marked.");
+ const btn=input.closest(".answer-box").querySelector("button");btn.disabled=true;btn.textContent="Saving...";
+ try{
+ const {data,error}=await client.rpc("cacom_save_theory_mark",{p_answer_id:answerId,p_marks:marks,p_feedback:feedback.value.trim()||null});
+ if(error)throw error;
+ if(data&&data.success===false)throw new Error(data.message||"The mark could not be saved.");
+ alert("Theory mark saved successfully. Examination score recalculated.");
+ await loadTheoryAnswers();await loadExams();
+ }catch(e){console.error(e);alert("Unable to save mark: "+e.message);}
+ finally{btn.disabled=false;btn.textContent="Save Mark";}
+}
+
+/* ANSWER DETAILS */
+async function viewAttempt(attemptId){
+ const a=attempts.find(x=>x.id===attemptId);if(!a)return;
+ try{
+ const {data:answers,error}=await client.from("exam_answers").select("id,question_id,answer_text,selected_option,is_correct,marks_awarded").eq("attempt_id",attemptId);
+ if(error)throw error;
+ const qids=(answers||[]).map(x=>x.question_id);let qs=[];
+ if(qids.length){const {data,error:qe}=await client.from("questions").select("id,question_text,question_type,marks,options").in("id",qids);if(qe)throw qe;qs=data||[];}
+ const qm=new Map(qs.map(q=>[q.id,q]));
+ const old=$("attemptModal");if(old)old.remove();
+ const modal=document.createElement("div");modal.id="attemptModal";modal.className="modal-backdrop";
+ modal.innerHTML=`<div class="modal-card"><div class="panel-head"><div><h3>${esc(a.student?.full_name||"Student")} — ${esc(a.exam?.title||"Examination")}</h3><p class="muted">Score: ${esc(a.score??"—")} / ${esc(a.total_marks??"—")}</p></div><button class="btn secondary" onclick="document.getElementById('attemptModal').remove()">✕ Close</button></div>${(answers||[]).map(ans=>{const q=qm.get(ans.question_id)||{};return `<div class="answer-box"><h4>${esc(q.question_type||"Question")} · ${esc(q.marks??"")} marks</h4><div class="answer-text">${esc(q.question_text||"Question unavailable")}</div><p class="muted">Student response</p><div class="answer-text">${esc(ans.answer_text||ans.selected_option||"No response")}</div><p class="muted">Awarded: ${esc(ans.marks_awarded??"—")} ${ans.is_correct===null?"":("· "+(ans.is_correct?"Correct":"Incorrect"))}</p></div>`;}).join("")||'<div class="empty">No answers found.</div>'}</div>`;
+ document.body.appendChild(modal);modal.addEventListener("click",e=>{if(e.target===modal)modal.remove();});
+ }catch(e){alert("Unable to load answers: "+e.message);}
+}
+
+/* EXAMINATION RESULTS */
+async function loadExamResults(){
+ $("examResultsTable").innerHTML='<div class="loading">Loading examination results...</div>';
+ if(!exams.length)await loadExams();
+ renderExamResults();
+}
+function renderExamResults(){
+ const id=$("resultExamFilter")?.value||"",rows=attempts.filter(a=>a.status==="submitted"&&(!id||a.exam_id===id));
+ $("examResultsTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Examination</th><th>Objective Score</th><th>Theory Score</th><th>Total Score</th><th>Maximum</th><th>Theory Marking</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${esc(a.student?.full_name||"Student")}</td><td>${esc(a.exam?.title||"—")}</td><td>${esc(a.objective_score??0)} / ${esc(a.objective_total_marks??0)}</td><td>${esc(a.theory_score??0)} / ${esc(a.theory_total_marks??0)}</td><td><strong>${esc(a.score??"—")}</strong></td><td>${esc(a.total_marks??"—")}</td><td><span class="status ${a.theory_marking_status==="completed"?"":"pending"}">${esc(a.theory_marking_status||"pending")}</span></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No submitted examination results are available.</div>';
+}
+
+/* SETTINGS AND ACCOUNT */
+function loadSettings(){
+ if(!lecturerProfile)return;
+ $("settingName").value=lecturerProfile.full_name||"";
+ $("settingPhone").value=lecturerProfile.phone||"";
+ $("settingEmail").value=lecturerProfile.email||currentUser?.email||"";
+ $("settingsSessionEmail").textContent=currentUser?.email||"—";
+ $("profileMessage").innerHTML="";$("passwordMessage").innerHTML="";
+}
+async function saveProfileSettings(){
+ if(!currentUser||!lecturerProfile)return;
+ const name=$("settingName").value.trim(),phone=$("settingPhone").value.trim(),btn=$("saveProfileBtn");
+ if(name.length<2){$("profileMessage").innerHTML='<div class="error">Please enter a valid full name.</div>';return;}
+ btn.disabled=true;btn.textContent="Saving...";
+ try{
+ const {data,error}=await client.from("profiles").update({full_name:name,phone:phone||null}).eq("id",currentUser.id).select("id,full_name,email,phone,role").maybeSingle();
+ if(error)throw error;
+ if(!data)throw new Error("No profile was updated. Check the profiles UPDATE permission for lecturers.");
+ if(data.role!=="lecturer")throw new Error("The account role returned by the database is not lecturer.");
+ lecturerProfile=data;updateProfileDisplay();loadSettings();
+ $("profileMessage").innerHTML='<div class="success">Your lecturer profile has been updated successfully.</div>';
+ }catch(e){console.error(e);$("profileMessage").innerHTML=`<div class="error">Unable to update profile: ${esc(e.message)}. If this is a permission error, an administrator must configure the profiles UPDATE policy.</div>`;}
+ finally{btn.disabled=false;btn.textContent="Save Profile Changes";}
+}
+async function changePassword(){
+ const p=$("newPassword").value,c=$("confirmPassword").value,btn=$("changePasswordBtn");
+ $("passwordMessage").innerHTML="";
+ if(p.length<8){$("passwordMessage").innerHTML='<div class="error">Your new password must contain at least 8 characters.</div>';return;}
+ if(p!==c){$("passwordMessage").innerHTML='<div class="error">The two passwords do not match.</div>';return;}
+ if(!confirm("Update your lecturer account password?"))return;
+ btn.disabled=true;btn.textContent="Updating...";
+ try{
+ const {error}=await client.auth.updateUser({password:p});
+ if(error)throw error;
+ $("newPassword").value="";$("confirmPassword").value="";
+ $("passwordMessage").innerHTML='<div class="success">Your password has been updated successfully.</div>';
+ }catch(e){console.error(e);$("passwordMessage").innerHTML=`<div class="error">Unable to update password: ${esc(e.message)}</div>`;}
+ finally{btn.disabled=false;btn.textContent="Update Password";}
+}
+async function refreshAccount(){
+ try{
+ const {data,error}=await client.from("profiles").select("id,full_name,email,phone,role").eq("id",currentUser.id).maybeSingle();
+ if(error)throw error;if(!data)throw new Error("Lecturer profile was not found.");
+ lecturerProfile=data;updateProfileDisplay();loadSettings();alert("Account information refreshed.");
+ }catch(e){alert("Unable to refresh account: "+e.message);}
+}
+function showFatal(message){
+ document.querySelector(".content").innerHTML=`<div class="panel"><h3>Lecturer Dashboard</h3><div class="error">${esc(message)}</div><button class="btn" onclick="location.reload()">Try Again</button></div>`;
+}
+async function signOut(){
+ if(!confirm("Are you sure you want to sign out?"))return;
+ const {error}=await client.auth.signOut();
+ if(error){alert("Unable to sign out: "+error.message);return;}
+ window.location.replace("index.html");
+}
+initialise();
+</script>
+</body>
+</html>
